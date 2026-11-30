@@ -7,3 +7,7 @@
 ## 2026-11-28 — Repository Security & Git Hygiene
 
 Уточнены правила .gitignore для локальных секретов, ключей, сертификатов, баз, захватов, APK/AAB, evidence, логов и generated artifacts. Исторические проверки git check-ignore описаны в Phase 02 report.
+
+## 2026-11-28 — Product Strategy & Strategic Architecture
+
+Зафиксированы назначение SRF как самостоятельной post-capture analysis platform, границы LEVEL 1–3, архитектурные принципы, требования, roadmap и актуальный handoff. PROJECT_STATUS.md отделяет реализованные возможности от запланированных.
