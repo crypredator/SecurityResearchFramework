@@ -22,10 +22,10 @@ Digest = Annotated[str, StringConstraints(pattern=r"^[0-9a-f]{64}$")]
 References = Annotated[tuple[Digest, ...], Field(min_length=1)]
 
 
-def identity(kind: str, *parts: str | int) -> str:
-    """Version 1 hashes an ordered UTF-8 JSON array, without whitespace."""
+def identity(kind: str, *parts: str | int, version: int = 1) -> str:
+    """Hash a versioned, ordered UTF-8 JSON array without whitespace."""
     encoded = json.dumps(
-        ["srf-id-v1", kind, *parts], ensure_ascii=False, separators=(",", ":")
+        [f"srf-id-v{version}", kind, *parts], ensure_ascii=False, separators=(",", ":")
     )
     return hashlib.sha256(encoded.encode("utf-8")).hexdigest()
 
@@ -83,7 +83,8 @@ class ArtifactReceipt(DomainModel):
 
 
 class SourceRecordOccurrence(DomainModel):
-    receipt_id: Digest
+    case: Text
+    blob_id: Digest
     locator_profile: Text
     position: Annotated[int, Field(ge=0)]
 
@@ -91,7 +92,24 @@ class SourceRecordOccurrence(DomainModel):
     @property
     def id(self) -> str:
         return identity(
-            "occurrence", self.receipt_id, self.locator_profile, self.position
+            "occurrence",
+            self.case,
+            self.blob_id,
+            self.locator_profile,
+            self.position,
+            version=2,
+        )
+
+
+class ReceiptOccurrenceLink(DomainModel):
+    receipt_id: Digest
+    occurrence_id: Digest
+
+    @computed_field
+    @property
+    def id(self) -> str:
+        return identity(
+            "receipt-occurrence", self.receipt_id, self.occurrence_id, version=2
         )
 
 
@@ -161,7 +179,7 @@ class ProtocolMessage(DomainModel):
     @property
     def id(self) -> str:
         """Anchor at the starting source occurrence and its absolute message ordinal."""
-        return identity("message", self.occurrence_ids[0], self.position)
+        return identity("message", self.occurrence_ids[0], self.position, version=2)
 
 
 class Evidence(Entity):

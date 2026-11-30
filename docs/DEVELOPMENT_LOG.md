@@ -23,3 +23,10 @@
 ## 2026-11-30 — Python Core v0.2.1
 
 Реализованы immutable Pydantic domain models и in-memory ResearchCase validation. Включены deterministic ProtocolMessage IDs, provenance boundaries, registration-key semantics, независимые Knowledge/Availability/Consistency и safe diagnostics. Перед первоначальной публикацией: pytest 30 passed; Ruff All checks passed. Ограничения JSON container values и отсутствие импортёра/постоянного хранилища отражены в Phase 06 report и Project Status.
+
+
+## 2026-11-30 — PHASE 07.1: Source Record Identity Hardening
+
+Разделена идентичность исходного вхождения и факта поступления артефакта. SourceRecordOccurrence теперь определяется делом, SHA-256 Blob, locator profile и position, а ReceiptOccurrenceLink связывает отдельные ArtifactReceipt с повторно используемым вхождением. ProtocolMessage identity использует namespace v2. Добавлены проверки соответствия case/blob и provenance, а также позитивные и негативные тесты повторного импорта.
+
+Независимая локальная приёмка на Python 3.12.6: pytest 33 passed; Ruff и git diff --check прошли. Миграция внешних ссылок v1 отложена до появления постоянного хранения. HTTP Import Adapter и SQLite в рамках этапа не реализовывались.

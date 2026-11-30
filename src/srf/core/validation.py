@@ -16,6 +16,7 @@ from .models import (
     IdentityContext,
     Observation,
     ProtocolMessage,
+    ReceiptOccurrenceLink,
     SourceRecordOccurrence,
     Text,
 )
@@ -26,6 +27,7 @@ class ResearchCase(DomainModel):
     blobs: tuple[ArtifactBlob, ...] = ()
     receipts: tuple[ArtifactReceipt, ...] = ()
     occurrences: tuple[SourceRecordOccurrence, ...] = ()
+    receipt_occurrence_links: tuple[ReceiptOccurrenceLink, ...] = ()
     messages: tuple[ProtocolMessage, ...] = ()
     evidence: tuple[Evidence, ...] = ()
     contexts: tuple[IdentityContext, ...] = ()
@@ -54,7 +56,20 @@ class ResearchCase(DomainModel):
             if receipt.case != self.case:
                 raise ValueError("receipt belongs to another case")
         for occurrence in self.occurrences:
-            require("receipts", occurrence.receipt_id)
+            require("blobs", occurrence.blob_id)
+            if occurrence.case != self.case:
+                raise ValueError("occurrence belongs to another case")
+        linked = set()
+        for link in self.receipt_occurrence_links:
+            require("receipts", link.receipt_id)
+            require("occurrences", link.occurrence_id)
+            receipt = indexes["receipts"][link.receipt_id]
+            row = indexes["occurrences"][link.occurrence_id]
+            if receipt.blob_id != row.blob_id:
+                raise ValueError("receipt and occurrence refer to different blobs")
+            linked.add(row.id)
+        if linked != indexes["occurrences"].keys():
+            raise ValueError("occurrence lacks receipt provenance")
         for message in self.messages:
             require("occurrences", *message.occurrence_ids)
         for item in self.evidence:
@@ -109,6 +124,28 @@ class ResearchCase(DomainModel):
                 ):
                     raise ValueError("assessment does not confirm finding")
         return self
+
+    def record_occurrence(
+        self, receipt_id: str, locator_profile: str, position: int
+    ) -> tuple[Self, SourceRecordOccurrence]:
+        receipt = next((r for r in self.receipts if r.id == receipt_id), None)
+        if receipt is None:
+            raise ValueError("missing reference to receipts")
+        row = SourceRecordOccurrence(
+            case=self.case,
+            blob_id=receipt.blob_id,
+            locator_profile=locator_profile,
+            position=position,
+        )
+        stored = next((r for r in self.occurrences if r.id == row.id), None)
+        link = ReceiptOccurrenceLink(receipt_id=receipt.id, occurrence_id=row.id)
+        if stored is not None and link in self.receipt_occurrence_links:
+            return self, stored
+        fields = dict(self)
+        if stored is None:
+            fields["occurrences"] = (*self.occurrences, row)
+        fields["receipt_occurrence_links"] = (*self.receipt_occurrence_links, link)
+        return type(self)(**fields), stored or row
 
     def register(
         self, raw: bytes, source: str, key: str | None = None

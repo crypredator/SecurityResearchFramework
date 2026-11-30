@@ -21,6 +21,7 @@ from srf.core.models import (
     Knowledge,
     Observation,
     ProtocolMessage,
+    ReceiptOccurrenceLink,
     SourceRecordOccurrence,
     Timing,
     diagnostic,
@@ -38,9 +39,7 @@ def material():
     case, receipt = ResearchCase(case="demo").register(
         b"synthetic exchange", "fixture", "first"
     )
-    row = SourceRecordOccurrence(
-        receipt_id=receipt.id, locator_profile="entry-v1", position=0
-    )
+    case, row = case.record_occurrence(receipt.id, "entry-v1", 0)
     msg = ProtocolMessage(
         occurrence_ids=(row.id,),
         protocol="HTTP",
@@ -51,7 +50,7 @@ def material():
     evidence = Evidence(
         occurrence_id=row.id, selector="entry/response", representation="raw"
     )
-    return extend(case, occurrences=(row,), messages=(msg,), evidence=(evidence,))
+    return extend(case, messages=(msg,), evidence=(evidence,))
 
 
 def observed(value):
@@ -121,14 +120,17 @@ def test_event_identity():
 
     def occurrence(receipt, position):
         return SourceRecordOccurrence(
-            receipt_id=receipt.id, locator_profile="entry-v1", position=position
+            case=receipt.case,
+            blob_id=receipt.blob_id,
+            locator_profile="entry-v1",
+            position=position,
         )
 
     assert occurrence(first, 0).id == occurrence(same, 0).id
     assert occurrence(first, 0).id != occurrence(first, 1).id
     independent, other = case.register(b"same", "fixture")
     assert len(independent.blobs) == 1 and len(independent.receipts) == 2
-    assert occurrence(other, 0).id != occurrence(first, 0).id
+    assert occurrence(other, 0).id == occurrence(first, 0).id
     with pytest.raises(ValueError):
         case.register(b"different", "fixture", "A")
 
@@ -283,16 +285,13 @@ assert case.blobs[0].id == receipt.blob_id
 
 def test_provenance_boundaries(material):
     case, receipt = material.register(b"second source", "fixture")
-    row = SourceRecordOccurrence(
-        receipt_id=receipt.id, locator_profile="entry-v1", position=0
-    )
+    case, row = case.record_occurrence(receipt.id, "entry-v1", 0)
     item = Evidence(occurrence_id=row.id, selector="/policy", representation="raw")
     msg = ProtocolMessage(
         **(dict(material.messages[0]) | {"occurrence_ids": (row.id,)})
     )
     case = extend(
         case,
-        occurrences=(*case.occurrences, row),
         messages=(*case.messages, msg),
         evidence=(*case.evidence, item),
     )
@@ -325,8 +324,8 @@ def test_provenance_boundaries(material):
 @pytest.mark.parametrize(
     ("position", "expected"),
     [
-        (0, "cbdd15ff0cea968bcd4b7da3539b7f683048c036f7f9e15400053410b8ecdd61"),
-        (1, "e8972508688263c57484e38cead272910a205ccb81f0cfc90754cc19ae73796d"),
+        (0, "7d88148e400656c6f60d85c79eaad07d5a2bea81695a5549b7eca8c666f89c8f"),
+        (1, "5740f32871d2e47177062821ad76d1960f1014c07a51abafb28d9244a3e120cd"),
     ],
 )
 def test_message_identity_vector(position, expected):
@@ -355,6 +354,58 @@ def test_registration_key_contract():
         case, independent = case.register(b"x", "fixture", key)
         keys.append(independent.id)
     assert len(set(keys)) == 4 and len(case.blobs) == 1
+
+
+def test_shared_occurrence_history(material):
+    case, second = material.register(b"synthetic exchange", "fixture", "second")
+    case, row = case.record_occurrence(second.id, "entry-v1", 0)
+    assert case.record_occurrence(second.id, "entry-v1", 0)[0] is case
+    assert case.occurrences == (row,)
+    links = case.receipt_occurrence_links
+    assert len({link.id for link in links}) == 2
+    assert {link.receipt_id for link in links} == {r.id for r in case.receipts}
+    assert all(
+        link.occurrence_id == case.evidence[0].occurrence_id == row.id for link in links
+    )
+    msg = ProtocolMessage(**(dict(case.messages[0]) | {"occurrence_ids": (row.id,)}))
+    assert msg.id == material.messages[0].id
+
+
+def test_occurrence_v2_vector():
+    fields = dict(case="demo", blob_id="a" * 64, locator_profile="entry-v1", position=0)
+    row = SourceRecordOccurrence(**fields)
+    assert row.id == "a7255e77ff83dd26f65dcb87919724625af1de5ef6bab16c8213438657189d60"
+    for update in (
+        {"case": "other"},
+        {"blob_id": "b" * 64},
+        {"position": 1},
+        {"locator_profile": "entry-v2"},
+    ):
+        assert SourceRecordOccurrence(**(fields | update)).id != row.id
+
+
+def test_invalid_receipt_links(material):
+    row = material.occurrences[0]
+    case, receipt = material.register(b"unrelated", "fixture")
+    mismatch = ReceiptOccurrenceLink(receipt_id=receipt.id, occurrence_id=row.id)
+    with pytest.raises(ValidationError, match="different blobs"):
+        extend(
+            case, receipt_occurrence_links=(*case.receipt_occurrence_links, mismatch)
+        )
+    foreign = SourceRecordOccurrence(**(dict(row) | {"case": "foreign"}))
+    foreign_link = ReceiptOccurrenceLink(
+        receipt_id=material.receipts[0].id, occurrence_id=foreign.id
+    )
+    with pytest.raises(ValidationError, match="another case"):
+        extend(
+            case,
+            occurrences=(*case.occurrences, foreign),
+            receipt_occurrence_links=(*case.receipt_occurrence_links, foreign_link),
+        )
+    with pytest.raises(ValidationError, match="lacks receipt"):
+        extend(case, receipt_occurrence_links=())
+    with pytest.raises(ValidationError, match="duplicate identity"):
+        extend(case, receipt_occurrence_links=case.receipt_occurrence_links * 2)
 
 
 def test_independent_datum_defaults():
