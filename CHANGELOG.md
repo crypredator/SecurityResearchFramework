@@ -28,3 +28,11 @@
 
 - Специфицированы сущности и связи для наблюдений, доказательств, идентичности и аналитических выводов.
 - Описаны partial/truncated/unknown states и повторные события.
+
+## Core v0.2.1 — Domain Models & Hardening
+
+- Реализованы immutable domain models и in-memory ResearchCase.
+- Добавлены deterministic ProtocolMessage IDs, provenance validation и registration semantics.
+- Добавлены safe diagnostic helpers и независимые состояния Knowledge, Availability и Consistency.
+- Проверки: 30 pytest tests passed; Ruff passed.
+- HAR/Burp import, persistent storage и vulnerability engines пока не реализованы.

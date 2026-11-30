@@ -19,3 +19,7 @@
 ## 2026-11-29 — Core Observation Model
 
 Создана спецификация Core Observation Model с разделением артефакта, поступления, исходного вхождения, protocol message, observation, evidence, claim, identity context и analyst assessment. Зафиксированы неопределённость, provenance и event identity.
+
+## 2026-11-30 — Python Core v0.2.1
+
+Реализованы immutable Pydantic domain models и in-memory ResearchCase validation. Включены deterministic ProtocolMessage IDs, provenance boundaries, registration-key semantics, независимые Knowledge/Availability/Consistency и safe diagnostics. Перед первоначальной публикацией: pytest 30 passed; Ruff All checks passed. Ограничения JSON container values и отсутствие импортёра/постоянного хранилища отражены в Phase 06 report и Project Status.
