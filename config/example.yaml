@@ -1,0 +1,9 @@
+# Образец для будущих модулей. CLI v0.1 не выполняет сетевых операций.
+active_testing: false
+scope:
+  allowed_origins: []
+external_services: false
+storage:
+  directory: data
+reporting:
+  redact_sensitive_values: true
