@@ -1,4 +1,6 @@
-# Security Research Framework (SRF)
+# SecurityResearchFramework (SRF)
+
+Modular security research framework for authorized Web, API and Mobile security testing, HTTP analysis, vulnerability assessment, OWASP, CWE and CVE correlation.
 
 SRF — самостоятельный локальный Security Research Framework для post-capture анализа Web Applications, API и других исследовательских артефактов.
 
