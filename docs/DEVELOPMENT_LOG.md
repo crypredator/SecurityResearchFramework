@@ -3,3 +3,7 @@
 ## 2026-11-28 — Project Foundation v0.1
 
 Создан Python project skeleton, src-layout, CLI, пример YAML-конфигурации, базовые тесты, документация для разработчиков и структура каталогов для будущих модулей. Первоначальные smoke tests и Ruff прошли согласно отчёту подготовки среды.
+
+## 2026-11-28 — Repository Security & Git Hygiene
+
+Уточнены правила .gitignore для локальных секретов, ключей, сертификатов, баз, захватов, APK/AAB, evidence, логов и generated artifacts. Исторические проверки git check-ignore описаны в Phase 02 report.
