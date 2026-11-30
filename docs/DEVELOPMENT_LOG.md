@@ -15,3 +15,7 @@
 ## 2026-11-28 — Vulnerability Coverage Matrix
 
 Добавлена матрица из 37 проектных записей в 10 тематических направлениях. Она описывает целевые сигналы, методы корреляции, evidence, false-positive risks и ограничения, но не заявляет о наличии готовых детекторов.
+
+## 2026-11-29 — Core Observation Model
+
+Создана спецификация Core Observation Model с разделением артефакта, поступления, исходного вхождения, protocol message, observation, evidence, claim, identity context и analyst assessment. Зафиксированы неопределённость, provenance и event identity.
