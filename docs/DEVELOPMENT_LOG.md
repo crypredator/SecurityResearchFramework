@@ -30,3 +30,7 @@
 Разделена идентичность исходного вхождения и факта поступления артефакта. SourceRecordOccurrence теперь определяется делом, SHA-256 Blob, locator profile и position, а ReceiptOccurrenceLink связывает отдельные ArtifactReceipt с повторно используемым вхождением. ProtocolMessage identity использует namespace v2. Добавлены проверки соответствия case/blob и provenance, а также позитивные и негативные тесты повторного импорта.
 
 Независимая локальная приёмка на Python 3.12.6: pytest 33 passed; Ruff и git diff --check прошли. Миграция внешних ссылок v1 отложена до появления постоянного хранения. HTTP Import Adapter и SQLite в рамках этапа не реализовывались.
+
+## 2026-12-01 — PHASE 08: Format-Agnostic HTTP Import Contract
+
+Согласован общий offline import contract без привязки к Burp Suite или другому vendor. Уточнены source locators, устойчивые message slots, представления оригинала и derived body, порядок headers, provenance, partial imports, безопасная диагностика и resource limits. Для PHASE 09 предварительно выбран HAR 1.2 по опубликованной спецификации и ручному synthetic reference fixture. Проверка actual browser export остаётся отдельной задачей приёмки; никакой importer code не реализован. Рабочее разделение ChatGPT/Codex зафиксировано в HANDOFF.

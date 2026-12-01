@@ -1,0 +1,227 @@
+{
+  "log": {
+    "version": "1.2",
+    "creator": {
+      "name": "SRF synthetic reference",
+      "version": "1"
+    },
+    "entries": [
+      {
+        "startedDateTime": "2026-01-01T00:00:00.000Z",
+        "time": 6,
+        "request": {
+          "method": "POST",
+          "url": "https://example.invalid/api/example",
+          "httpVersion": "HTTP/1.1",
+          "cookies": [],
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "*/*"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "queryString": [],
+          "headersSize": -1,
+          "bodySize": 8,
+          "postData": {
+            "mimeType": "application/json",
+            "text": "{\"id\":1}"
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "httpVersion": "HTTP/1.1",
+          "cookies": [],
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Synthetic",
+              "value": "one"
+            },
+            {
+              "name": "X-Synthetic",
+              "value": "two"
+            }
+          ],
+          "content": {
+            "size": 11,
+            "mimeType": "application/json",
+            "text": "{\"ok\":true}"
+          },
+          "redirectURL": "",
+          "headersSize": -1,
+          "bodySize": 11
+        },
+        "cache": {},
+        "timings": {
+          "send": 1,
+          "wait": 4,
+          "receive": 1
+        }
+      },
+      {
+        "startedDateTime": "2026-01-01T00:00:00.000Z",
+        "time": 6,
+        "request": {
+          "method": "GET",
+          "url": "https://example.invalid/binary",
+          "httpVersion": "HTTP/1.1",
+          "cookies": [],
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "*/*"
+            }
+          ],
+          "queryString": [],
+          "headersSize": -1,
+          "bodySize": 0
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "httpVersion": "HTTP/1.1",
+          "cookies": [],
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/octet-stream"
+            }
+          ],
+          "content": {
+            "size": 4,
+            "mimeType": "application/octet-stream",
+            "text": "AP8BgA==",
+            "encoding": "base64"
+          },
+          "redirectURL": "",
+          "headersSize": -1,
+          "bodySize": 4
+        },
+        "cache": {},
+        "timings": {
+          "send": 1,
+          "wait": 4,
+          "receive": 1
+        }
+      },
+      {
+        "startedDateTime": "2026-01-01T00:00:00.000Z",
+        "time": 6,
+        "request": {
+          "method": "GET",
+          "url": "https://example.invalid/redirect",
+          "httpVersion": "HTTP/1.1",
+          "cookies": [],
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "*/*"
+            }
+          ],
+          "queryString": [],
+          "headersSize": -1,
+          "bodySize": 0
+        },
+        "response": {
+          "status": 302,
+          "statusText": "Found",
+          "httpVersion": "HTTP/1.1",
+          "cookies": [],
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "text/html"
+            },
+            {
+              "name": "Location",
+              "value": "https://example.invalid/next"
+            }
+          ],
+          "content": {
+            "size": 15,
+            "mimeType": "text/html"
+          },
+          "redirectURL": "https://example.invalid/next",
+          "headersSize": -1,
+          "bodySize": -1
+        },
+        "cache": {},
+        "timings": {
+          "send": 1,
+          "wait": 4,
+          "receive": 1
+        }
+      },
+      {
+        "startedDateTime": "2026-01-01T00:00:00.000Z",
+        "time": 6,
+        "request": {
+          "method": "POST",
+          "url": "https://example.invalid/api/example",
+          "httpVersion": "HTTP/1.1",
+          "cookies": [],
+          "headers": [
+            {
+              "name": "Accept",
+              "value": "*/*"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "queryString": [],
+          "headersSize": -1,
+          "bodySize": 8,
+          "postData": {
+            "mimeType": "application/json",
+            "text": "{\"id\":1}"
+          }
+        },
+        "response": {
+          "status": 200,
+          "statusText": "OK",
+          "httpVersion": "HTTP/1.1",
+          "cookies": [],
+          "headers": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Synthetic",
+              "value": "one"
+            },
+            {
+              "name": "X-Synthetic",
+              "value": "two"
+            }
+          ],
+          "content": {
+            "size": 11,
+            "mimeType": "application/json",
+            "text": "{\"ok\":true}"
+          },
+          "redirectURL": "",
+          "headersSize": -1,
+          "bodySize": 11
+        },
+        "cache": {},
+        "timings": {
+          "send": 1,
+          "wait": 4,
+          "receive": 1
+        }
+      }
+    ]
+  }
+}

@@ -4,7 +4,7 @@
 
 Планируются HTTP Traffic Analysis, API Security Analysis и Semantic Response Analysis с разбором тела ответа, типа содержимого и признаков изменения состояния операции. Анализ аутентификации учитывает JWT, OAuth, cookies и серверные сессии. Authorization Analysis и Business Logic Analysis учитывают роль, владельца объекта и ожидаемые условия операции.
 
-Secret Detection, JavaScript Analysis и Android Analysis обрабатывают локальные артефакты. OWASP / CWE / CVE Intelligence использует локальные справочные данные. CVSS Assessment сохраняет версию методики, вектор и обоснование оценки. Интеграция Burp Suite предоставляет вход для анализа. Correlation Engine объединяет наблюдения, Evidence Collection сохраняет происхождение, Reporting Engine формирует очищенный отчёт.
+Secret Detection, JavaScript Analysis и Android Analysis обрабатывают локальные артефакты. OWASP / CWE / CVE Intelligence использует локальные справочные данные. CVSS Assessment сохраняет версию методики, вектор и обоснование оценки. Независимая Import Subsystem предоставляет локальные артефакты из общих и tool-specific форматов через необязательные adapters. Burp Suite, ZAP, Caido и другие внешние инструменты не являются обязательными runtime dependencies. Correlation Engine объединяет наблюдения, Evidence Collection сохраняет происхождение, Reporting Engine формирует очищенный отчёт.
 
 ## Интерпретация результата
 

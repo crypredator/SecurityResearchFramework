@@ -46,3 +46,10 @@
 - Усилена структурная проверка provenance и добавлены тесты повторного импорта и некорректных связей.
 - Независимая проверка: 33 pytest tests passed; Ruff и git diff --check passed.
 - HTTP Import Adapter, SQLite и Security Engines не реализовывались.
+
+## PHASE 08 — Format-Agnostic HTTP Import Contract
+
+- Согласован независимый архитектурный контракт локального импорта и нормализации HTTP-артефактов, включая identity/provenance, fidelity, частичные ошибки и offline boundaries.
+- Burp, ZAP, Caido и другие инструменты остаются необязательными источниками; предварительный первый профиль — HAR 1.2.
+- Добавлен ручной synthetic HAR reference fixture без реальных захватов; совместимость с фактическим браузерным экспортом ещё не проверена.
+- Импортёр, Core changes, SQLite и Security Engines в PHASE 08 не реализованы.
