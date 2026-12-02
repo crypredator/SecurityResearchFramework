@@ -44,3 +44,66 @@
 Resource semantics: per-run max_entries ограничивает нормализацию; provenance всех обнаруженных entries регистрируется до абсолютного hard ceiling 100,000. Необработанные записи отражаются в skipped_records и partial status. При превышении абсолютного ceiling импорт завершается artifact-level failed до allocation Occurrences.
 
 Независимая проверка на Python 3.12.6: pytest 53 passed; Ruff All checks passed; compileall passed; git diff --check и отдельная проверка whitespace новых файлов прошли. Secret-signature scan по исходникам и тестам совпадений не дал. Использовались только synthetic fixtures. Реальные browser exports не проверялись; CLI import command, SQLite, proxy/capture и Security Engines не реализовывались.
+
+## 2026-12-02 — PHASE 10: HTTP Inventory & Endpoint Analysis
+
+На baseline `97ffd48ab931a863397534d6a92fb8100e333f69` реализован отдельный analyzer `srf.analyzers.http_inventory`, который принимает immutable HAR ImportResult. HAR parsing и HTTP inventory остаются разными слоями. Core models и HAR adapter contract не менялись.
+
+Endpoint identity построена на canonical origin + exact observed path. Scheme/hostname case, IDNA, IPv6, default ports и empty path нормализуются; query и fragment исключены. Path остаётся case-sensitive и не декодируется. Route-template inference не выполняется: разные path values остаются разными endpoints. Operation identity добавляет observed HTTP method, сохраняя его регистр.
+
+Inventory собирает query parameter names из URL и form parameter names из HAR postData.params. Повторения учитываются отдельно; значения параметров не попадают в inventory. Response status codes и их counts являются только observed metadata. Никакого business-success inference из HTTP 2xx/3xx/4xx/5xx нет. Request/response pairing допускается только внутри одного NormalizedExchange; ambiguous и orphan messages остаются unattributed.
+
+Добавлена проверка, что NormalizedMessage.core соответствует canonical ProtocolMessage в ResearchCase, exchange SourceRecordOccurrence соответствует position и связан с текущим ArtifactReceipt через ReceiptOccurrenceLink. Deterministic case-scoped IDs, safe diagnostics и bounded limits защищают воспроизводимость и resource usage. Анализатор не создаёт Core Observation/Claim/Finding.
+
+Добавлен CLI workflow `srf http inventory <local-har-path> [--case-id CASE_ID]`. Он читает только локальный файл, выполняет HAR import и inventory, выводит JSON в stdout и не сохраняет persistent state. Exit codes: 0 complete, 1 partial, 2 failed. Сетевые действия не выполняются.
+
+Проверки на Python 3.12.6: полный pytest 73 passed; Ruff All checks passed; compileall passed. CLI smoke test на synthetic HAR: 4 exchanges, 4 requests, 4 responses, 3 endpoints, 3 operations, 0 unattributed. Реальные browser exports не использовались. PHASE 10 не закоммичена и не отправлена в GitHub; дальнейшая публикация требует отдельного согласия.
+
+## 2026-12-02 — PHASE 11: Semantic Response Analysis
+
+На baseline `97ffd48ab931a863397534d6a92fb8100e333f69` добавлен отдельный analyzer `srf.analyzers.semantic_response`, который принимает immutable HAR `ImportResult`. Существующие Core models, Core Identity v2, HAR adapter и PHASE 10 HTTP Inventory не менялись.
+
+Входная модель анализируется только после проверки ArtifactReceipt, ReceiptOccurrenceLink, SourceRecordOccurrence и canonical ProtocolMessage. Response связывается с request только при ровно одном request в том же exchange. При неоднозначном pairing response может быть исследован отдельно, но request link остаётся unknown. Повторные ссылки на exchange/response отклоняются.
+
+HTTP status code/status class и redirect metadata остаются transport observations. JSON parsing разрешён только при явном JSON media type в response Content-Type или HAR Body.mime_type, полном body и строгом UTF-8. Дубликаты JSON keys, NaN/Infinity, malformed JSON, invalid encoding и resource limit приводят к unknown/unassessed result, а не к частичной классификации.
+
+V1 распознаёт только top-level fields `error`, `errors`, `success`, `ok`. Значения не копируются в результат: Evidence содержит JSON Pointer, field name, signal kind, JSON type, безопасную форму значения, source selector и message/occurrence IDs. Неподтверждённые generic fields (`status`, `code`, `message`), nested values и vendor-specific schemas не интерпретируются. Ambiguous field types переводят application assessment в unknown, даже если рядом найден другой сигнал.
+
+Три слоя независимы: HTTP status, application status и business operation status. Application flag `success: true` означает только наличие такого флага в JSON. Business operation status в v1 всегда unknown: нет endpoint-specific contract, проверки side effect, database state, async job или authoritative read-back. WAF/CDN/cache/origin attribution не выполняется. Redirect targets не запрашиваются и redirect chains не реконструируются.
+
+Добавлены bounded options: exchanges, JSON bytes per response и per run, nesting depth, node count, per-response и total evidence. IDs deterministic; diagnostics allowlisted; raw response body, JSON field values и redirect target не попадают в semantic output. CLI не расширялся: analyzer доступен как Python API до отдельного решения о workflow.
+
+Проверки на Python 3.12.6: targeted semantic tests **33 passed**; полный pytest **106 passed**; Ruff All checks passed; compileall passed. Только synthetic HAR fixtures; реальные browser exports не проверялись. PHASE 11 и незакоммиченная PHASE 10 остаются локальными; commit/push не выполнялись.
+
+## 2026-12-02 — PHASE 12: Identity & Authorization Correlation
+
+На текущем локальном baseline `97ffd48ab931a863397534d6a92fb8100e333f69` добавлен отдельный analyzer `srf.analyzers.identity_authorization.analyze_identity_authorization(import_result, options)`. Он принимает immutable HAR `ImportResult` и анализирует только request messages. Существующие Core models, HAR adapter, HTTP Inventory и Semantic Response Analysis не менялись; Core IdentityContext не мутируется.
+
+Analyzer извлекает только allowlisted hints: Authorization scheme и opaque credential reference, top-level JWT claims (sub/user_id, sid/session_id, tenant/org/workspace, role/roles, client_id/azp, scope), allowlisted identity headers, query/form parameters, session/token cookies и path candidates только после allowlisted collection names при строгом UUID/decimal shape.
+
+JWT header и payload разбираются локально с duplicate-key rejection, strict UTF-8 и byte/depth/node/claim limits. Signature, issuer, audience, expiry, key selection и algorithm trust не проверяются. Даже alg=none остаётся unverified. Все JWT-derived signals помечаются unverified_jwt_claim. Header/query/form values — только assertions; path candidates — только heuristic locators.
+
+Raw Authorization credentials, JWT strings/claim values, cookie values, identity header values, query/form values, path IDs, URL и body не сохраняются в result/diagnostics. Значения сравниваются только в памяти. Equality group IDs вычисляются из sorted signal IDs, а не из raw values. Type-preserving exact equality не выполняет case folding, Unicode normalization, numeric/string coercion или fuzzy matching. Cookie values сравниваются только внутри same-cookie-name namespace; opaque Authorization credentials — только внутри scheme namespace.
+
+Derived relations ограничены exact equality между subject/user reference, subject/resource reference, tenant/tenant reference и resource-owner hint/resource reference. Каждая relation помечена value_equality_only_not_ownership. Это не доказывает фактического владельца ресурса, effective subject, успешную аутентификацию, authorization decision или BOLA/IDOR. Authentication и Authorization status всегда unknown.
+
+До анализа проверяются canonical ArtifactReceipt, SourceRecordOccurrence, ReceiptOccurrenceLink и canonical ProtocolMessage. Duplicate exchange/request references исключаются. Analyzer не делает network I/O, не следует redirects, не создаёт Core Evidence/Observation/Claim/Finding и не добавляет CLI workflow. Добавлены bounded limits для exchanges, diagnostics, signals, JWT tokens/header/payload, candidate values, parameters, headers, cookies и path segments.
+
+Проверки на Python 3.12.6: targeted identity tests **41 passed**; полный pytest **147 passed**; Ruff All checks passed; compileall passed. Использовались только synthetic HAR fixtures; реальные browser exports не проверялись. PHASE 10–12 остаются локальными; commit/push не выполнялись.
+
+
+## 2026-12-02 — PHASE 13: Sensitive Data & Secret Analysis
+
+На локальном baseline `97ffd48ab931a863397534d6a92fb8100e333f69` добавлен отдельный analyzer `srf.analyzers.sensitive_data.analyze_sensitive_data(import_result, options)`. Он принимает immutable HAR `ImportResult`; Core и HAR adapter не менялись. Публичные типы и функция экспортированы через `srf.analyzers`. CLI workflow не добавлялся.
+
+Analyzer выполняет offline scan request/response headers, structured и header cookies, URL userinfo/query/fragment/path, HAR postData.params и полностью доступных textual bodies. Обнаруживаются named secret fields, Bearer/Basic credentials, структурно корректные JWT candidates, PEM private-key markers, GitHub/Slack/Google/AWS/Stripe token formats, email/phone/SSN/SNILS/IP hints, Luhn-valid payment cards и MOD-97 IBAN. Значения не копируются; field-name matches сохраняют только safe field name и source locator.
+
+Output содержит deterministic evidence IDs, текущий exchange occurrence ID, canonical message ID, проверенный HAR selector, direction/source field, safe field name/JSON Pointer, detector/class/confidence/severity, optional body offsets и constant `[REDACTED]`. Import diagnostic code/stage allowlisted; untrusted selectors и value-like field names не возвращаются. Raw credentials, URL, body excerpts, cookies, tokens, private-key material и importer exception text не попадают в evidence/diagnostics.
+
+Добавлены строгие charset allowlists для decoded bytes и exporter-provided text, charset conflict detection, body unavailable/parse-error partial states, URL/path limits и percent-decoding, combined cookie/parameter limits, total candidate byte budget, bounded JSON traversal, PEM/JWT candidate limits и evidence/diagnostic caps. Provenance проверяет receipt, occurrence, receipt link, canonical ProtocolMessage, HAR protocol/direction/slot и source selector. Evidence identity включает текущий occurrence ID; repeated shared message references в разных occurrences не сливаются.
+
+Security review выявил и исправил: потенциально небезопасный untrusted message selector в output; копирование importer diagnostic text; пропуск X-CSRF/X-XSRF token headers; обход charset policy для exporter-provided text; неограниченный split Cookie header; cookie ordinal collisions; неправильную атрибуцию occurrence через первый occurrence ID; необнаруживаемые oversized PEM/JWT candidates и raw PII в percent-encoded URL path/fragment. Все исправления покрыты synthetic regression tests.
+
+Analyzer не делает network I/O, не пишет на диск, не мутирует ResearchCase/source artifact, не проверяет validity/ownership credentials, не подтверждает authentication/authorization, не создаёт Findings и не генерирует sanitized body export. Binary/unknown media types, unavailable/truncated/ambiguous bodies и превышения resource limits приводят к safe partial diagnostics; отсутствие detections не доказывает отсутствие секретов.
+
+Проверки на Python 3.12.6 x64: targeted Sensitive Data tests **51 passed**; полный pytest **209 passed**; `ruff check .`, format check изменённых analyzer/CLI/test paths и compileall прошли. Полный repository format check отмечает два unchanged baseline-файла PHASE 09. Все fixtures синтетические; реальные browser exports не проверялись. PHASE 10–13 ожидают финальную Git/remote сверку и публикацию в GitHub.

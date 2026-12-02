@@ -6,10 +6,10 @@
 | --- | --- | --- | --- |
 | 1 | Core Observation Model | v0.2 | Наблюдения с источником, независимыми статусами, контекстом и явной неопределённостью. |
 | 2 | Format-Agnostic HTTP Import | v0.2 | Общий import contract и HAR 1.2 offline adapter; Provenance, body states, structured fields, resource limits и повторный импорт. CLI workflow и дополнительные adapters — отдельно. |
-| 3 | Endpoint & API Inventory + Import CLI | v0.3 | CLI workflow для локального HAR import и инвентарь только наблюдавшихся origin, methods и operations со ссылками на source records и основанием группировки. |
-| 4 | Semantic Response Analysis | v0.3 | Различение результата HTTP, приложения и бизнес-операции с учётом посредников. |
-| 5 | Identity & Authorization Correlation | v0.4 | Связь субъектов, tenant и объектов с известной политикой либо открытым вопросом. |
-| 6 | Sensitive Data & Secret Analysis | v0.5–0.7 | Локальная классификация данных и маскирование. Артефакты JS и Android расширяют контекст. |
+| 3 | Endpoint & API Inventory + Import CLI | v0.3 | Реализовано в PHASE 10: локальный HAR CLI, conservative origin + exact path grouping, operations by observed method, query/form parameter names, response status evidence и source provenance. Route-template inference не выполняется. |
+| 4 | Semantic Response Analysis | v0.3 | Реализовано в PHASE 11: HTTP status, conservative top-level JSON application signals, evidence, uncertainty и alternatives. Business operation status остаётся unknown без endpoint-specific contract; intermediary attribution не выполняется. |
+| 5 | Identity & Authorization Correlation | v0.4 | Реализовано в PHASE 12: allowlisted identity hints, unverified JWT claims, session/token hints, exact equality groups и candidate relations; ownership/authentication/authorization не подтверждаются. |
+| 6 | Sensitive Data & Secret Analysis | v0.5–0.7 | Реализовано в PHASE 13: offline detection credentials, PII и financial-data candidates с redaction-only evidence, safe selectors, charset validation и bounded scanning. JS/Android adapters и sanitized export pipeline остаются отдельными этапами. |
 | 7 | Business Logic & Stateful Analysis | v0.8 | Цепочки состояний и инварианты с отметками о пропущенных событиях. |
 | 8 | Protocol & Infrastructure Analysis | v0.8 | Учёт видимости на каждом узле, протокола, CDN, кеша и нормализации при экспорте. |
 | 9 | Evidence Correlation | v0.9 | Прослеживаемая цепочка от вывода к источнику и записи решения исследователя. |

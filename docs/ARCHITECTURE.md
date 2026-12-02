@@ -1,12 +1,12 @@
 # Архитектура
 
-В v0.1 CLI обрабатывает аргументы через argparse. Пакеты ниже резервируют границы модулей для дальнейшей разработки.
+CLI использует argparse; `srf http inventory` связывает локальный HAR 1.2 import с offline HTTP inventory. Пакеты сохраняют отдельные границы parser, analyzer и Core.
 
 | Модуль | Планируемая ответственность |
 | --- | --- |
 | integrations | Принимать разрешённые локальные артефакты через независимые format/source adapters. Ни один внешний инструмент не является обязательной runtime-зависимостью. |
 | core | Определять модель наблюдения, контекст исследования, scope и тип результата |
-| analyzers | Принимать нормализованные артефакты и возвращать наблюдения со ссылками на источник |
+| analyzers | Принимать нормализованные артефакты и возвращать производные инвентаризации/наблюдения со ссылками на источник; PHASE 10 реализует HTTP endpoint inventory, PHASE 11 — conservative semantic response signals, PHASE 12 — identity hints и exact equality correlation |
 | engines | Сопоставлять наблюдения по операции, пользователю, роли и сессии, готовить выводы и отчёты |
 | storage | В будущем хранить метаданные локально и управлять ссылками на файлы evidence; постоянное хранилище пока не реализовано |
 
@@ -14,9 +14,25 @@
 
 При расширении системы сначала согласовать тип входного артефакта, общего результата и provenance, затем добавлять анализатор и синтетический пример. Scope проверяется до любой будущей сетевой операции, включая перенаправления. Пустой scope запрещает все цели.
 
+### PHASE 10 — HTTP Inventory
+
+`srf.analyzers.http_inventory` принимает `ImportResult`, а не HAR JSON. Endpoint key — canonical origin + exact path; operation key — endpoint + observed HTTP method. Query/form parameter values не копируются в inventory. Response status codes остаются наблюдаемыми metadata без бизнес-интерпретации. Группировка разных path values и route-template inference намеренно отсутствуют. CLI работает только с локальным файлом, выводит JSON в stdout и не сохраняет постоянное состояние. Подробный [HTTP Inventory Contract](HTTP_INVENTORY_CONTRACT.md) фиксирует identity, grouping, provenance, limits и CLI semantics.
+
+### PHASE 11 — Semantic Response Analysis
+
+`srf.analyzers.semantic_response` принимает immutable `ImportResult` и анализирует только response messages с проверенной Provenance. JSON parsing разрешён только при заявленном `application/json` или `application/*+json` media type и доступном полном body. В v1 распознаются только top-level `error`, `errors`, `success`, `ok`; raw values не копируются в результат. HTTP status, application signals и business operation status разделены. Business status остаётся `unknown` без endpoint-specific business contract. Redirects не выполняются, WAF/CDN/cache не fingerprintятся. Полный контракт — [Semantic Response Analysis Contract](SEMANTIC_RESPONSE_ANALYSIS_CONTRACT.md).
+
+### PHASE 12 — Identity & Authorization Correlation
+
+`srf.analyzers.identity_authorization` принимает immutable `ImportResult` и анализирует только request messages с проверенной Provenance. Извлекаются allowlisted hints из Authorization scheme/JWT payload, request headers, query/form parameters, session/token cookies и строго ограниченных path collection candidates. JWT claims всегда `unverified`; credentials, cookie values, claim values, query values и resource identifiers не попадают в output. Exact equality groups связывают source signal IDs, а candidate relations явно не доказывают ownership или BOLA. Authentication и Authorization status остаются `unknown`. Analyzer не мутирует Core `IdentityContext`, не создаёт Findings и не выполняет network I/O. Полный контракт — [Identity & Authorization Correlation Contract](IDENTITY_AUTHORIZATION_CORRELATION_CONTRACT.md).
+
+### PHASE 13 — Sensitive Data & Secret Analysis
+
+`srf.analyzers.sensitive_data` принимает immutable HAR `ImportResult` и выполняет локальное pattern-based сканирование request/response headers, cookies, URL, form parameters и доступных textual bodies. Обнаруживаются потенциальные credentials, PII, financial data и PEM/JWT/token candidates. Raw values, URL, body excerpts, небезопасные selectors и importer exception text не попадают в output; evidence содержит только deterministic IDs, validated source selectors, safe field names/JSON Pointers, offsets и постоянный redaction marker. Analyzer использует строгую charset policy, bounded URL/cookie/parameter/body/candidate limits и fail-closed provenance checks. Он не подтверждает валидность credentials, ownership, authentication/authorization или vulnerability, не создаёт Findings, не изменяет исходный артефакт и не добавляет CLI workflow. Полный контракт — [Sensitive Data Analysis Contract](SENSITIVE_DATA_ANALYSIS_CONTRACT.md).
+
 ## Контракты post-capture обработки
 
-Импорт является format-agnostic. HAR, Raw HTTP и экспорты Burp Suite, ZAP, Caido или других инструментов могут подключаться как необязательные adapters. Для каждого export dialect фиксируются версия формата/профиля, checksum артефакта, locator записи, fidelity, ошибки декодирования и пропуски. Ни один инструмент не требуется устанавливать или запускать для работы SRF. Общий [HTTP Import Contract](HTTP_IMPORT_ADAPTER_CONTRACT.md) определяет границы. Выбор первого adapter фиксируется отдельно по спецификации, синтетическим образцам, полноте данных, fidelity, устойчивости locator и стоимости безопасной реализации.
+Импорт является format-agnostic. HAR, Raw HTTP и экспорты Burp Suite, ZAP, Caido или других инструментов могут подключаться как необязательные adapters. Первый реализованный adapter — HAR 1.2; его совместимость с конкретными browser exporters ещё не подтверждена реальными exports. Для каждого export dialect фиксируются версия формата/профиля, checksum артефакта, locator записи, fidelity, ошибки декодирования и пропуски. Ни один инструмент не требуется устанавливать или запускать для работы SRF. Общий [HTTP Import Contract](HTTP_IMPORT_ADAPTER_CONTRACT.md) определяет границы. Выбор первого adapter фиксируется отдельно по спецификации, синтетическим образцам, полноте данных, fidelity, устойчивости locator и стоимости безопасной реализации.
 
 Core Observation Model связывает исследование, артефакт, запись, направление сообщения, время и источник временной метки. Для HTTP сохраняются наблюдаемый origin, метод, путь, версия протокола при наличии, повторяющиеся заголовки, доступность тела и признаки усечения. Шаблон endpoint является производным полем с основанием группировки. Для каждого статуса из [требований](REQUIREMENTS.md) различаются неизвестное значение и неприменимость, например HTTP-статуса для статического файла.
 

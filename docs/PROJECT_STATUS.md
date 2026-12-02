@@ -1,44 +1,56 @@
 # SRF — Project Status
 
-**Состояние на 2 декабря 2026 года.** PHASE 07.1 Core, PHASE 08 HTTP Import Contract и PHASE 09 HAR 1.2 Adapter реализованы и прошли локальную приёмку. Базовый GitHub commit перед PHASE 09: `0b2962a584906fe58d4dba1d37e4ad1f0e26bf2d`.
+**Состояние на 2 декабря 2026 года.** PHASE 07.1 Core, PHASE 08 HTTP Import Contract, PHASE 09 HAR 1.2 Adapter, PHASE 10 HTTP Inventory, PHASE 11 Semantic Response Analysis, PHASE 12 Identity & Authorization Correlation и PHASE 13 Sensitive Data Analysis реализованы и прошли локальную проверку. PHASE 10–13 остаются локальными, без commit/push. Baseline: `97ffd48ab931a863397534d6a92fb8100e333f69`.
 
 ## Реализовано
 
 | Область | Фактическое состояние |
 | --- | --- |
 | Python package | Пакет с src-layout, версия в `pyproject.toml` — `0.1.0`. |
-| CLI | Аргументы справки и версии; CLI пока не импортирует и не анализирует трафик. |
+| CLI | `srf http inventory <local-har-path> [--case-id CASE_ID]`; локальный HAR import, offline inventory и JSON stdout. Exit codes: 0 complete, 1 partial, 2 failed. |
 | Environment | Python 3.12.6 x64 и существующий venv в отдельном каталоге инструментов. |
 | Product strategy | Стратегия продукта, требования, архитектура, дорожная карта и handoff. |
 | HTTP import | Реализован offline HAR 1.2 Adapter (`srf.integrations.http.har.import_artifact`), immutable normalized models, Provenance/identity, structured form params, request/response cookies, body/compression metadata, bounded partial import и synthetic tests. Реальные browser exports ещё не проверялись. |
+| HTTP inventory | Реализован `srf.analyzers.http_inventory`: endpoint/operation grouping, query/form parameter names, response status evidence, deterministic IDs, Provenance и safe diagnostics. Route-template inference отсутствует. |
+| Semantic response analysis | Реализован `srf.analyzers.semantic_response`: conservative top-level JSON signals (`error`, `errors`, `success`, `ok`), HTTP status separation, evidence, confidence, alternatives, bounded parsing и Provenance. Business operation status намеренно всегда `unknown`. |
+| Identity & authorization correlation | Реализован `srf.analyzers.identity_authorization`: allowlisted request identity hints, unverified JWT claim extraction, opaque credential equality, session/token cookie hints, path candidates, exact equality groups и candidate relations. Raw values не сохраняются; authn/authz остаются `unknown`. |
+| Sensitive data analysis | Реализован `srf.analyzers.sensitive_data`: credential/PII/financial-data candidates из headers, cookies, URL, form и textual bodies; safe evidence, selector/provenance validation, redaction marker, strict charset handling и bounded scanning. Raw values не попадают в output; validity/ownership не подтверждаются. |
 | Vulnerability coverage | Документированная матрица из 37 записей в 10 тематических направлениях; это план покрытия, а не реализованные детекторы. |
 | Core specification | `CORE_OBSERVATION_MODEL.md` описывает Observation, Evidence, Claim, Identity, Provenance и Event Identity. |
 | Python Core | Immutable Pydantic domain models и in-memory `ResearchCase` с проверкой ссылок между сущностями. |
 | Core identity hardening | ArtifactBlob определяется SHA-256; ArtifactReceipt фиксирует поступление; SourceRecordOccurrence сохраняет ID при повторном импорте того же Blob в том же деле; ReceiptOccurrenceLink связывает поступления с исходными вхождениями. |
 | Core hardening | Versioned deterministic IDs v2 для Occurrence, ReceiptOccurrenceLink и ProtocolMessage; registration-key idempotency; структурная provenance validation; независимые Knowledge/Availability/Consistency; safe diagnostics. |
 
-## Проверки после PHASE 09
+## Проверки после PHASE 13
 
 - Python 3.12.6 x64, существующий SRF virtual environment.
-- Полный `pytest -q`: **53 passed**.
-- `ruff check .`: **All checks passed**.
+- Targeted `tests/test_sensitive_data.py`: **51 passed**.
+- Полный `pytest -q -p no:cacheprovider`: **209 passed**.
+- `ruff check .`: All checks passed.
+- `ruff format --check` для изменённых analyzer/CLI/test paths: 10 files already formatted.
 - `compileall`: passed.
-- `git diff --check` и отдельная whitespace-проверка untracked files: замечаний нет.
+- `git diff --check`: passed; новые файлы дополнительно проверяются перед staging.
+- Полный `ruff format --check .` отмечает два unchanged baseline-файла PHASE 09 (`src/srf/integrations/http/har.py`, `tests/test_har_import.py`); они не менялись в текущей работе.
 - Проверены synthetic params/cookies/compression, повторный импорт, лимиты и Provenance.
+- Проверены endpoint canonicalization/grouping, method separation, query/form names, status evidence, response pairing, Core message/receipt Provenance и CLI exit codes.
+- Проверены application signals, ambiguous/conflicting fields, malformed/duplicate JSON, invalid UTF-8, MIME conflicts, empty/missing/truncated bodies, JSON limits, redirect metadata, response pairing, receipt provenance и deterministic output.
+- Проверены identity header/query/form hints, JWT header/payload parsing без signature verification, duplicate claims, token/cookie privacy, exact value equality, type preservation, path candidates, combined parameter limits, provenance, diagnostics cap и no-network behavior.
+- Проверены Sensitive Data Analysis: known token formats, PEM/JWT bounds, named secrets, PII/financial formats, Luhn/MOD-97, duplicate JSON keys, URL userinfo/query/fragment/path, cookies/form/body, charset conflicts, safe field names/selectors/import diagnostics, provenance, resource limits, determinism и no-network behavior.
+- Smoke test CLI на synthetic HAR: 4 exchanges, 4 requests, 4 responses, 3 endpoints, 3 operations; complete, 0 unattributed.
 
 ## Ещё не реализовано
 
-- CLI-команда для импорта HAR и пользовательский workflow.
 - Дополнительные adapters (Raw HTTP и tool-specific exports).
 - Persistent storage / ArtifactStore.
 - SQLite или другое постоянное хранилище.
-- HTTP semantic analysis и response classification engine.
-- Cross-request / cross-identity correlation engines.
+- Endpoint-specific business outcome contracts и async operation/state correlation.
+- WAF/CDN/cache fingerprinting и intermediary/origin attribution.
+- Policy-aware authorization correlation и endpoint-specific identity/ownership contracts.
 - BOLA/IDOR, JWT, GraphQL, WebSocket и другие vulnerability detection engines.
 - Findings workflow и полноценная отчётность.
 - LEVEL 3 controlled active verification.
 
-## Известные ограничения Core и HTTP Import
+## Известные ограничения Core, HTTP Import, Inventory, Identity и Sensitive Data Analysis
 
 - `Datum.value` пока поддерживает скалярные значения; атомарное представление JSON object/array ещё не реализовано.
 - `Timing.uncertainty_seconds` хранит оценку неопределённости, но не синхронизирует часы и не доказывает race condition.
@@ -50,7 +62,20 @@
 - Автономный тест Core не заменяет проверку изоляции на уровне ОС.
 - HAR adapter ограничивает нормализацию параметром `max_entries`; все обнаруженные entries получают provenance до hard ceiling 100,000. Выше него возвращается artifact-level failure без record-level Occurrence.
 - Поддержка HAR пока не подтверждена реальными экспортами конкретных версий браузеров.
+- Inventory группирует только canonical origin + exact path; динамические path segments не шаблонизируются.
+- Query/form parameter values не включаются в inventory; exact path сохраняется и может содержать чувствительные сегменты.
+- Query names извлекаются из URL; HAR request.queryString пока не сохраняется как независимый structured view.
+- Semantic analyzer v1 рассматривает только top-level `error`, `errors`, `success`, `ok` в JSON с явно заявленным JSON media type; nested/vendor-specific fields не интерпретируются.
+- Business operation status всегда `unknown`; analyzer не проверяет DB state, side effects, async jobs или authoritative read-back.
+- Redirect metadata только фиксируется; redirect chains не реконструируются, target не запрашивается.
+- Успешный/ошибочный JSON signal может быть сформирован приложением, proxy, WAF, CDN или cache; SRF не устанавливает origin attribution.
+- PHASE 12 извлекает только allowlisted request hints. JWT claims не проверяются криптографически; custom headers и query/form values — только assertions.
+- Path resource candidates используют allowlisted collection names и UUID/decimal shape; это heuristic locator, не доказательство существования или ownership ресурса.
+- Exact equality relations не доказывают, что сервер использует значение для authorization. Authentication/Authorization status остаются `unknown`; BOLA/IDOR/BFLA/BOPLA findings не создаются.
+- Sensitive Data Analysis — pattern-based candidate detector, а не secret validity checker и не PII ownership proof. Неизвестные/противоречивые charset, недоступные или truncated bodies, неподдерживаемые media types и resource limits дают partial result.
+- JSON parsing ограничен body byte cap; node/depth limits применяются после bounded JSON parse. Analyzer не создаёт sanitized body export: исходные данные остаются локально, evidence содержит только source locator и `[REDACTED]` marker.
+- Detector coverage ограничена allowlisted formats и named fields; entropy-only detection, NLP/NER, OCR, PDF/Office, JavaScript source maps и Android artifacts не реализованы.
 
 ## Следующий рубеж
 
-Следующий этап — проектирование PHASE 10: HTTP Inventory & Endpoint Analysis с решением о CLI workflow. Импортёр пока доступен как Python API, а не как отдельная CLI-команда. Следующий анализ должен группировать только наблюдавшиеся endpoints/operations, сохранять ссылки на source records и не делать выводов о бизнес-успехе только по HTTP status. Реальные browser exporter compatibility tests остаются отдельным критерием до заявления о поддержке конкретного браузера. SQLite, proxy/capture и Security Engines в PHASE 09 не входили.
+Следующий этап — PHASE 14: Business Logic & Stateful Analysis. Он должен строить проверяемые цепочки состояний и инварианты, явно учитывать пропущенные/неоднозначные события и не приписывать бизнес-успех по HTTP status или generic JSON signals. Persistent storage, SQLite, proxy/capture, network actions и vulnerability findings остаются отдельными согласуемыми этапами.

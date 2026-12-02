@@ -64,3 +64,55 @@
 - Добавлены synthetic tests для structured fields, cookie secrecy in diagnostics, compression, idempotency, resource limits и provenance.
 - Независимая локальная проверка: 53 pytest passed; Ruff, compileall, diff/whitespace checks passed.
 - Реальные HAR exports из браузеров ещё не проверялись; CLI integration, persistent storage и Security Engines не входят в этап.
+
+## PHASE 10 — HTTP Inventory & Endpoint Analysis
+
+- Добавлен offline analyzer поверх normalized ImportResult; HAR parser не смешан с endpoint analysis.
+- Endpoint key: canonical origin + exact path; operation key: endpoint + observed HTTP method. IDs deterministic и case-scoped.
+- Canonicalization покрывает scheme/host case, IDNA, IPv6, default ports и empty path. Query, fragment и userinfo не входят в endpoint key.
+- Добавлен inventory query/form parameter names с repeated occurrence counts и source provenance; values не копируются в inventory.
+- Добавлены response status counts и response evidence без business-success labels.
+- Response pairing выполняется только внутри source exchange; ambiguous и orphan messages остаются unattributed.
+- Проверяется соответствие normalized messages canonical Core ProtocolMessage, SourceRecordOccurrence и ReceiptOccurrenceLink текущего ArtifactReceipt.
+- Добавлены bounded limits и safe diagnostics.
+- CLI: `srf http inventory <local-har-path> [--case-id CASE_ID]`; JSON stdout, exit codes 0/1/2.
+- Synthetic tests: endpoint grouping, method separation, exact path behavior, query/form inventory, value secrecy, response pairing, provenance, resource limits и CLI offline behavior.
+- Локальная приёмка: 73 pytest passed; Ruff и compileall passed. PHASE 10 остаётся локальной и не опубликована.
+
+## PHASE 11 — Semantic Response Analysis
+
+- Добавлен отдельный offline analyzer `srf.analyzers.semantic_response` поверх immutable HAR `ImportResult`; Core, HAR adapter и PHASE 10 Inventory не менялись.
+- Разделены observed HTTP status/status class, application JSON signals и business operation status. Business status в v1 всегда `unknown` без endpoint-specific business contract.
+- Разрешены только top-level JSON fields `error`, `errors`, `success`, `ok`; generic `status`, `code`, `message` и nested/vendor-specific поля не интерпретируются.
+- JSON parsing требует заявленного `application/json` или `application/*+json`, полного доступного body, strict UTF-8, duplicate-key rejection и запрета NaN/Infinity.
+- Добавлены per-response/total byte, depth/node/evidence/exchange limits, deterministic assessment/evidence IDs и safe diagnostics без raw JSON/field values.
+- Добавлены JSON Pointer evidence, qualitative confidence, alternative explanations и receipt/occurrence/canonical message provenance checks.
+- Redirect status/metadata фиксируются без redirect following, chain reconstruction или origin attribution.
+- CLI не расширялся: API остаётся отдельным модулем до согласования workflow.
+- Synthetic tests: explicit positive/negative/conflicting signals, ambiguous values, unknown fields, media type conflicts, empty/missing/truncated/malformed body, duplicate keys, invalid UTF-8, resource limits, redirects, pairing, provenance, determinism и offline behavior.
+- Локальная приёмка: 33 targeted tests passed; полный pytest **106 passed**; Ruff и compileall passed. PHASE 11 остаётся локальной и не опубликована.
+
+## PHASE 12 — Identity & Authorization Correlation
+
+- Добавлен отдельный offline analyzer для allowlisted identity/access-control hints из HTTP request messages.
+- Извлекаются Authorization scheme, JWT header/payload metadata, allowlisted top-level claims, identity headers, query/form parameter hints, session/token cookie hints и ограниченные path collection candidates.
+- JWT compact structure разбирается локально; подпись, issuer, audience, expiry и key trust не проверяются. Все claims явно маркируются как unverified.
+- Opaque Authorization credentials и cookie values участвуют только в in-memory exact equality comparison; исходные credentials и значения не попадают в result.
+- Exact equality groups ссылаются на deterministic signal IDs, не содержат raw values и не вычисляют hashes из значений.
+- Добавлены только candidate relations для exact equality между subject/user/resource/tenant hints. Они не означают ownership, authentication success, authorization decision или BOLA.
+- Authentication и Authorization status остаются unknown. Core IdentityContext не мутируется; Findings и CLI workflow не добавлялись.
+- Добавлены receipt/occurrence/canonical ProtocolMessage Provenance checks, duplicate-reference rejection, deterministic IDs, strict parsing и bounded diagnostics/credential/parameter/token/signal processing.
+- Synthetic tests: JWT parsing/duplicate keys, unverified claims, identity headers, query/form/path hints, cookie and opaque credential equality, privacy, type preservation, limits, Provenance, determinism и no-network behavior.
+- Локальная приёмка: 41 targeted tests passed; полный pytest 147 passed; Ruff и compileall passed. PHASE 12 остаётся локальной и не опубликована.
+
+
+## PHASE 13 — Sensitive Data & Secret Analysis
+
+- Добавлен отдельный offline analyzer `srf.analyzers.sensitive_data` с Python API и safe evidence models; CLI workflow не расширялся.
+- Анализируются request/response headers, cookies, URL userinfo/query/fragment/path, HAR form parameters и доступные textual bodies.
+- Добавлены conservative detectors для named credentials, Bearer/Basic, JWT/PEM, GitHub/Slack/Google/AWS/Stripe formats, email/phone/SSN/SNILS/IP, Luhn-valid cards и MOD-97 IBAN.
+- Raw values, URLs, body excerpts, cookie/token values, untrusted selectors и importer exception text не попадают в output. Evidence использует deterministic IDs, validated source selectors, safe field names/JSON Pointers, offsets и постоянный redaction marker.
+- Добавлены charset conflict/allowlist validation, URL/path/cookie/parameter/body/candidate/JSON/evidence/diagnostic limits, safe partial states, strict receipt/occurrence/message provenance и no-network tests.
+- Исправлены occurrence attribution и evidence ID collisions для shared messages, unsafe selectors/diagnostics, sensitive field-name echo, cookie ordinal collision, unbounded cookie parsing, unsupported charset bypass и silent oversized PEM/JWT candidates.
+- Synthetic tests: 51 targeted passed; полный pytest **209 passed**; Ruff check, scoped format check и compileall passed. Реальные browser exports не проверялись. PHASE 13 принята локально; публикация ожидает финальной Git/remote сверки.
+- Отчёт: `docs/reports/PHASE_13_SENSITIVE_DATA_ANALYSIS.md`.

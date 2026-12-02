@@ -9,7 +9,8 @@
 - Python: `C:\Program Files\Python312\python.exe`
 - Venv Python: `C:\PROGI\Bug Hunting\instrumenti\venvs\srf\Scripts\python.exe`
 - GitHub: `crypredator/SecurityResearchFramework`
-- Базовый main commit перед PHASE 09: `0b2962a584906fe58d4dba1d37e4ad1f0e26bf2d`.
+- Baseline перед PHASE 09: `0b2962a584906fe58d4dba1d37e4ad1f0e26bf2d`.
+- PHASE 10–13 development baseline: `97ffd48ab931a863397534d6a92fb8100e333f69` (branch `main`; локальные PHASE 10–13 ожидают commit/push).
 
 ## Что готово
 
@@ -22,8 +23,12 @@
 7. PHASE 07.1 — Source Record Identity Hardening: ArtifactReceipt отделён от SourceRecordOccurrence; добавлен ReceiptOccurrenceLink; повторное поступление тех же байтов в том же деле повторно использует исходное вхождение и сохраняет ссылки Evidence/ProtocolMessage.
 8. PHASE 08 — format-agnostic HTTP Import Contract принят.
 9. PHASE 09 — HAR 1.2 Adapter: normalized HTTP models, ordered headers, body states, form params, request/response cookies, compression metadata, ImportRun/Summary, bounded resource handling, Core identity/provenance и synthetic tests.
+10. PHASE 10 — HTTP Inventory & Endpoint Analysis: conservative endpoint/operation grouping, query/form parameter names, response status evidence, deterministic IDs, Core message/receipt Provenance validation, bounded processing и local CLI.
+11. PHASE 11 — Semantic Response Analysis: bounded offline JSON parsing, explicit top-level application signals, separated HTTP/application/business status, source evidence, qualitative confidence, alternative explanations и receipt/message Provenance.
+12. PHASE 12 — Identity & Authorization Correlation: allowlisted request identity hints, unverified JWT claims, session/token cookie and opaque credential hints, exact equality groups, candidate relations, safe diagnostics и strict Provenance.
+13. PHASE 13 — Sensitive Data & Secret Analysis: credential/PII/financial-data candidates, safe evidence/source selectors, strict charset handling, bounded URL/cookie/body/candidate processing и redaction-only output без raw values.
 
-Проверки после PHASE 09: **53 pytest tests passed**, Ruff — **All checks passed**, compileall passed, whitespace checks passed. Реальные browser exports ещё не проверялись. Базовый commit перед PHASE 09: `0b2962a584906fe58d4dba1d37e4ad1f0e26bf2d`. Итоговый опубликованный SHA определяется GitHub main.
+Проверки после PHASE 13: **51 targeted Sensitive Data tests**, полный pytest — **209 passed**, Ruff check и format check изменённых путей прошли, compileall passed. PHASE 10–13 локально приняты; commit/push ожидают финальной Git/remote сверки. Baseline `97ffd48ab931a863397534d6a92fb8100e333f69`. Реальные browser exports ещё не проверялись.
 
 ## Важные границы
 
@@ -100,4 +105,18 @@ GitHub main — источник принятого состояния, лока
 
 PHASE 09 реализована и прошла локальную независимую приёмку. Импортёр доступен как `srf.integrations.http.har.import_artifact(case, stream, options)`. Поддерживаются HAR 1.2 request/response, ordered headers, body states/Base64, `postData.params` как отдельный view, HAR cookies, compression metadata, ImportRun/Summary, повторный импорт и ReceiptOccurrenceLinks. `max_entries` ограничивает число нормализуемых записей; Provenance создаётся для всех обнаруженных entries до абсолютного hard ceiling 100,000. При превышении per-run лимита результат partial с `skipped_records`; выше hard ceiling — artifact-level failed без occurrence allocation.
 
-Использовать только synthetic fixture `tests/fixtures/http/synthetic_har_1_2.json`; реальные browser exports не проверялись. Проверки: pytest 53 passed, Ruff и compileall passed. Core Identity v2 не менялся. ChatGPT выполняет небольшие ограниченные изменения и локальный review через Desktop Commander; Codex оставлять для сложных многомодульных задач и высокорискового рефакторинга. Следующий этап — спроектировать PHASE 10 HTTP Inventory & Endpoint Analysis и решить, как подключить импорт в CLI. Не вводить SQLite, proxy/capture, сетевые действия или Security Engines без отдельного решения.
+PHASE 10 реализована локально. API: `srf.analyzers.http_inventory.analyze_http_inventory(import_result, options)`. Endpoint identity — canonical origin + exact path; operation identity — endpoint + observed method. Query/form parameter names сохраняются без values; response status codes не получают business-success label. Неоднозначное pairing не угадывается, сообщения без canonical Core provenance не включаются в inventory. Path-template inference, JSON body keys, HAR queryString independent view, persistent storage и дополнительные adapters не входят в фазу.
+
+CLI: `srf http inventory <local-har-path> [--case-id CASE_ID]`. JSON выводится в stdout; exit codes 0/1/2 означают complete/partial/failed. Smoke test на synthetic HAR: 4 exchanges, 4 requests, 4 responses, 3 endpoints, 3 operations, 0 unattributed. PHASE 10 baseline проверки: 73 pytest passed, Ruff и compileall passed. Реальные browser exports не проверялись.
+
+PHASE 11 реализована локально как `srf.analyzers.semantic_response.analyze_semantic_responses(import_result, options)`. Она извлекает только top-level JSON signals `error`, `errors`, `success`, `ok` при подтверждённом JSON media type и полном доступном body. HTTP status, application status и business operation status независимы; business status остаётся `unknown` без endpoint-specific contract. Evidence хранит JSON Pointer, source selector, message/occurrence IDs и безопасную форму значения, но не raw field values. Добавлены duplicate-key rejection, strict UTF-8, MIME conflict checks, depth/node/byte/evidence limits, redirect metadata observations без follow-up и receipt/message Provenance checks.
+
+PHASE 11 targeted tests: 33 passed. Полный pytest после PHASE 11: 106 passed; Ruff и compileall passed. Использовались только synthetic fixtures. Реальные browser exports не проверялись.
+
+PHASE 12 реализована локально как `srf.analyzers.identity_authorization.analyze_identity_authorization(import_result, options)`. Analyzer анализирует только request messages с проверенной receipt/occurrence/canonical message Provenance. Извлекает allowlisted identity hints из Authorization scheme/JWT header+payload, request headers, URL query, HAR form params, session/token cookies и ограниченных path collection candidates. JWT claims всегда unverified; signature/issuer/audience/expiry не проверяются. Opaque credentials, cookie values, claim values, header/query/form values и path IDs не попадают в output; exact equality groups ссылаются только на signal IDs. Candidate relations не доказывают ownership/BOLA. Authentication и Authorization status остаются unknown. Core IdentityContext не мутируется; Findings и network I/O не создаются.
+
+PHASE 12 targeted tests: 41 passed. Полный pytest после PHASE 12: 147 passed; Ruff и compileall passed. Только synthetic HAR fixtures. Реальные browser exports не проверялись.
+
+PHASE 13 реализована локально как `srf.analyzers.sensitive_data.analyze_sensitive_data(import_result, options)`. Analyzer сканирует request/response headers, cookies, URL userinfo/query/fragment/path, HAR form params и полностью доступные textual bodies. Обнаруживаются conservative candidates: named secrets, Bearer/Basic, JWT/PEM, known API-token prefixes, email/phone/SSN/SNILS/IP, Luhn-valid cards и MOD-97 IBAN. Raw values, URL, body excerpts, untrusted selectors и importer exception text не возвращаются; evidence содержит только deterministic IDs, validated selector, safe field name/JSON Pointer, offsets и `[REDACTED]`. Добавлены charset conflict/allowlist checks, URL/path/cookie/parameter/candidate/JSON/evidence limits, strict receipt/occurrence/message provenance и no-network tests. Analyzer не проверяет validity/ownership, не создаёт Findings, не меняет source artifact и не добавляет CLI.
+
+PHASE 13 targeted tests: 48 passed. Полный pytest: 195 passed; Ruff check/format и compileall passed. Использовались только synthetic HAR fixtures. Реальные browser exports не проверялись. PHASE 10–13 ожидают commit/push на GitHub после итогового diff/security review. Следующий этап — PHASE 14 Business Logic & Stateful Analysis.

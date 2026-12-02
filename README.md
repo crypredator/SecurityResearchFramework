@@ -8,11 +8,15 @@ SRF — самостоятельный локальный Security Research Fram
 
 - Python package version: `0.1.0`.
 - Python: `3.12.x`.
-- Реализованы CLI, immutable domain models и in-memory `ResearchCase` validation.
-- Core включает Artifact / Receipt / Occurrence identity, ProtocolMessage identity, Evidence, Claim, IdentityContext и AnalystAssessment.
-- Последняя локальная проверка перед первоначальной публикацией: `30 passed`, Ruff: `All checks passed`.
+- Реализованы immutable domain models, in-memory `ResearchCase` validation и offline HAR 1.2 import.
+- PHASE 10 добавляет HTTP endpoint/operation inventory с deterministic IDs, query/form parameter names и Provenance.
+- PHASE 11 добавляет offline Semantic Response Analysis: HTTP status, application JSON signals и business status разделены; business status остаётся `unknown` без endpoint-specific contract.
+- PHASE 12 добавляет Identity & Authorization Correlation: allowlisted identity hints, unverified JWT claims, exact equality groups и candidate relations без вывода об ownership или BOLA.
+- PHASE 13 добавляет offline Sensitive Data Analysis: credential/PII/financial-data candidates, безопасные source locators, masking markers и bounded scanning без сохранения raw values.
+- CLI поддерживает `srf http inventory <local-har-path> [--case-id CASE_ID]`; четыре analyzer доступны как Python API, Sensitive Data Analysis не добавляет CLI workflow.
+- Последняя локальная проверка: `209 passed`, `ruff check .` и format check изменённых файлов пройдены, compileall passed.
 
-Core пока не является полноценным HTTP-анализатором: импорт HAR/Burp/Raw HTTP, постоянное хранилище, корреляционные и security engines ещё не реализованы.
+SRF пока не выполняет endpoint-specific business outcome verification, async state correlation, WAF/cache attribution или vulnerability detection. Persistent storage и дополнительные import adapters ещё не реализованы.
 
 ## Принципы
 
@@ -29,6 +33,7 @@ Core пока не является полноценным HTTP-анализат
 $python = 'C:\PROGI\Bug Hunting\instrumenti\venvs\srf\Scripts\python.exe'
 & $python -m srf --help
 & $python -m srf --version
+& $python -m srf http inventory .\capture.har --case-id demo
 & $python -m pytest
 & $python -m ruff check .
 ```
@@ -47,6 +52,10 @@ $python = 'C:\PROGI\Bug Hunting\instrumenti\venvs\srf\Scripts\python.exe'
 - [Vulnerability Coverage Matrix](docs/VULNERABILITY_COVERAGE_MATRIX.md)
 - [Core Observation Model](docs/CORE_OBSERVATION_MODEL.md)
 - [Core Hardening Contract](docs/CORE_HARDENING.md)
+- [HTTP Inventory Contract](docs/HTTP_INVENTORY_CONTRACT.md)
+- [Semantic Response Analysis Contract](docs/SEMANTIC_RESPONSE_ANALYSIS_CONTRACT.md)
+- [Identity & Authorization Correlation Contract](docs/IDENTITY_AUTHORIZATION_CORRELATION_CONTRACT.md)
+- [Sensitive Data Analysis Contract](docs/SENSITIVE_DATA_ANALYSIS_CONTRACT.md)
 - [Project Status](docs/PROJECT_STATUS.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Development Log](docs/DEVELOPMENT_LOG.md)
