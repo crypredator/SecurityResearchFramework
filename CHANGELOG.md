@@ -53,3 +53,14 @@
 - Burp, ZAP, Caido и другие инструменты остаются необязательными источниками; предварительный первый профиль — HAR 1.2.
 - Добавлен ручной synthetic HAR reference fixture без реальных захватов; совместимость с фактическим браузерным экспортом ещё не проверена.
 - Импортёр, Core changes, SQLite и Security Engines в PHASE 08 не реализованы.
+
+## PHASE 09 — HAR 1.2 Adapter & Structured Fields
+
+- Реализован offline HAR 1.2 import API поверх Core Identity v2 без изменения Core.
+- Нормализуются request/response, ordered headers, Body views и явный Base64; исходные HAR bytes остаются отдельным ArtifactBlob identity.
+- Сохранены HAR `request.postData.params` как отдельные структурированные поля, request/response cookies и `content.compression` metadata без wire-level claims.
+- Повторный импорт сохраняет identity; конфликтующий ProtocolMessage не создаёт противоречивый normalized view.
+- `max_entries` ограничивает число нормализуемых записей, при этом все обнаруженные entries до абсолютного hard ceiling 100,000 получают Occurrence/ReceiptOccurrenceLink; пропуски отражаются в `skipped_records`.
+- Добавлены synthetic tests для structured fields, cookie secrecy in diagnostics, compression, idempotency, resource limits и provenance.
+- Независимая локальная проверка: 53 pytest passed; Ruff, compileall, diff/whitespace checks passed.
+- Реальные HAR exports из браузеров ещё не проверялись; CLI integration, persistent storage и Security Engines не входят в этап.

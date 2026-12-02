@@ -5,8 +5,8 @@
 | № | Приоритет | Ориентир | Проверяемый результат |
 | --- | --- | --- | --- |
 | 1 | Core Observation Model | v0.2 | Наблюдения с источником, независимыми статусами, контекстом и явной неопределённостью. |
-| 2 | Format-Agnostic HTTP Import | v0.2 | Общий import contract; первый адаптер по зафиксированному решению и тестовым образцам, учёт provenance, пропусков и повторного импорта. Ни один vendor/source не обязателен. |
-| 3 | Endpoint & API Inventory | v0.3 | Только наблюдавшиеся origin, методы и операции со ссылками на примеры и основанием группировки. |
+| 2 | Format-Agnostic HTTP Import | v0.2 | Общий import contract и HAR 1.2 offline adapter; Provenance, body states, structured fields, resource limits и повторный импорт. CLI workflow и дополнительные adapters — отдельно. |
+| 3 | Endpoint & API Inventory + Import CLI | v0.3 | CLI workflow для локального HAR import и инвентарь только наблюдавшихся origin, methods и operations со ссылками на source records и основанием группировки. |
 | 4 | Semantic Response Analysis | v0.3 | Различение результата HTTP, приложения и бизнес-операции с учётом посредников. |
 | 5 | Identity & Authorization Correlation | v0.4 | Связь субъектов, tenant и объектов с известной политикой либо открытым вопросом. |
 | 6 | Sensitive Data & Secret Analysis | v0.5–0.7 | Локальная классификация данных и маскирование. Артефакты JS и Android расширяют контекст. |

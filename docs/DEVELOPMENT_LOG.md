@@ -34,3 +34,13 @@
 ## 2026-12-01 — PHASE 08: Format-Agnostic HTTP Import Contract
 
 Согласован общий offline import contract без привязки к Burp Suite или другому vendor. Уточнены source locators, устойчивые message slots, представления оригинала и derived body, порядок headers, provenance, partial imports, безопасная диагностика и resource limits. Для PHASE 09 предварительно выбран HAR 1.2 по опубликованной спецификации и ручному synthetic reference fixture. Проверка actual browser export остаётся отдельной задачей приёмки; никакой importer code не реализован. Рабочее разделение ChatGPT/Codex зафиксировано в HANDOFF.
+
+## 2026-12-02 — PHASE 09: HTTP Import Foundation & HAR 1.2 Adapter
+
+Реализован offline HAR 1.2 adapter поверх существующего Core Identity v2. Import API возвращает immutable ImportResult с ResearchCase, receipt, normalized exchanges, ImportRun/Summary и безопасными diagnostics. Добавлены ordered headers, Body states, Base64 derived bytes, исходные locators, устойчивые message slots, повторный импорт и conflict handling без изменения Core.
+
+В завершающем structured-fields review добавлены отдельные модели HAR postData.params и request/response cookies (с сохранением ordinal и доступных атрибутов), а также content.compression metadata. Параметры не реконструируют отсутствующее body; cookies не объединяются с Cookie/Set-Cookie headers; compression не трактуется как доказательство wire compression.
+
+Resource semantics: per-run max_entries ограничивает нормализацию; provenance всех обнаруженных entries регистрируется до абсолютного hard ceiling 100,000. Необработанные записи отражаются в skipped_records и partial status. При превышении абсолютного ceiling импорт завершается artifact-level failed до allocation Occurrences.
+
+Независимая проверка на Python 3.12.6: pytest 53 passed; Ruff All checks passed; compileall passed; git diff --check и отдельная проверка whitespace новых файлов прошли. Secret-signature scan по исходникам и тестам совпадений не дал. Использовались только synthetic fixtures. Реальные browser exports не проверялись; CLI import command, SQLite, proxy/capture и Security Engines не реализовывались.

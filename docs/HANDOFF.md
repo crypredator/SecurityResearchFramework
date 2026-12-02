@@ -1,6 +1,6 @@
 # SRF — Development Handoff
 
-**Актуальность:** 1 декабря 2026 года.
+**Актуальность:** 2 декабря 2026 года.
 
 ## Рабочие пути
 
@@ -9,7 +9,7 @@
 - Python: `C:\Program Files\Python312\python.exe`
 - Venv Python: `C:\PROGI\Bug Hunting\instrumenti\venvs\srf\Scripts\python.exe`
 - GitHub: `crypredator/SecurityResearchFramework`
-- Базовый main commit перед PHASE 08: `17f9b35764c013c403e4e7940e2122d55da074a8`
+- Базовый main commit перед PHASE 09: `0b2962a584906fe58d4dba1d37e4ad1f0e26bf2d`.
 
 ## Что готово
 
@@ -20,8 +20,10 @@
 5. Core Observation Model и отдельный Core Hardening Contract.
 6. Python Core: immutable Pydantic models, in-memory ResearchCase validation, provenance, deterministic IDs, registration semantics и safe diagnostics.
 7. PHASE 07.1 — Source Record Identity Hardening: ArtifactReceipt отделён от SourceRecordOccurrence; добавлен ReceiptOccurrenceLink; повторное поступление тех же байтов в том же деле повторно использует исходное вхождение и сохраняет ссылки Evidence/ProtocolMessage.
+8. PHASE 08 — format-agnostic HTTP Import Contract принят.
+9. PHASE 09 — HAR 1.2 Adapter: normalized HTTP models, ordered headers, body states, form params, request/response cookies, compression metadata, ImportRun/Summary, bounded resource handling, Core identity/provenance и synthetic tests.
 
-Проверки после PHASE 07.1: **33 pytest tests passed**, Ruff — **All checks passed**, `git diff --check` — без замечаний.
+Проверки после PHASE 09: **53 pytest tests passed**, Ruff — **All checks passed**, compileall passed, whitespace checks passed. Реальные browser exports ещё не проверялись. Базовый commit перед PHASE 09: `0b2962a584906fe58d4dba1d37e4ad1f0e26bf2d`. Итоговый опубликованный SHA определяется GitHub main.
 
 ## Важные границы
 
@@ -96,4 +98,6 @@ GitHub main — источник принятого состояния, лока
 
 ## Следующий этап
 
-PHASE 08 — архитектурный [format-agnostic HTTP Import Contract](HTTP_IMPORT_ADAPTER_CONTRACT.md) согласован. Решение о первом профиле описано в [отчёте](reports/PHASE_08_HTTP_IMPORT_CONTRACT.md). PHASE 09: общий in-memory ImportResult и один HAR 1.2 adapter, без обязательных внешних инструментов. Использовать `tests/fixtures/http/synthetic_har_1_2.json` (ручной synthetic reference, не реальный экспорт) и дополнительные синтетические тесты. Проверка конкретного браузерного exporter остаётся открытой до приёмки совместимости. Codex — High для ограниченной многомодульной реализации; ChatGPT — независимый review. Не менять Core identity, не вводить SQLite, proxy/capture, сетевые действия или Security Engines. Не коммитить и не выполнять push из задания реализации без отдельного согласия.
+PHASE 09 реализована и прошла локальную независимую приёмку. Импортёр доступен как `srf.integrations.http.har.import_artifact(case, stream, options)`. Поддерживаются HAR 1.2 request/response, ordered headers, body states/Base64, `postData.params` как отдельный view, HAR cookies, compression metadata, ImportRun/Summary, повторный импорт и ReceiptOccurrenceLinks. `max_entries` ограничивает число нормализуемых записей; Provenance создаётся для всех обнаруженных entries до абсолютного hard ceiling 100,000. При превышении per-run лимита результат partial с `skipped_records`; выше hard ceiling — artifact-level failed без occurrence allocation.
+
+Использовать только synthetic fixture `tests/fixtures/http/synthetic_har_1_2.json`; реальные browser exports не проверялись. Проверки: pytest 53 passed, Ruff и compileall passed. Core Identity v2 не менялся. ChatGPT выполняет небольшие ограниченные изменения и локальный review через Desktop Commander; Codex оставлять для сложных многомодульных задач и высокорискового рефакторинга. Следующий этап — спроектировать PHASE 10 HTTP Inventory & Endpoint Analysis и решить, как подключить импорт в CLI. Не вводить SQLite, proxy/capture, сетевые действия или Security Engines без отдельного решения.
