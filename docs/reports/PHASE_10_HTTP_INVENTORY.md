@@ -1,7 +1,7 @@
 # PHASE 10 — HTTP Inventory & Endpoint Analysis
 
 **Дата:** 2026-12-02
-**Статус:** реализовано, проверено и включено в integration commit `39ff8170a8369f0fe633adf18ef529dd51a9b563`; push ожидает remote verification.
+**Статус:** реализовано, проверено и опубликовано в GitHub; integration commit `39ff8170a8369f0fe633adf18ef529dd51a9b563`, remote `main` SHA `6531f26e284502a260fdf2bc17019b19f50c0a32`.
 **Baseline:** 97ffd48ab931a863397534d6a92fb8100e333f69.
 **Runtime:** Python 3.12.6 x64.
 

@@ -57,7 +57,7 @@ Inventory собирает query parameter names из URL и form parameter name
 
 Добавлен CLI workflow `srf http inventory <local-har-path> [--case-id CASE_ID]`. Он читает только локальный файл, выполняет HAR import и inventory, выводит JSON в stdout и не сохраняет persistent state. Exit codes: 0 complete, 1 partial, 2 failed. Сетевые действия не выполняются.
 
-Проверки на Python 3.12.6: полный pytest 73 passed; Ruff All checks passed; compileall passed. CLI smoke test на synthetic HAR: 4 exchanges, 4 requests, 4 responses, 3 endpoints, 3 operations, 0 unattributed. Реальные browser exports не использовались. PHASE 10 включена в integration commit `39ff8170a8369f0fe633adf18ef529dd51a9b563`; push ожидает remote verification.
+Проверки на Python 3.12.6: полный pytest 73 passed; Ruff All checks passed; compileall passed. CLI smoke test на synthetic HAR: 4 exchanges, 4 requests, 4 responses, 3 endpoints, 3 operations, 0 unattributed. Реальные browser exports не использовались. PHASE 10 опубликована в GitHub в integration commit `39ff8170a8369f0fe633adf18ef529dd51a9b563`; remote `main` SHA `6531f26e284502a260fdf2bc17019b19f50c0a32`.
 
 ## 2026-12-02 — PHASE 11: Semantic Response Analysis
 
@@ -73,7 +73,7 @@ V1 распознаёт только top-level fields `error`, `errors`, `succes
 
 Добавлены bounded options: exchanges, JSON bytes per response и per run, nesting depth, node count, per-response и total evidence. IDs deterministic; diagnostics allowlisted; raw response body, JSON field values и redirect target не попадают в semantic output. CLI не расширялся: analyzer доступен как Python API до отдельного решения о workflow.
 
-Проверки на Python 3.12.6: targeted semantic tests **33 passed**; полный pytest **106 passed**; Ruff All checks passed; compileall passed. Только synthetic HAR fixtures; реальные browser exports не проверялись. PHASE 10–11 включены в integration commit `39ff8170a8369f0fe633adf18ef529dd51a9b563`; push ожидает remote verification.
+Проверки на Python 3.12.6: targeted semantic tests **33 passed**; полный pytest **106 passed**; Ruff All checks passed; compileall passed. Только synthetic HAR fixtures; реальные browser exports не проверялись. PHASE 10–11 опубликованы в GitHub в integration commit `39ff8170a8369f0fe633adf18ef529dd51a9b563`; remote `main` SHA `6531f26e284502a260fdf2bc17019b19f50c0a32`.
 
 ## 2026-12-02 — PHASE 12: Identity & Authorization Correlation
 
@@ -89,7 +89,7 @@ Derived relations ограничены exact equality между subject/user re
 
 До анализа проверяются canonical ArtifactReceipt, SourceRecordOccurrence, ReceiptOccurrenceLink и canonical ProtocolMessage. Duplicate exchange/request references исключаются. Analyzer не делает network I/O, не следует redirects, не создаёт Core Evidence/Observation/Claim/Finding и не добавляет CLI workflow. Добавлены bounded limits для exchanges, diagnostics, signals, JWT tokens/header/payload, candidate values, parameters, headers, cookies и path segments.
 
-Проверки на Python 3.12.6: targeted identity tests **41 passed**; полный pytest **147 passed**; Ruff All checks passed; compileall passed. Использовались только synthetic HAR fixtures; реальные browser exports не проверялись. PHASE 10–12 включены в integration commit `39ff8170a8369f0fe633adf18ef529dd51a9b563`; после cross-phase hardening текущий targeted suite Identity — 47 tests.
+Проверки на Python 3.12.6: targeted identity tests **41 passed**; полный pytest **147 passed**; Ruff All checks passed; compileall passed. Использовались только synthetic HAR fixtures; реальные browser exports не проверялись. PHASE 10–12 опубликованы в GitHub в integration commit `39ff8170a8369f0fe633adf18ef529dd51a9b563`; после cross-phase hardening текущий targeted suite Identity — 47 tests. Remote `main` SHA `6531f26e284502a260fdf2bc17019b19f50c0a32`.
 
 
 ## 2026-12-02 — PHASE 13: Sensitive Data & Secret Analysis
@@ -106,4 +106,4 @@ Security review выявил и исправил: потенциально не�
 
 Analyzer не делает network I/O, не пишет на диск, не мутирует ResearchCase/source artifact, не проверяет validity/ownership credentials, не подтверждает authentication/authorization, не создаёт Findings и не генерирует sanitized body export. Binary/unknown media types, unavailable/truncated/ambiguous bodies и превышения resource limits приводят к safe partial diagnostics; отсутствие detections не доказывает отсутствие секретов.
 
-Проверки на Python 3.12.6 x64: targeted Sensitive Data tests **51 passed**; полный pytest **209 passed**; `ruff check .`, format check изменённых analyzer/CLI/test paths и compileall прошли. Полный repository format check отмечает два unchanged baseline-файла PHASE 09. Все fixtures синтетические; реальные browser exports не проверялись. PHASE 10–13 включены в integration commit `39ff8170a8369f0fe633adf18ef529dd51a9b563`; push ожидает финальную remote verification.
+Проверки на Python 3.12.6 x64: targeted Sensitive Data tests **51 passed**; полный pytest **209 passed**; `ruff check .`, format check изменённых analyzer/CLI/test paths и compileall прошли. Полный repository format check отмечает два unchanged baseline-файла PHASE 09. Все fixtures синтетические; реальные browser exports не проверялись. PHASE 10–13 опубликованы в GitHub; integration commit `39ff8170a8369f0fe633adf18ef529dd51a9b563`, remote `main` SHA `6531f26e284502a260fdf2bc17019b19f50c0a32`.

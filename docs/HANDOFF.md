@@ -11,7 +11,8 @@
 - GitHub: `crypredator/SecurityResearchFramework`
 - Baseline перед PHASE 09: `0b2962a584906fe58d4dba1d37e4ad1f0e26bf2d`.
 - PHASE 10–13 baseline: `97ffd48ab931a863397534d6a92fb8100e333f69`.
-- PHASE 10–13 integration commit: `39ff8170a8369f0fe633adf18ef529dd51a9b563` (branch `main`; push ожидает финальной remote сверки).
+- PHASE 10–13 integration commit: `39ff8170a8369f0fe633adf18ef529dd51a9b563`.
+- GitHub `main` после публикации: `6531f26e284502a260fdf2bc17019b19f50c0a32`.
 
 ## Что готово
 
@@ -29,7 +30,7 @@
 12. PHASE 12 — Identity & Authorization Correlation: allowlisted request identity hints, unverified JWT claims, session/token cookie and opaque credential hints, exact equality groups, candidate relations, safe diagnostics и strict Provenance.
 13. PHASE 13 — Sensitive Data & Secret Analysis: credential/PII/financial-data candidates, safe evidence/source selectors, strict charset handling, bounded URL/cookie/body/candidate processing и redaction-only output без raw values.
 
-Проверки после PHASE 13: **51 targeted Sensitive Data tests**, полный pytest — **209 passed**, Ruff check и format check изменённых путей прошли, compileall passed. PHASE 10–13 локально приняты и закоммичены в `39ff8170a8369f0fe633adf18ef529dd51a9b563`; push ожидает финальной Git/remote сверки. Реальные browser exports ещё не проверялись.
+Проверки после PHASE 13: **51 targeted Sensitive Data tests**, полный pytest — **209 passed**, Ruff check и format check изменённых путей прошли, compileall passed. PHASE 10–13 приняты и опубликованы в GitHub; integration commit `39ff8170a8369f0fe633adf18ef529dd51a9b563`, current remote `main` SHA `6531f26e284502a260fdf2bc17019b19f50c0a32`. Реальные browser exports ещё не проверялись.
 
 ## Важные границы
 
