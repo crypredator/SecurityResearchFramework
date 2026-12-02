@@ -1,7 +1,7 @@
 # PHASE 11 — Semantic Response Analysis
 
 **Дата:** 2026-12-02
-**Статус:** реализовано локально, проверки пройдены; commit/push не выполнялись.
+**Статус:** реализовано, проверено и включено в integration commit `39ff8170a8369f0fe633adf18ef529dd51a9b563`; push ожидает remote verification.
 **Baseline:** 97ffd48ab931a863397534d6a92fb8100e333f69.
 **Runtime:** Python 3.12.6 x64.
 
@@ -107,4 +107,4 @@ V1 не определяет business success/failure, не знает endpoint-
 
 Следующий этап — PHASE 12: Identity & Authorization Correlation. Он должен связать субъектов, tenant, roles, sessions и resources только при наличии evidence и не выводить BOLA/IDOR из одного response status difference.
 
-PHASE 10 и PHASE 11 остаются локальными, без commit/push.
+PHASE 10 и PHASE 11 включены в integration commit `39ff8170a8369f0fe633adf18ef529dd51a9b563`.

@@ -1,7 +1,7 @@
 # PHASE 10 — HTTP Inventory & Endpoint Analysis
 
 **Дата:** 2026-12-02
-**Статус:** реализовано локально, проверки пройдены; commit/push не выполнялись.
+**Статус:** реализовано, проверено и включено в integration commit `39ff8170a8369f0fe633adf18ef529dd51a9b563`; push ожидает remote verification.
 **Baseline:** 97ffd48ab931a863397534d6a92fb8100e333f69.
 **Runtime:** Python 3.12.6 x64.
 
@@ -105,4 +105,4 @@ CLI открывает локальный binary file и вызывает сущ
 
 Следующий этап — PHASE 11 Semantic Response Analysis: раздельная модель HTTP transport status, application status и business operation status с evidence, alternative explanations и uncertainty. Не трактовать HTTP 200 как бизнес-успех.
 
-PHASE 10 не коммитилась и не публиковалась. Любой commit/push требует отдельного согласия пользователя.
+PHASE 10 включена в integration commit `39ff8170a8369f0fe633adf18ef529dd51a9b563` вместе с PHASE 11–13; публикация выполняется обычным push после финальной сверки.

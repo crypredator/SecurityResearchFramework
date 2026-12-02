@@ -1,7 +1,7 @@
 # PHASE 12 — Identity & Authorization Correlation
 
 **Дата:** 2026-12-02
-**Статус:** реализовано локально; приёмка пройдена. Commit/push не выполнялись.
+**Статус:** реализовано, проверено и включено в integration commit `39ff8170a8369f0fe633adf18ef529dd51a9b563`; push ожидает remote verification.
 **Baseline:** 97ffd48ab931a863397534d6a92fb8100e333f69.
 **Runtime:** Python 3.12.6 x64.
 
@@ -111,4 +111,4 @@ PHASE 12 — это identity hint extraction и exact equality correlation, не
 
 Следующий этап по roadmap — PHASE 13: Sensitive Data & Secret Analysis. Он должен классифицировать локальные данные и секреты, сохранять Provenance и обеспечивать безопасное masking.
 
-PHASE 10–12 остаются локальными, без commit/push.
+PHASE 10–12 включены в integration commit `39ff8170a8369f0fe633adf18ef529dd51a9b563` вместе с PHASE 13; публикация выполняется обычным push после финальной сверки.

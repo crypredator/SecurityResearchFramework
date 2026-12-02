@@ -1,6 +1,6 @@
 # SRF — Project Status
 
-**Состояние на 2 декабря 2026 года.** PHASE 07.1 Core, PHASE 08 HTTP Import Contract, PHASE 09 HAR 1.2 Adapter, PHASE 10 HTTP Inventory, PHASE 11 Semantic Response Analysis, PHASE 12 Identity & Authorization Correlation и PHASE 13 Sensitive Data Analysis реализованы и прошли локальную проверку. PHASE 10–13 остаются локальными, без commit/push. Baseline: `97ffd48ab931a863397534d6a92fb8100e333f69`.
+**Состояние на 2 декабря 2026 года.** PHASE 07.1 Core, PHASE 08 HTTP Import Contract, PHASE 09 HAR 1.2 Adapter, PHASE 10 HTTP Inventory, PHASE 11 Semantic Response Analysis, PHASE 12 Identity & Authorization Correlation и PHASE 13 Sensitive Data Analysis реализованы и прошли локальную проверку. PHASE 10–13 опубликованы локальным commit `39ff8170a8369f0fe633adf18ef529dd51a9b563` на ветке `main`; push ожидает финальной проверки remote. Baseline: `97ffd48ab931a863397534d6a92fb8100e333f69`.
 
 ## Реализовано
 

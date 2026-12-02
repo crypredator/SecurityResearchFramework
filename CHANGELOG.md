@@ -77,7 +77,7 @@
 - Добавлены bounded limits и safe diagnostics.
 - CLI: `srf http inventory <local-har-path> [--case-id CASE_ID]`; JSON stdout, exit codes 0/1/2.
 - Synthetic tests: endpoint grouping, method separation, exact path behavior, query/form inventory, value secrecy, response pairing, provenance, resource limits и CLI offline behavior.
-- Локальная приёмка: 73 pytest passed; Ruff и compileall passed. PHASE 10 остаётся локальной и не опубликована.
+- Локальная приёмка: 73 pytest passed; Ruff и compileall passed. PHASE 10 включена в integration commit `39ff8170a8369f0fe633adf18ef529dd51a9b563`.
 
 ## PHASE 11 — Semantic Response Analysis
 
@@ -90,7 +90,7 @@
 - Redirect status/metadata фиксируются без redirect following, chain reconstruction или origin attribution.
 - CLI не расширялся: API остаётся отдельным модулем до согласования workflow.
 - Synthetic tests: explicit positive/negative/conflicting signals, ambiguous values, unknown fields, media type conflicts, empty/missing/truncated/malformed body, duplicate keys, invalid UTF-8, resource limits, redirects, pairing, provenance, determinism и offline behavior.
-- Локальная приёмка: 33 targeted tests passed; полный pytest **106 passed**; Ruff и compileall passed. PHASE 11 остаётся локальной и не опубликована.
+- Локальная приёмка: 33 targeted tests passed; полный pytest **106 passed**; Ruff и compileall passed. PHASE 11 включена в integration commit `39ff8170a8369f0fe633adf18ef529dd51a9b563`; после cross-phase hardening текущий targeted suite — 38 tests.
 
 ## PHASE 12 — Identity & Authorization Correlation
 
@@ -103,7 +103,7 @@
 - Authentication и Authorization status остаются unknown. Core IdentityContext не мутируется; Findings и CLI workflow не добавлялись.
 - Добавлены receipt/occurrence/canonical ProtocolMessage Provenance checks, duplicate-reference rejection, deterministic IDs, strict parsing и bounded diagnostics/credential/parameter/token/signal processing.
 - Synthetic tests: JWT parsing/duplicate keys, unverified claims, identity headers, query/form/path hints, cookie and opaque credential equality, privacy, type preservation, limits, Provenance, determinism и no-network behavior.
-- Локальная приёмка: 41 targeted tests passed; полный pytest 147 passed; Ruff и compileall passed. PHASE 12 остаётся локальной и не опубликована.
+- Локальная приёмка: 41 targeted tests passed; полный pytest 147 passed; Ruff и compileall passed. PHASE 12 включена в integration commit `39ff8170a8369f0fe633adf18ef529dd51a9b563`; после cross-phase hardening текущий targeted suite — 47 tests.
 
 
 ## PHASE 13 — Sensitive Data & Secret Analysis
@@ -114,5 +114,5 @@
 - Raw values, URLs, body excerpts, cookie/token values, untrusted selectors и importer exception text не попадают в output. Evidence использует deterministic IDs, validated source selectors, safe field names/JSON Pointers, offsets и постоянный redaction marker.
 - Добавлены charset conflict/allowlist validation, URL/path/cookie/parameter/body/candidate/JSON/evidence/diagnostic limits, safe partial states, strict receipt/occurrence/message provenance и no-network tests.
 - Исправлены occurrence attribution и evidence ID collisions для shared messages, unsafe selectors/diagnostics, sensitive field-name echo, cookie ordinal collision, unbounded cookie parsing, unsupported charset bypass и silent oversized PEM/JWT candidates.
-- Synthetic tests: 51 targeted passed; полный pytest **209 passed**; Ruff check, scoped format check и compileall passed. Реальные browser exports не проверялись. PHASE 13 принята локально; публикация ожидает финальной Git/remote сверки.
+- Synthetic tests: 51 targeted passed; полный pytest **209 passed**; Ruff check, scoped format check и compileall passed. Реальные browser exports не проверялись. PHASE 13 включена в integration commit `39ff8170a8369f0fe633adf18ef529dd51a9b563`; публикация выполняется обычным push после финальной remote сверки.
 - Отчёт: `docs/reports/PHASE_13_SENSITIVE_DATA_ANALYSIS.md`.
