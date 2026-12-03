@@ -157,7 +157,7 @@ analysis_status=partial in this benchmark is expected: output member caps are de
 - Полный Ruff format check всего репозитория выявил две ранее существовавшие форматирующие разницы в `src/srf/integrations/http/har.py` и `tests/test_har_import.py`. Эти файлы не изменялись в PHASE 14.2 и намеренно не форматировались, чтобы не затронуть HAR Adapter вне scope.
 - Изменённые и новые файлы проверены на high-confidence PEM/AWS/GitHub/Google/Slack/Stripe/JWT patterns; совпадений не найдено. В changeset нет HAR/PCAP/JWT/key/database capture files; fixtures остаются synthetic.
 - Static review analyzer source: no network client, socket, subprocess or shell-execution API references. Benchmark reports `network_access=none`.
-- Working tree содержит только PHASE 14.2 source, tests, benchmark и связанные docs; commit/push ещё не выполнялись.
+- Working tree после публикации чистый; PHASE 14.2 source, tests, benchmark и docs опубликованы в main commit `a55189ab6150bf9b57549246ac05eb673e7c4f0f`.
 
 ### Independent review and hardening — 2026-12-04
 
