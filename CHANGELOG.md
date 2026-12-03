@@ -116,3 +116,22 @@
 - Исправлены occurrence attribution и evidence ID collisions для shared messages, unsafe selectors/diagnostics, sensitive field-name echo, cookie ordinal collision, unbounded cookie parsing, unsupported charset bypass и silent oversized PEM/JWT candidates.
 - Synthetic tests: 51 targeted passed; полный pytest **209 passed**; Ruff check, scoped format check и compileall passed. Реальные browser exports не проверялись. PHASE 13 опубликована в GitHub в integration commit `39ff8170a8369f0fe633adf18ef529dd51a9b563`; remote `main` SHA `6531f26e284502a260fdf2bc17019b19f50c0a32`.
 - Отчёт: `docs/reports/PHASE_13_SENSITIVE_DATA_ANALYSIS.md`.
+
+## PHASE 14 — Business Logic & Stateful Analysis Contract
+
+- Утверждён архитектурный контракт offline Business Logic & Stateful Analysis: observed facts, derived relations, hypotheses и vulnerability candidates имеют разную семантику.
+- Зафиксированы RequestedStateHint отдельно от response-only ObservedStateField/StateSnapshot, conservative ResourceIdentity, строгий Provenance, temporal uncertainty, Unknown semantics и bounded processing.
+- Установлено, что совпадение resource identifier не доказывает ownership, HAR timestamp не доказывает backend commit order, а HTTP 200 не доказывает бизнес-успех.
+- PHASE 14 разделена на 14.1 Stateful Observation, 14.2 Workflow Correlation и 14.3 Advanced Stateful Security Candidates; последующие части требуют отдельного согласования.
+- Контракт: `docs/BUSINESS_LOGIC_STATEFUL_ANALYSIS_CONTRACT.md`; отчёт: `docs/reports/PHASE_14_BUSINESS_LOGIC_ARCHITECTURE.md`.
+
+## PHASE 14.1 — Stateful Observation
+
+- Добавлен offline analyzer `srf.analyzers.business_logic.analyze_business_logic(import_result, options, profile)`; публичный API экспортирован через `srf.analyzers`.
+- Добавлены immutable models для events, operation-intent candidates, resource identity inputs, RequestedStateHint, ObservedStateField, partial StateSnapshot и exporter-interval StateTransitionCandidate.
+- Resource identity строится независимо от наличия state fields; grouping сохраняет origin/collection/typed identifier/tenant boundaries. Unknown tenant не объединяется автоматически.
+- StateSnapshot строится только по response. HTTP status не превращается в business-success verdict; transition остаётся кандидатом по exporter intervals, не доказательством server order/causality.
+- LifecycleProfile поддерживает bounded custom top-level JSON vocabulary. Sensitive field guard основан на PHASE 13 `_SECRET_FIELDS`, `_PII_FIELDS`, `_FINANCIAL_FIELDS` плюс explicit aliases; нормализация учитывает case, underscore, hyphen и camelCase во всех mapping roles.
+- PHASE 13 не изменялась и продолжает независимо находить synthetic financial-data evidence. Raw sensitive values не попадают в BusinessLogicAnalysis.
+- Проверки: `tests/test_business_logic.py` — **349 passed**; полный pytest — **558 passed**; Ruff check/format и compileall passed. Только synthetic fixtures; реальные browser exports и нагрузочный benchmark не выполнялись.
+- Отчёт: `docs/reports/PHASE_14_1_STATEFUL_OBSERVATION.md`.

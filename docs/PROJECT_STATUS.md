@@ -1,6 +1,6 @@
 # SRF — Project Status
 
-**Состояние на 2 декабря 2026 года.** PHASE 07.1 Core, PHASE 08 HTTP Import Contract, PHASE 09 HAR 1.2 Adapter, PHASE 10 HTTP Inventory, PHASE 11 Semantic Response Analysis, PHASE 12 Identity & Authorization Correlation и PHASE 13 Sensitive Data Analysis реализованы и прошли локальную проверку. PHASE 10–13 опубликованы в GitHub repository `crypredator/SecurityResearchFramework`; integration commit `39ff8170a8369f0fe633adf18ef529dd51a9b563`; remote `main` SHA immediately after integration push: `6531f26e284502a260fdf2bc17019b19f50c0a32`. Baseline: `97ffd48ab931a863397534d6a92fb8100e333f69`.
+**Состояние на 3 декабря 2026 года.** PHASE 07.1 Core, PHASE 08 HTTP Import Contract, PHASE 09 HAR 1.2 Adapter, PHASE 10 HTTP Inventory, PHASE 11 Semantic Response Analysis, PHASE 12 Identity & Authorization Correlation, PHASE 13 Sensitive Data Analysis и PHASE 14.1 Stateful Observation реализованы и прошли локальную проверку. PHASE 10–13 ранее опубликованы в GitHub repository `crypredator/SecurityResearchFramework`; PHASE 14 и PHASE 14.1 подготовлены к публикации в текущем integration commit. Baseline перед PHASE 14: `272835e702367f15e5c0f905e3a50938c054bc02`.
 
 ## Реализовано
 
@@ -15,6 +15,7 @@
 | Semantic response analysis | Реализован `srf.analyzers.semantic_response`: conservative top-level JSON signals (`error`, `errors`, `success`, `ok`), HTTP status separation, evidence, confidence, alternatives, bounded parsing и Provenance. Business operation status намеренно всегда `unknown`. |
 | Identity & authorization correlation | Реализован `srf.analyzers.identity_authorization`: allowlisted request identity hints, unverified JWT claim extraction, opaque credential equality, session/token cookie hints, path candidates, exact equality groups и candidate relations. Raw values не сохраняются; authn/authz остаются `unknown`. |
 | Sensitive data analysis | Реализован `srf.analyzers.sensitive_data`: credential/PII/financial-data candidates из headers, cookies, URL, form и textual bodies; safe evidence, selector/provenance validation, redaction marker, strict charset handling и bounded scanning. Raw values не попадают в output; validity/ownership не подтверждаются. |
+| Business Logic & Stateful Observation | Реализован `srf.analyzers.business_logic` и экспортирован через `srf.analyzers`: intent candidates, resource identity, request hints, response-only partial snapshots и exporter-interval transition candidates. Все результаты остаются observations/candidates; business result, ownership и vulnerability verdict не подтверждаются. |
 | Vulnerability coverage | Документированная матрица из 37 записей в 10 тематических направлениях; это план покрытия, а не реализованные детекторы. |
 | Core specification | `CORE_OBSERVATION_MODEL.md` описывает Observation, Evidence, Claim, Identity, Provenance и Event Identity. |
 | Python Core | Immutable Pydantic domain models и in-memory `ResearchCase` с проверкой ссылок между сущностями. |
@@ -38,6 +39,18 @@
 - Проверены Sensitive Data Analysis: known token formats, PEM/JWT bounds, named secrets, PII/financial formats, Luhn/MOD-97, duplicate JSON keys, URL userinfo/query/fragment/path, cookies/form/body, charset conflicts, safe field names/selectors/import diagnostics, provenance, resource limits, determinism и no-network behavior.
 - Smoke test CLI на synthetic HAR: 4 exchanges, 4 requests, 4 responses, 3 endpoints, 3 operations; complete, 0 unattributed.
 
+## Проверки после PHASE 14.1
+
+- Python 3.12.6 x64, существующий SRF virtual environment.
+- `tests/test_business_logic.py`: **349 passed** (включая параметризованные privacy/profile cases).
+- Полный `pytest -q`: **558 passed**.
+- `ruff check` для изменённых Python paths: All checks passed.
+- `ruff format --check` для трёх изменённых Python files: 3 files already formatted.
+- `compileall -q src tests`: passed.
+- Проверены все field names из PHASE 13 `_SECRET_FIELDS`, `_PII_FIELDS`, `_FINANCIAL_FIELDS` во всех mapping roles; проверены case/separator/camelCase variants и разрешённые business fields.
+- Подтверждено, что PHASE 13 продолжает обнаруживать synthetic financial data независимо от PHASE 14.1, а raw test value не попадает в BusinessLogicAnalysis.
+- Только synthetic fixtures; реальные browser exports и нагрузочный benchmark не выполнялись.
+
 ## Ещё не реализовано
 
 - Дополнительные adapters (Raw HTTP и tool-specific exports).
@@ -50,7 +63,7 @@
 - Findings workflow и полноценная отчётность.
 - LEVEL 3 controlled active verification.
 
-## Известные ограничения Core, HTTP Import, Inventory, Identity и Sensitive Data Analysis
+## Известные ограничения Core, HTTP Import, Inventory, Identity, Sensitive Data и Business Logic Analysis
 
 - `Datum.value` пока поддерживает скалярные значения; атомарное представление JSON object/array ещё не реализовано.
 - `Timing.uncertainty_seconds` хранит оценку неопределённости, но не синхронизирует часы и не доказывает race condition.
@@ -74,8 +87,12 @@
 - Exact equality relations не доказывают, что сервер использует значение для authorization. Authentication/Authorization status остаются `unknown`; BOLA/IDOR/BFLA/BOPLA findings не создаются.
 - Sensitive Data Analysis — pattern-based candidate detector, а не secret validity checker и не PII ownership proof. Неизвестные/противоречивые charset, недоступные или truncated bodies, неподдерживаемые media types и resource limits дают partial result.
 - JSON parsing ограничен body byte cap; node/depth limits применяются после bounded JSON parse. Analyzer не создаёт sanitized body export: исходные данные остаются локально, evidence содержит только source locator и `[REDACTED]` marker.
-- Detector coverage ограничена allowlisted formats и named fields; entropy-only detection, NLP/NER, OCR, PDF/Office, JavaScript source maps и Android artifacts не реализованы.
+- Detector coverage PHASE 13 ограничена allowlisted formats и named fields; entropy-only detection, NLP/NER, OCR, PDF/Office, JavaScript source maps и Android artifacts не реализованы.
+- PHASE 14.1 поддерживает только top-level JSON field mappings и один HAR ImportResult. Custom endpoint/query/form mappings и nested JSON profile traversal не реализованы.
+- Resource identity требует распознанного collection context и согласованных typed identifiers. Unknown tenant не объединяется автоматически; совпадение ID не означает ownership.
+- StateSnapshot всегда partial и строится только по response. StateTransitionCandidate основан на HAR exporter intervals, не доказывает backend execution order, commit time или causality.
+- PHASE 14.1 не реализует workflow graph, business invariant verdicts, idempotency violation verdicts, Race Condition/TOCTOU detection или confirmed vulnerability findings.
 
 ## Следующий рубеж
 
-Следующий этап — PHASE 14: Business Logic & Stateful Analysis. Он должен строить проверяемые цепочки состояний и инварианты, явно учитывать пропущенные/неоднозначные события и не приписывать бизнес-успех по HTTP status или generic JSON signals. Persistent storage, SQLite, proxy/capture, network actions и vulnerability findings остаются отдельными согласуемыми этапами.
+Следующий этап — отдельное согласование PHASE 14.2 (Workflow Correlation). PHASE 14.3 (Advanced Stateful Security Candidates, включая idempotency, potential Race Condition/TOCTOU и profile-defined invariants) также требует отдельного контракта и не начинается автоматически. PHASE 14.1 остаётся offline analyzer для уже собранного HAR; persistent storage, SQLite, proxy/capture, network actions и vulnerability findings остаются отдельными согласуемыми этапами.

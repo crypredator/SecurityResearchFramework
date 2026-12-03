@@ -13,10 +13,12 @@ SRF — самостоятельный локальный Security Research Fram
 - PHASE 11 добавляет offline Semantic Response Analysis: HTTP status, application JSON signals и business status разделены; business status остаётся `unknown` без endpoint-specific contract.
 - PHASE 12 добавляет Identity & Authorization Correlation: allowlisted identity hints, unverified JWT claims, exact equality groups и candidate relations без вывода об ownership или BOLA.
 - PHASE 13 добавляет offline Sensitive Data Analysis: credential/PII/financial-data candidates, безопасные source locators, masking markers и bounded scanning без сохранения raw values.
-- CLI поддерживает `srf http inventory <local-har-path> [--case-id CASE_ID]`; четыре analyzer доступны как Python API, Sensitive Data Analysis не добавляет CLI workflow.
-- Последняя локальная проверка: `209 passed`, `ruff check .` и format check изменённых файлов пройдены, compileall passed.
+- PHASE 14.1 добавляет offline Business Logic & Stateful Observation: operation-intent candidates, resource identity candidates, RequestedStateHint, response-only partial StateSnapshot и осторожные exporter-interval transition candidates. Бизнес-результат остаётся `unknown`; ownership, причинность и уязвимость не подтверждаются.
+- LifecycleProfile поддерживает custom top-level JSON vocabulary с guard на основе PHASE 13 secret/PII/financial field sets; sensitive field names запрещены для resource/state/tenant mappings.
+- CLI поддерживает `srf http inventory <local-har-path> [--case-id CASE_ID]`; пять analyzer доступны как Python API, дополнительные analyzer CLI workflows не добавлялись.
+- Последняя локальная проверка: `558 passed`, Ruff check/format и compileall пройдены.
 
-SRF пока не выполняет endpoint-specific business outcome verification, async state correlation, WAF/cache attribution или vulnerability detection. Persistent storage и дополнительные import adapters ещё не реализованы.
+SRF пока не выполняет endpoint-specific business outcome verification, полноценный workflow graph, business invariant verdicts, race/TOCTOU detection, WAF/cache attribution или vulnerability detection. Persistent storage и дополнительные import adapters ещё не реализованы.
 
 ## Принципы
 
@@ -56,6 +58,7 @@ $python = 'C:\PROGI\Bug Hunting\instrumenti\venvs\srf\Scripts\python.exe'
 - [Semantic Response Analysis Contract](docs/SEMANTIC_RESPONSE_ANALYSIS_CONTRACT.md)
 - [Identity & Authorization Correlation Contract](docs/IDENTITY_AUTHORIZATION_CORRELATION_CONTRACT.md)
 - [Sensitive Data Analysis Contract](docs/SENSITIVE_DATA_ANALYSIS_CONTRACT.md)
+- [Business Logic & Stateful Analysis Contract](docs/BUSINESS_LOGIC_STATEFUL_ANALYSIS_CONTRACT.md)
 - [Project Status](docs/PROJECT_STATUS.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Development Log](docs/DEVELOPMENT_LOG.md)

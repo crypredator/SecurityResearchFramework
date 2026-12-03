@@ -1,5 +1,11 @@
 """Offline analyzers for normalized research artifacts."""
 
+from .business_logic import (
+    BusinessLogicAnalysis,
+    BusinessLogicOptions,
+    LifecycleProfile,
+    analyze_business_logic,
+)
 from .http_inventory import (
     HttpInventory,
     InventoryOptions,
@@ -24,6 +30,10 @@ from .sensitive_data import (
 )
 
 __all__ = [
+    "BusinessLogicAnalysis",
+    "BusinessLogicOptions",
+    "LifecycleProfile",
+    "analyze_business_logic",
     "HttpInventory",
     "IdentityAuthorizationAnalysis",
     "IdentityOptions",

@@ -1,6 +1,6 @@
 # SRF — Development Handoff
 
-**Актуальность:** 2 декабря 2026 года.
+**Актуальность:** 3 декабря 2026 года.
 
 ## Рабочие пути
 
@@ -29,8 +29,20 @@
 11. PHASE 11 — Semantic Response Analysis: bounded offline JSON parsing, explicit top-level application signals, separated HTTP/application/business status, source evidence, qualitative confidence, alternative explanations и receipt/message Provenance.
 12. PHASE 12 — Identity & Authorization Correlation: allowlisted request identity hints, unverified JWT claims, session/token cookie and opaque credential hints, exact equality groups, candidate relations, safe diagnostics и strict Provenance.
 13. PHASE 13 — Sensitive Data & Secret Analysis: credential/PII/financial-data candidates, safe evidence/source selectors, strict charset handling, bounded URL/cookie/body/candidate processing и redaction-only output без raw values.
+14. PHASE 14 — Business Logic & Stateful Analysis contract принят; PHASE 14.1 реализована: offline events, operation-intent candidates, resource identity, RequestedStateHint, response-only partial snapshots и exporter-interval transition candidates.
 
 Проверки после PHASE 13: **51 targeted Sensitive Data tests**, полный pytest — **209 passed**, Ruff check и format check изменённых путей прошли, compileall passed. PHASE 10–13 приняты и опубликованы в GitHub; integration commit `39ff8170a8369f0fe633adf18ef529dd51a9b563`, current remote `main` SHA `6531f26e284502a260fdf2bc17019b19f50c0a32`. Реальные browser exports ещё не проверялись.
+
+## Текущее состояние после PHASE 14.1
+
+- Baseline перед PHASE 14: `272835e702367f15e5c0f905e3a50938c054bc02`.
+- Публичный API: `srf.analyzers.analyze_business_logic(import_result, options=None, profile=None)`.
+- Targeted `tests/test_business_logic.py`: **349 passed**; полный pytest: **558 passed**.
+- Ruff check, scoped Ruff format check и `compileall -q src tests` прошли.
+- Sensitive Field Guard использует PHASE 13 `_SECRET_FIELDS`, `_PII_FIELDS`, `_FINANCIAL_FIELDS` и explicit aliases с case/separator/camelCase normalization. PHASE 13 не менялась.
+- Custom LifecycleProfile пока ограничен top-level JSON vocabulary; endpoint/query/form mappings и nested traversal отложены.
+- PHASE 14.2 Workflow Correlation и PHASE 14.3 Advanced Stateful Security Candidates требуют отдельных контрактов.
+- Реальные browser exports и нагрузочный benchmark не проверялись.
 
 ## Важные границы
 

@@ -107,3 +107,15 @@ Security review выявил и исправил: потенциально не�
 Analyzer не делает network I/O, не пишет на диск, не мутирует ResearchCase/source artifact, не проверяет validity/ownership credentials, не подтверждает authentication/authorization, не создаёт Findings и не генерирует sanitized body export. Binary/unknown media types, unavailable/truncated/ambiguous bodies и превышения resource limits приводят к safe partial diagnostics; отсутствие detections не доказывает отсутствие секретов.
 
 Проверки на Python 3.12.6 x64: targeted Sensitive Data tests **51 passed**; полный pytest **209 passed**; `ruff check .`, format check изменённых analyzer/CLI/test paths и compileall прошли. Полный repository format check отмечает два unchanged baseline-файла PHASE 09. Все fixtures синтетические; реальные browser exports не проверялись. PHASE 10–13 опубликованы в GitHub; integration commit `39ff8170a8369f0fe633adf18ef529dd51a9b563`, remote `main` SHA `6531f26e284502a260fdf2bc17019b19f50c0a32`.
+
+## 2026-12-03 — PHASE 14: Business Logic & Stateful Analysis Contract
+
+Утверждён контракт для offline анализа наблюдаемых бизнес-операций и частичных состояний. Он разделяет исходные HTTP события, intent, request hints, response observations, resource identity candidates, snapshots и transition hypotheses. Зафиксированы conservative identity/tenant rules, temporal uncertainty, Provenance, privacy, detection quality и resource limits. PHASE 14.1 реализует Stateful Observation; Workflow Correlation (14.2) и Advanced Stateful Security Candidates (14.3) отложены до отдельного согласования.
+
+## 2026-12-03 — PHASE 14.1: Stateful Observation & Sensitive Field Guard
+
+Реализован отдельный immutable analyzer `srf.analyzers.business_logic` поверх одного локального HAR `ImportResult`. API возвращает events, operation-intent candidates, resource identity candidates, RequestedStateHint, response-only ObservedStateField/partial StateSnapshot и exporter-interval StateTransitionCandidate. Идентификация ресурса не зависит от наличия state field; unknown tenant не объединяется автоматически; бизнес-результат остаётся unknown.
+
+LifecycleProfile использует custom bounded top-level JSON vocabulary. Sensitive mapping fields блокируются по PHASE 13 `_SECRET_FIELDS`, `_PII_FIELDS`, `_FINANCIAL_FIELDS` и explicit aliases после нормализации регистра/разделителей/camelCase. Guard действует для resource/state/tenant mappings. PHASE 13 не менялась и продолжает независимо выдавать synthetic financial-data evidence.
+
+Независимая локальная проверка на Python 3.12.6: targeted `tests/test_business_logic.py` **349 passed**; полный pytest **558 passed**; Ruff check passed; Ruff format check — 3 изменённых Python files already formatted; compileall passed. Только synthetic fixtures. Реальные browser exports и нагрузочный benchmark не проверялись. Core, HAR adapter, PHASE 13, CLI и package version не менялись.
