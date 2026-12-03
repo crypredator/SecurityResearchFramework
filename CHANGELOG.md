@@ -151,7 +151,7 @@
 - Reproducible benchmark without tracemalloc: 1,000 exchanges — 0.86 s; 5,000 — 4.81 s; 10,000 — 9.69 s. A separate 5,000-exchange tracemalloc run measured 115.03 MiB Python peak and 34.56 s instrumentation time. At 10,000 exchanges, 10,000 events/observations and one group/workflow candidate were produced; no observations were skipped and network access was absent.
 - Добавлен benchmark runner: `scripts/benchmark_workflow_correlation.py`.
 - Контракт: `docs/PHASE_14_2_WORKFLOW_CORRELATION_CONTRACT.md`; implementation report: `docs/reports/PHASE_14_2_WORKFLOW_CORRELATION_ARCHITECTURE.md`.
-- PHASE 14 и 14.1 уже опубликованы в integration commit `e09a67aa87ede2ca572ab578eff0485e4e513bfc`. PHASE 14.2 остаётся локальной веткой `phase-14-2-workflow-correlation`; commit/push для неё не выполнялись.
+- PHASE 14 и 14.1 опубликованы в integration commit `e09a67aa87ede2ca572ab578eff0485e4e513bfc`; PHASE 14.2 опубликована в `main` commit `a55189ab6150bf9b57549246ac05eb673e7c4f0f` (обычный fast-forward push).
 
 
 ## PHASE 14.2 — Independent Review & Final Acceptance (2026-12-04)
@@ -161,4 +161,4 @@
 - Final verification: 156 targeted workflow-correlation tests; 714 full pytest; full Ruff check, changed-path Ruff format, compileall, pip check and git diff --check passed. Two unchanged PHASE 09 files remain outside repository-wide Ruff format baseline.
 - High-confidence secret-pattern scan found no PEM private keys, AWS/GitHub/Google/Slack/Stripe tokens or compact JWTs in the changeset. No real HAR/PCAP/evidence files are included; all fixtures are synthetic.
 - Benchmark: 1,000 / 5,000 / 10,000 exchanges — 0.86 / 4.81 / 9.69 s without tracemalloc; 5,000-exchange memory run — 115.03 MiB Python peak.
-- GitHub Actions workflow/CI run для репозитория отсутствует; acceptance основана на локальных checks.
+- GitHub Actions workflow/CI run для репозитория отсутствует; acceptance основана на локальных checks. GitHub API подтвердил опубликованный main HEAD `a55189ab6150bf9b57549246ac05eb673e7c4f0f`.

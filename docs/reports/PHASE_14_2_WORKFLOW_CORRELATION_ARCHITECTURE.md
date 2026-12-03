@@ -7,7 +7,7 @@
 **Branch:** phase-14-2-workflow-correlation
 **Repository:** crypredator/SecurityResearchFramework
 **PHASE 14/14.1 published integration commit:** e09a67aa87ede2ca572ab578eff0485e4e513bfc
-**PHASE 14.2 publication:** не выполнялась
+**PHASE 14.2 publication:** published in commit a55189ab6150bf9b57549246ac05eb673e7c4f0f
 
 ## 1. Итог
 
@@ -185,6 +185,6 @@ The PHASE 14.2 privacy dependency on PHASE 13 remains intentionally unchanged: t
 ## 11. Git and publication
 
 - PHASE 14/14.1 опубликованы в integration commit e09a67aa87ede2ca572ab578eff0485e4e513bfc.
-- PHASE 14.2 source/docs/tests/benchmark находятся в локальной ветке phase-14-2-workflow-correlation.
-- PHASE 14.2 commit/push не выполнялись.
-- Не выполнять force push; не включать PHASE 14.2 в публикацию без отдельного согласования.
+- PHASE 14.2 source/docs/tests/benchmark опубликованы в GitHub main commit a55189ab6150bf9b57549246ac05eb673e7c4f0f.
+- GitHub API подтвердил main HEAD a55189ab6150bf9b57549246ac05eb673e7c4f0f; локальный HEAD и origin/main совпадают.
+- Использован обычный fast-forward push; force push не выполнялся.

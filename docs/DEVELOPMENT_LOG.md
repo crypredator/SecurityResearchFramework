@@ -145,4 +145,4 @@ PHASE 14.2 остаётся в локальной ветке без commit/push.
 
 Synthetic benchmark без tracemalloc: 1,000 exchanges — **0.86 s**, 5,000 — **4.81 s**, 10,000 — **9.69 s**. Отдельный memory run 5,000 exchanges: **115.03 MiB Python peak**, 34.56 s с tracemalloc. На 10,000 exchanges сформированы 10,000 events/observations, один group и один workflow candidate; skipped_observations=0, network_access=none.
 
-High-confidence secret-pattern scan изменённых/новых файлов не выявил PEM private keys, AWS/GitHub/Google/Slack/Stripe tokens или compact JWT. Реальные HAR/PCAP/evidence не добавлялись; fixtures остаются synthetic. PHASE 14.2 готова к публикации после согласованного Git review; Codex не запускался.
+High-confidence secret-pattern scan изменённых/новых файлов не выявил PEM private keys, AWS/GitHub/Google/Slack/Stripe tokens или compact JWT. Реальные HAR/PCAP/evidence не добавлялись; fixtures остаются synthetic. PHASE 14.2 опубликована в main commit a55189ab6150bf9b57549246ac05eb673e7c4f0f; GitHub API подтвердил main HEAD, совпадающий с локальным HEAD/origin/main. Codex не запускался.
