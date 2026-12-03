@@ -12,7 +12,8 @@
 - Baseline перед PHASE 09: `0b2962a584906fe58d4dba1d37e4ad1f0e26bf2d`.
 - PHASE 10–13 baseline: `97ffd48ab931a863397534d6a92fb8100e333f69`.
 - PHASE 10–13 integration commit: `39ff8170a8369f0fe633adf18ef529dd51a9b563`.
-- GitHub `main` после публикации: `6531f26e284502a260fdf2bc17019b19f50c0a32`.
+- GitHub `main` после PHASE 10–13 publication: `6531f26e284502a260fdf2bc17019b19f50c0a32`.
+- PHASE 14/14.1 integration commit: `e09a67aa87ede2ca572ab578eff0485e4e513bfc`.
 
 ## Что готово
 

@@ -1,6 +1,6 @@
 # SRF — Project Status
 
-**Состояние на 3 декабря 2026 года.** PHASE 07.1 Core, PHASE 08 HTTP Import Contract, PHASE 09 HAR 1.2 Adapter, PHASE 10 HTTP Inventory, PHASE 11 Semantic Response Analysis, PHASE 12 Identity & Authorization Correlation, PHASE 13 Sensitive Data Analysis и PHASE 14.1 Stateful Observation реализованы и прошли локальную проверку. PHASE 10–13 ранее опубликованы в GitHub repository `crypredator/SecurityResearchFramework`; PHASE 14 и PHASE 14.1 подготовлены к публикации в текущем integration commit. Baseline перед PHASE 14: `272835e702367f15e5c0f905e3a50938c054bc02`.
+**Состояние на 3 декабря 2026 года.** PHASE 07.1 Core, PHASE 08 HTTP Import Contract, PHASE 09 HAR 1.2 Adapter, PHASE 10 HTTP Inventory, PHASE 11 Semantic Response Analysis, PHASE 12 Identity & Authorization Correlation, PHASE 13 Sensitive Data Analysis и PHASE 14.1 Stateful Observation реализованы и прошли локальную проверку. PHASE 10–13 ранее опубликованы в GitHub repository `crypredator/SecurityResearchFramework`; PHASE 14 и PHASE 14.1 опубликованы в integration commit `e09a67aa87ede2ca572ab578eff0485e4e513bfc`. Baseline перед PHASE 14: `272835e702367f15e5c0f905e3a50938c054bc02`.
 
 ## Реализовано
 
