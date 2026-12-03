@@ -14,7 +14,7 @@
 - PHASE 10–13 integration commit: `39ff8170a8369f0fe633adf18ef529dd51a9b563`.
 - GitHub `main` после PHASE 10–13 publication: `6531f26e284502a260fdf2bc17019b19f50c0a32`.
 - PHASE 14/14.1 integration commit: `e09a67aa87ede2ca572ab578eff0485e4e513bfc`.
-- Локальная ветка PHASE 14.2: `phase-14-2-workflow-correlation` (не опубликована).
+- Локальная ветка PHASE 14.2: `phase-14-2-workflow-correlation`; опубликована в GitHub main commit `a55189ab6150bf9b57549246ac05eb673e7c4f0f`.
 - Базовый documentation handoff commit: `ac06e6d3722fae7463686984a75b29ef0bde10d9`.
 - PHASE 14.2 contract: `docs/PHASE_14_2_WORKFLOW_CORRELATION_CONTRACT.md` v1.0.
 
@@ -50,7 +50,7 @@
 - Independent review закрыл shared-canonical-message normalized-content mismatch, header/form ordinal limit processing, Content-Type/form/Location header caps и malformed URL origin scope. Реальные browser HAR exports ещё не проверялись.
 - PHASE 13 Sensitive Field Guard используется как privacy gate; PHASE 13 и Core/HAR Import не менялись.
 - PHASE 14.2 поддерживает explicit header/query/structured form/top-level JSON mappings, tenant policies, origin isolation, traceparent v00 и async Location candidates. Nested JSON, cross-origin business correlation, active replay/network I/O и business-success verdicts не реализованы.
-- PHASE 14 и 14.1 опубликованы в integration commit `e09a67aa87ede2ca572ab578eff0485e4e513bfc`. PHASE 14.2 находится только в локальной ветке `phase-14-2-workflow-correlation`; push не выполнялся.
+- PHASE 14 и 14.1 опубликованы в integration commit `e09a67aa87ede2ca572ab578eff0485e4e513bfc`. PHASE 14.2 опубликована в GitHub main commit `a55189ab6150bf9b57549246ac05eb673e7c4f0f` обычным fast-forward push.
 - PHASE 14.3 Advanced Stateful Security Candidates требует отдельного контракта.
 - Реальные browser exports не проверялись.
 
