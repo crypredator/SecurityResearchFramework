@@ -14,6 +14,9 @@
 - PHASE 10–13 integration commit: `39ff8170a8369f0fe633adf18ef529dd51a9b563`.
 - GitHub `main` после PHASE 10–13 publication: `6531f26e284502a260fdf2bc17019b19f50c0a32`.
 - PHASE 14/14.1 integration commit: `e09a67aa87ede2ca572ab578eff0485e4e513bfc`.
+- Локальная ветка PHASE 14.2: `phase-14-2-workflow-correlation` (не опубликована).
+- Базовый documentation handoff commit: `ac06e6d3722fae7463686984a75b29ef0bde10d9`.
+- PHASE 14.2 contract: `docs/PHASE_14_2_WORKFLOW_CORRELATION_CONTRACT.md` v1.0.
 
 ## Что готово
 
@@ -31,19 +34,25 @@
 12. PHASE 12 — Identity & Authorization Correlation: allowlisted request identity hints, unverified JWT claims, session/token cookie and opaque credential hints, exact equality groups, candidate relations, safe diagnostics и strict Provenance.
 13. PHASE 13 — Sensitive Data & Secret Analysis: credential/PII/financial-data candidates, safe evidence/source selectors, strict charset handling, bounded URL/cookie/body/candidate processing и redaction-only output без raw values.
 14. PHASE 14 — Business Logic & Stateful Analysis contract принят; PHASE 14.1 реализована: offline events, operation-intent candidates, resource identity, RequestedStateHint, response-only partial snapshots и exporter-interval transition candidates.
+15. PHASE 14.2 — Workflow Correlation реализована локально: typed explicit mappings, strict tenant/origin scopes, PHASE 13 privacy cross-check, canonical-message/occurrence provenance, bounded equality groups and workflow graph, parent-operation links, 202/Location async candidates и отдельные W3C trace groups.
 
 Проверки после PHASE 13: **51 targeted Sensitive Data tests**, полный pytest — **209 passed**, Ruff check и format check изменённых путей прошли, compileall passed. PHASE 10–13 приняты и опубликованы в GitHub; integration commit `39ff8170a8369f0fe633adf18ef529dd51a9b563`, current remote `main` SHA `6531f26e284502a260fdf2bc17019b19f50c0a32`. Реальные browser exports ещё не проверялись.
 
-## Текущее состояние после PHASE 14.1
+## Текущее состояние после PHASE 14.2
 
 - Baseline перед PHASE 14: `272835e702367f15e5c0f905e3a50938c054bc02`.
-- Публичный API: `srf.analyzers.analyze_business_logic(import_result, options=None, profile=None)`.
-- Targeted `tests/test_business_logic.py`: **349 passed**; полный pytest: **558 passed**.
-- Ruff check, scoped Ruff format check и `compileall -q src tests` прошли.
-- Sensitive Field Guard использует PHASE 13 `_SECRET_FIELDS`, `_PII_FIELDS`, `_FINANCIAL_FIELDS` и explicit aliases с case/separator/camelCase normalization. PHASE 13 не менялась.
-- Custom LifecycleProfile пока ограничен top-level JSON vocabulary; endpoint/query/form mappings и nested traversal отложены.
-- PHASE 14.2 Workflow Correlation и PHASE 14.3 Advanced Stateful Security Candidates требуют отдельных контрактов.
-- Реальные browser exports и нагрузочный benchmark не проверялись.
+- Публичный API PHASE 14.1: `srf.analyzers.analyze_business_logic(import_result, options=None, profile=None)`.
+- Публичный API PHASE 14.2: `srf.analyzers.analyze_workflows(import_result, options=None, profile=None)`.
+- Targeted `tests/test_business_logic.py`: **349 passed**; исторический полный pytest после PHASE 14.1: **558 passed**.
+- Final targeted `tests/test_workflow_correlation.py`: **156 passed**; полный pytest: **714 passed**.
+- Full Ruff check, changed-path Ruff format, `compileall -q src tests scripts`, `pip check` и `git diff --check`: PASS. Full-repository Ruff format check отмечает две unchanged PHASE 09 baseline files.
+- Synthetic benchmark без tracemalloc: 1,000 exchanges — **0.86 s**; 5,000 — **4.81 s**; 10,000 — **9.69 s**. Отдельный 5,000-exchange tracemalloc run: **115.03 MiB Python peak**, 34.56 s.
+- Independent review закрыл shared-canonical-message normalized-content mismatch, header/form ordinal limit processing, Content-Type/form/Location header caps и malformed URL origin scope. Реальные browser HAR exports ещё не проверялись.
+- PHASE 13 Sensitive Field Guard используется как privacy gate; PHASE 13 и Core/HAR Import не менялись.
+- PHASE 14.2 поддерживает explicit header/query/structured form/top-level JSON mappings, tenant policies, origin isolation, traceparent v00 и async Location candidates. Nested JSON, cross-origin business correlation, active replay/network I/O и business-success verdicts не реализованы.
+- PHASE 14 и 14.1 опубликованы в integration commit `e09a67aa87ede2ca572ab578eff0485e4e513bfc`. PHASE 14.2 находится только в локальной ветке `phase-14-2-workflow-correlation`; push не выполнялся.
+- PHASE 14.3 Advanced Stateful Security Candidates требует отдельного контракта.
+- Реальные browser exports не проверялись.
 
 ## Важные границы
 
@@ -134,4 +143,6 @@ PHASE 12 targeted tests: 41 passed. Полный pytest после PHASE 12: 147
 
 PHASE 13 реализована локально как `srf.analyzers.sensitive_data.analyze_sensitive_data(import_result, options)`. Analyzer сканирует request/response headers, cookies, URL userinfo/query/fragment/path, HAR form params и полностью доступные textual bodies. Обнаруживаются conservative candidates: named secrets, Bearer/Basic, JWT/PEM, known API-token prefixes, email/phone/SSN/SNILS/IP, Luhn-valid cards и MOD-97 IBAN. Raw values, URL, body excerpts, untrusted selectors и importer exception text не возвращаются; evidence содержит только deterministic IDs, validated selector, safe field name/JSON Pointer, offsets и `[REDACTED]`. Добавлены charset conflict/allowlist checks, URL/path/cookie/parameter/candidate/JSON/evidence limits, strict receipt/occurrence/message provenance и no-network tests. Analyzer не проверяет validity/ownership, не создаёт Findings, не меняет source artifact и не добавляет CLI.
 
-PHASE 13 targeted tests: 51 passed. Полный pytest: 209 passed; Ruff check и format check изменённых путей, compileall и CLI smoke passed. Все fixtures синтетические; реальные browser exports не проверялись. PHASE 10–13 включены в integration commit `39ff8170a8369f0fe633adf18ef529dd51a9b563`; push ожидает remote verification. Следующий этап — PHASE 14 Business Logic & Stateful Analysis.
+PHASE 13 targeted tests: 51 passed. Полный pytest: 209 passed; Ruff check и format check изменённых путей, compileall и CLI smoke passed. Все fixtures синтетические; реальные browser exports не проверялись. PHASE 10–13 включены в integration commit `39ff8170a8369f0fe633adf18ef529dd51a9b563`.
+
+PHASE 14.2 реализована и прошла независимый локальный review на ветке `phase-14-2-workflow-correlation`. Contract v1.0, analyzer, 156 targeted tests, 714 full-suite tests и synthetic benchmark проверены. PHASE 14 и 14.1 уже опубликованы в integration commit `e09a67aa87ede2ca572ab578eff0485e4e513bfc`; PHASE 14.2 готова к отдельной публикации после final Git review. Следующий этап — после подтверждённого push подготовить задание Codex для отдельного PHASE 14.3 contract review; реализацию 14.3 не начинать без согласования.

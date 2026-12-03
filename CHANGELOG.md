@@ -135,3 +135,30 @@
 - PHASE 13 не изменялась и продолжает независимо находить synthetic financial-data evidence. Raw sensitive values не попадают в BusinessLogicAnalysis.
 - Проверки: `tests/test_business_logic.py` — **349 passed**; полный pytest — **558 passed**; Ruff check/format и compileall passed. Только synthetic fixtures; реальные browser exports и нагрузочный benchmark не выполнялись.
 - Отчёт: `docs/reports/PHASE_14_1_STATEFUL_OBSERVATION.md`.
+
+## PHASE 14.2 — Workflow Correlation (MVP implementation)
+
+- Contract v1.0 утверждён в рамках поручения продолжить PHASE 14.2; реализация изолирована в `srf.analyzers.workflow_correlation` и экспортирована через `srf.analyzers`.
+- Добавлены immutable options/profile/mapping/result models: typed workflow/async/parent-operation keys, tenant scope mappings, tenant policy, provenance-rich events/observations/groups/links/workflow candidates, async candidates, trace groups, diagnostics и summary.
+- Correlation использует explicit mappings только из headers, URL query, structured HAR form params и top-level JSON scalar fields. Nested JSON traversal, raw form body parsing и automatic workflow-key inference отсутствуют.
+- Tenant policies: require_known_match по умолчанию; single_tenant_capture и tenant_not_applicable только explicit. Unknown/conflicting/unavailable tenant fail-closed; origin isolation сохраняется.
+- PHASE 13 SensitiveDataAnalysis используется как source-level privacy gate; sensitive field names, sensitive mapping metadata, credential-like values и недоступные/truncated sources исключаются. Raw correlation/tenant/trace values не попадают в output или IDs.
+- Добавлены canonical ProtocolMessage/occurrence/selector/receipt provenance checks, including shared canonical messages across occurrences.
+- Добавлен indexed bounded graph: equality groups, explicit parent-operation edges, cycle diagnostics, connected workflow candidates и full member counts при bounded output truncation.
+- Добавлены 202/Location handoff и exact same-origin follow-up/poll candidates с temporal uncertainty; HTTP 200 не трактуется как operation success. W3C traceparent v00 анализируется отдельной trace plane и не объединяет business workflows.
+- Добавлены resource caps для exchanges, mappings, headers/parameters, URL/JSON bytes/depth/nodes, observations, values, groups, links, workflows и diagnostics; превышения дают partial result и safe counters.
+- Final targeted tests after independent review: **156 passed**; full repository pytest: **714 passed**. Full Ruff check, scoped Ruff format, compileall, pip check and git diff --check passed. The repository-wide Ruff format check still reports two unchanged PHASE 09 baseline files.
+- Reproducible benchmark without tracemalloc: 1,000 exchanges — 0.86 s; 5,000 — 4.81 s; 10,000 — 9.69 s. A separate 5,000-exchange tracemalloc run measured 115.03 MiB Python peak and 34.56 s instrumentation time. At 10,000 exchanges, 10,000 events/observations and one group/workflow candidate were produced; no observations were skipped and network access was absent.
+- Добавлен benchmark runner: `scripts/benchmark_workflow_correlation.py`.
+- Контракт: `docs/PHASE_14_2_WORKFLOW_CORRELATION_CONTRACT.md`; implementation report: `docs/reports/PHASE_14_2_WORKFLOW_CORRELATION_ARCHITECTURE.md`.
+- PHASE 14 и 14.1 уже опубликованы в integration commit `e09a67aa87ede2ca572ab578eff0485e4e513bfc`. PHASE 14.2 остаётся локальной веткой `phase-14-2-workflow-correlation`; commit/push для неё не выполнялись.
+
+
+## PHASE 14.2 — Independent Review & Final Acceptance (2026-12-04)
+
+- Independent review identified and fixed shared canonical ProtocolMessage IDs with conflicting normalized headers/body across occurrences; all affected occurrences now fail closed. Regression tests cover header and JSON-body conflicts.
+- Header/form ordinal validation skips collections above configured caps; Content-Type, form media-type and 202/Location header inspection stop before scanning over-limit headers. URL whitespace/control characters no longer establish origin scope.
+- Final verification: 156 targeted workflow-correlation tests; 714 full pytest; full Ruff check, changed-path Ruff format, compileall, pip check and git diff --check passed. Two unchanged PHASE 09 files remain outside repository-wide Ruff format baseline.
+- High-confidence secret-pattern scan found no PEM private keys, AWS/GitHub/Google/Slack/Stripe tokens or compact JWTs in the changeset. No real HAR/PCAP/evidence files are included; all fixtures are synthetic.
+- Benchmark: 1,000 / 5,000 / 10,000 exchanges — 0.86 / 4.81 / 9.69 s without tracemalloc; 5,000-exchange memory run — 115.03 MiB Python peak.
+- GitHub Actions workflow/CI run для репозитория отсутствует; acceptance основана на локальных checks.

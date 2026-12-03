@@ -119,3 +119,30 @@ Analyzer не делает network I/O, не пишет на диск, не му
 LifecycleProfile использует custom bounded top-level JSON vocabulary. Sensitive mapping fields блокируются по PHASE 13 `_SECRET_FIELDS`, `_PII_FIELDS`, `_FINANCIAL_FIELDS` и explicit aliases после нормализации регистра/разделителей/camelCase. Guard действует для resource/state/tenant mappings. PHASE 13 не менялась и продолжает независимо выдавать synthetic financial-data evidence.
 
 Независимая локальная проверка на Python 3.12.6: targeted `tests/test_business_logic.py` **349 passed**; полный pytest **558 passed**; Ruff check passed; Ruff format check — 3 изменённых Python files already formatted; compileall passed. Только synthetic fixtures. Реальные browser exports и нагрузочный benchmark не проверялись. Core, HAR adapter, PHASE 13, CLI и package version не менялись.
+
+## 2026-12-03 — PHASE 14.2: Workflow Correlation MVP implementation
+
+Восстановлен локальный контекст PHASE 14.2 и продолжена работа непосредственно в репозитории на ветке phase-14-2-workflow-correlation. Codex не потребовался: реализация выполнена локально через подключённый Remote Desktop Commander. PHASE 14 и 14.1 уже присутствуют в опубликованном integration commit e09a67aa87ede2ca572ab578eff0485e4e513bfc; PHASE 14.2 не публиковалась.
+
+Contract Draft v0.1 переведён в Approved MVP v1.0 с фиксацией tenant policy, source mappings, privacy, trace plane, async Location matching, direction constraints и hard resource limits. Реализован отдельный analyzer srf.analyzers.workflow_correlation и экспорт публичного API analyze_workflows через srf.analyzers. Core, HAR adapter, PHASE 13 и PHASE 14.1 не менялись.
+
+Реализованы typed explicit correlation mappings (header/query/structured form/top-level JSON), tenant/origin isolation, source-level PHASE 13 privacy cross-check, canonical message/occurrence/selector/receipt provenance, shared canonical message support, indexed equality groups, parent-operation links, bounded connected workflow candidates, cycle diagnostics, 202/Location follow-up candidates с temporal uncertainty и отдельный W3C traceparent v00 plane. Raw correlation, tenant, trace и Location values не попадают в serialized output, diagnostics или deterministic IDs.
+
+Добавлены resource limits и safe counters для mappings, exchanges, headers/parameters, URL/JSON size/depth/nodes, observations, values, groups, links, workflow candidates и diagnostics. Добавлен воспроизводимый offline benchmark scripts/benchmark_workflow_correlation.py.
+
+Targeted tests/test_workflow_correlation.py: 101 passed. Synthetic benchmark без tracemalloc: 1,000 exchanges — 0.89 s total; 5,000 exchanges — 4.55 s total, 5,000 events/observations и один group/workflow candidate. Отдельный memory run и итоговый full-suite/Ruff/compileall результаты фиксируются после финальной проверки. Реальные browser exports не использовались.
+
+PHASE 14.2 остаётся в локальной ветке без commit/push. Следующий шаг после финального acceptance — согласовать отдельный контракт PHASE 14.3; публикация PHASE 14.2 требует отдельного решения пользователя.
+
+
+## 2026-12-04 — PHASE 14.2: Independent Review & Hardening
+
+Проведён независимый code review локальной PHASE 14.2. Обнаружено и исправлено несоответствие normalized content при повторном использовании одного canonical ProtocolMessage ID между occurrences: теперь сравниваются все normalized message fields кроме occurrence-specific selector; конфликтующие occurrences исключаются fail-closed с message_provenance_mismatch. Добавлены regression tests для header и JSON body mismatch, предотвращающие ошибочное повторное использование JSON/query cache под общим message ID.
+
+Устранены resource-limit gaps: header/form ordinal collections не материализуются и не сортируются при превышении configured caps; Content-Type, form media-type и 202/Location headers не сканируются за пределами header cap. Origin/URI parsing отвергает whitespace/control characters до urlsplit. Индексация exchanges/canonical messages ограничена обрабатываемыми exchanges и необходимыми message IDs. Core, HAR adapter, PHASE 13 и PHASE 14.1 не изменялись.
+
+Финальная проверка на Python 3.12.6 x64: targeted tests/test_workflow_correlation.py **156 passed**; полный pytest **714 passed**; full ruff check, changed-path ruff format --check, compileall -q src tests scripts, pip check и git diff --check — PASS. Full-repository Ruff format check сохраняет две ранее существовавшие разницы в неизменённых src/srf/integrations/http/har.py и tests/test_har_import.py.
+
+Synthetic benchmark без tracemalloc: 1,000 exchanges — **0.86 s**, 5,000 — **4.81 s**, 10,000 — **9.69 s**. Отдельный memory run 5,000 exchanges: **115.03 MiB Python peak**, 34.56 s с tracemalloc. На 10,000 exchanges сформированы 10,000 events/observations, один group и один workflow candidate; skipped_observations=0, network_access=none.
+
+High-confidence secret-pattern scan изменённых/новых файлов не выявил PEM private keys, AWS/GitHub/Google/Slack/Stripe tokens или compact JWT. Реальные HAR/PCAP/evidence не добавлялись; fixtures остаются synthetic. PHASE 14.2 готова к публикации после согласованного Git review; Codex не запускался.

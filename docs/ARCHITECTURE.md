@@ -6,7 +6,7 @@ CLI использует argparse; `srf http inventory` связывает ло�
 | --- | --- |
 | integrations | Принимать разрешённые локальные артефакты через независимые format/source adapters. Ни один внешний инструмент не является обязательной runtime-зависимостью. |
 | core | Определять модель наблюдения, контекст исследования, scope и тип результата |
-| analyzers | Принимать нормализованные артефакты и возвращать производные инвентаризации/наблюдения со ссылками на источник; PHASE 10 реализует HTTP endpoint inventory, PHASE 11 — conservative semantic response signals, PHASE 12 — identity hints и exact equality correlation |
+| analyzers | Принимать нормализованные артефакты и возвращать производные инвентаризации/наблюдения со ссылками на источник; PHASE 10 — HTTP inventory, PHASE 11 — semantic response signals, PHASE 12 — identity hints, PHASE 13 — sensitive-data candidates, PHASE 14.1 — stateful observations, PHASE 14.2 — workflow correlation |
 | engines | Сопоставлять наблюдения по операции, пользователю, роли и сессии, готовить выводы и отчёты |
 | storage | В будущем хранить метаданные локально и управлять ссылками на файлы evidence; постоянное хранилище пока не реализовано |
 
@@ -29,6 +29,14 @@ CLI использует argparse; `srf http inventory` связывает ло�
 ### PHASE 13 — Sensitive Data & Secret Analysis
 
 `srf.analyzers.sensitive_data` принимает immutable HAR `ImportResult` и выполняет локальное pattern-based сканирование request/response headers, cookies, URL, form parameters и доступных textual bodies. Обнаруживаются потенциальные credentials, PII, financial data и PEM/JWT/token candidates. Raw values, URL, body excerpts, небезопасные selectors и importer exception text не попадают в output; evidence содержит только deterministic IDs, validated source selectors, safe field names/JSON Pointers, offsets и постоянный redaction marker. Analyzer использует строгую charset policy, bounded URL/cookie/parameter/body/candidate limits и fail-closed provenance checks. Он не подтверждает валидность credentials, ownership, authentication/authorization или vulnerability, не создаёт Findings, не изменяет исходный артефакт и не добавляет CLI workflow. Полный контракт — [Sensitive Data Analysis Contract](SENSITIVE_DATA_ANALYSIS_CONTRACT.md).
+
+### PHASE 14.1 — Stateful Observation
+
+`srf.analyzers.business_logic.analyze_business_logic` принимает один immutable HAR `ImportResult` и возвращает observed exchange events, operation-intent candidates, resource identity candidates, request-side state hints, response-only observed fields/partial snapshots и exporter-interval transition candidates. Resource identity не зависит от наличия state fields; unknown tenant не объединяется автоматически. Request intent, response representation и authoritative backend state не смешиваются. PHASE 14.1 не подтверждает бизнес-успех, ownership, authorization или vulnerability и не выполняет network I/O. Полный контракт — [Business Logic & Stateful Analysis Contract](BUSINESS_LOGIC_STATEFUL_ANALYSIS_CONTRACT.md).
+
+### PHASE 14.2 — Workflow Correlation
+
+`srf.analyzers.workflow_correlation.analyze_workflows` связывает уже наблюдаемые exchanges только через explicit typed mappings из headers, URL query, structured HAR form parameters и top-level JSON scalar fields. Correlation groups, parent-operation links, async 202/Location candidates и W3C trace groups остаются разными типами relations. Tenant/origin scopes, PHASE 13 privacy cross-check, canonical-message/occurrence/selector/receipt provenance и resource caps обязательны. Совпадение ключа или trace ID не доказывает causality, workflow completeness, business success, ownership, authorization или vulnerability. Analyzer остаётся offline и не выполняет replay/network I/O. Nested JSON/JSONPath, cross-origin business correlation и active verification не входят в MVP. Полный контракт — [Workflow Correlation Contract](PHASE_14_2_WORKFLOW_CORRELATION_CONTRACT.md).
 
 ## Контракты post-capture обработки
 

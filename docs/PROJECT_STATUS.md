@@ -1,6 +1,6 @@
 # SRF — Project Status
 
-**Состояние на 3 декабря 2026 года.** PHASE 07.1 Core, PHASE 08 HTTP Import Contract, PHASE 09 HAR 1.2 Adapter, PHASE 10 HTTP Inventory, PHASE 11 Semantic Response Analysis, PHASE 12 Identity & Authorization Correlation, PHASE 13 Sensitive Data Analysis и PHASE 14.1 Stateful Observation реализованы и прошли локальную проверку. PHASE 10–13 ранее опубликованы в GitHub repository `crypredator/SecurityResearchFramework`; PHASE 14 и PHASE 14.1 опубликованы в integration commit `e09a67aa87ede2ca572ab578eff0485e4e513bfc`. Baseline перед PHASE 14: `272835e702367f15e5c0f905e3a50938c054bc02`.
+**Состояние на 3 декабря 2026 года.** PHASE 07.1 Core, PHASE 08 HTTP Import Contract, PHASE 09 HAR 1.2 Adapter, PHASE 10 HTTP Inventory, PHASE 11 Semantic Response Analysis, PHASE 12 Identity & Authorization Correlation, PHASE 13 Sensitive Data Analysis и PHASE 14.1 Stateful Observation реализованы и прошли локальную проверку. PHASE 10–13 ранее опубликованы в GitHub repository `crypredator/SecurityResearchFramework`; PHASE 14 и PHASE 14.1 опубликованы в integration commit `e09a67aa87ede2ca572ab578eff0485e4e513bfc`. PHASE 14.2 Workflow Correlation реализована локально на ветке `phase-14-2-workflow-correlation`; её публикация в GitHub не выполнялась. Baseline перед PHASE 14: `272835e702367f15e5c0f905e3a50938c054bc02`.
 
 ## Реализовано
 
@@ -16,6 +16,7 @@
 | Identity & authorization correlation | Реализован `srf.analyzers.identity_authorization`: allowlisted request identity hints, unverified JWT claim extraction, opaque credential equality, session/token cookie hints, path candidates, exact equality groups и candidate relations. Raw values не сохраняются; authn/authz остаются `unknown`. |
 | Sensitive data analysis | Реализован `srf.analyzers.sensitive_data`: credential/PII/financial-data candidates из headers, cookies, URL, form и textual bodies; safe evidence, selector/provenance validation, redaction marker, strict charset handling и bounded scanning. Raw values не попадают в output; validity/ownership не подтверждаются. |
 | Business Logic & Stateful Observation | Реализован `srf.analyzers.business_logic` и экспортирован через `srf.analyzers`: intent candidates, resource identity, request hints, response-only partial snapshots и exporter-interval transition candidates. Все результаты остаются observations/candidates; business result, ownership и vulnerability verdict не подтверждаются. |
+| Workflow Correlation | Реализован `srf.analyzers.workflow_correlation`: explicit typed mappings, tenant/origin isolation, provenance validation, indexed workflow graph, parent-operation links, 202/Location follow-up candidates и отдельные W3C trace groups. Raw correlation values не выводятся. |
 | Vulnerability coverage | Документированная матрица из 37 записей в 10 тематических направлениях; это план покрытия, а не реализованные детекторы. |
 | Core specification | `CORE_OBSERVATION_MODEL.md` описывает Observation, Evidence, Claim, Identity, Provenance и Event Identity. |
 | Python Core | Immutable Pydantic domain models и in-memory `ResearchCase` с проверкой ссылок между сущностями. |
@@ -51,12 +52,28 @@
 - Подтверждено, что PHASE 13 продолжает обнаруживать synthetic financial data независимо от PHASE 14.1, а raw test value не попадает в BusinessLogicAnalysis.
 - Только synthetic fixtures; реальные browser exports и нагрузочный benchmark не выполнялись.
 
+## Проверки после PHASE 14.2
+
+- Targeted `tests/test_workflow_correlation.py`: **156 passed**.
+- Full pytest: **714 passed**.
+- Full Ruff check: **PASS**; Ruff format check всех 4 изменённых Python paths: **PASS**.
+- `compileall -q src tests scripts`: **PASS**; `pip check`: **PASS**; `git diff --check`: **PASS**.
+- Full-repository Ruff format check выявил две ранее существовавшие форматирующие разницы в `src/srf/integrations/http/har.py` и `tests/test_har_import.py`. Эти файлы не изменялись и не форматировались вне scope PHASE 14.2.
+- Synthetic benchmark без tracemalloc: 1,000 exchanges — **0.86 s**; 5,000 — **4.81 s**; 10,000 — **9.69 s**.
+- Отдельный memory run с tracemalloc: 5,000 exchanges — **115.03 MiB Python peak**, 34.56 s instrumentation time.
+- Benchmark: 10,000 imported exchanges, 10,000 events и observations, один correlation group и один workflow candidate; full member_count=10,000 сохраняется при bounded output truncation. skipped_observations=0, network_access=none.
+- Independent review: conflicting normalized content при shared canonical ProtocolMessage ID теперь fail-closed для всех affected occurrences; покрыты header и JSON body regression tests. Header/form ordinal processing и Content-Type/form/Location inspection прекращаются до обхода данных сверх configured limits. Whitespace/control characters не могут установить origin scope.
+- Проверены receipt/blob/message/selector/intent provenance, partial imports, PHASE 13 privacy cross-check, reserved/sensitive names, query/form direction, tenant policies, cross-origin isolation, async polling, traceparent privacy gate, deterministic IDs и no-network behavior.
+- High-confidence secret-pattern scan изменённых/новых файлов не выявил PEM private keys, AWS/GitHub/Google/Slack/Stripe tokens или compact JWT. Реальные HAR/PCAP/evidence не включались; fixtures synthetic.
+- PHASE 14.2 остаётся offline. Реальные browser HAR exports не проверялись.
+
 ## Ещё не реализовано
 
 - Дополнительные adapters (Raw HTTP и tool-specific exports).
 - Persistent storage / ArtifactStore.
 - SQLite или другое постоянное хранилище.
-- Endpoint-specific business outcome contracts и async operation/state correlation.
+- Endpoint-specific business outcome contracts.
+- PHASE 14.3: business invariants, idempotency violation candidates и advanced stateful security candidates; требуется отдельный contract.
 - WAF/CDN/cache fingerprinting и intermediary/origin attribution.
 - Policy-aware authorization correlation и endpoint-specific identity/ownership contracts.
 - BOLA/IDOR, JWT, GraphQL, WebSocket и другие vulnerability detection engines.
@@ -88,11 +105,13 @@
 - Sensitive Data Analysis — pattern-based candidate detector, а не secret validity checker и не PII ownership proof. Неизвестные/противоречивые charset, недоступные или truncated bodies, неподдерживаемые media types и resource limits дают partial result.
 - JSON parsing ограничен body byte cap; node/depth limits применяются после bounded JSON parse. Analyzer не создаёт sanitized body export: исходные данные остаются локально, evidence содержит только source locator и `[REDACTED]` marker.
 - Detector coverage PHASE 13 ограничена allowlisted formats и named fields; entropy-only detection, NLP/NER, OCR, PDF/Office, JavaScript source maps и Android artifacts не реализованы.
-- PHASE 14.1 поддерживает только top-level JSON field mappings и один HAR ImportResult. Custom endpoint/query/form mappings и nested JSON profile traversal не реализованы.
+- PHASE 14.1 lifecycle profile использует ограниченные top-level field mappings. PHASE 14.2 добавляет explicit top-level JSON, header, query и structured form correlation mappings; nested JSON traversal, arbitrary JSONPath и cross-origin business correlation не реализованы.
 - Resource identity требует распознанного collection context и согласованных typed identifiers. Unknown tenant не объединяется автоматически; совпадение ID не означает ownership.
 - StateSnapshot всегда partial и строится только по response. StateTransitionCandidate основан на HAR exporter intervals, не доказывает backend execution order, commit time или causality.
-- PHASE 14.1 не реализует workflow graph, business invariant verdicts, idempotency violation verdicts, Race Condition/TOCTOU detection или confirmed vulnerability findings.
+- PHASE 14.2 строит только наблюдаемые workflow candidate graphs и explicit correlation links. Она не реализует business invariant verdicts, idempotency violation verdicts, Race Condition/TOCTOU detection или confirmed vulnerability findings.
+- Workflow Correlation пока сосредоточена в одном крупном internal module; дальнейшее разбиение — отдельный refactoring без изменения public API.
+- Privacy cross-check использует внутренние classification symbols PHASE 13; это осознанная coupling, требующая будущего общего privacy-policy contract.
 
 ## Следующий рубеж
 
-Следующий этап — отдельное согласование PHASE 14.2 (Workflow Correlation). PHASE 14.3 (Advanced Stateful Security Candidates, включая idempotency, potential Race Condition/TOCTOU и profile-defined invariants) также требует отдельного контракта и не начинается автоматически. PHASE 14.1 остаётся offline analyzer для уже собранного HAR; persistent storage, SQLite, proxy/capture, network actions и vulnerability findings остаются отдельными согласуемыми этапами.
+PHASE 14.2 — Workflow Correlation: contract v1.0 утверждён; analyzer, tests и synthetic benchmark реализованы локально. Independent review и final regression sign-off — PASS: 156 targeted tests, 714 full pytest, Ruff check, scoped format, compileall, pip check и diff check. Synthetic workload проверен до 10,000 exchanges; 5,000-exchange Python peak — 115.03 MiB с tracemalloc. Shared canonical message content mismatch, header-limit processing и malformed origin inputs fail-closed. PHASE 14.2 готова к публикации в GitHub; commit/push ожидают финального Git review. Следующий рубеж — после публикации подготовить Codex task для отдельного PHASE 14.3 contract review (Advanced Stateful Security Candidates: profile-defined invariants, idempotency и potential Race Condition/TOCTOU). Реальные browser HAR exports ещё не проверялись; GitHub Actions CI workflow для репозитория не настроен, поэтому PHASE 14.2 прошла локальные проверки без remote CI run. Persistent storage, SQLite, proxy/capture, network actions и vulnerability findings остаются отдельными согласуемыми этапами.
