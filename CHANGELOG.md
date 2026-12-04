@@ -162,3 +162,10 @@
 - High-confidence secret-pattern scan found no PEM private keys, AWS/GitHub/Google/Slack/Stripe tokens or compact JWTs in the changeset. No real HAR/PCAP/evidence files are included; all fixtures are synthetic.
 - Benchmark: 1,000 / 5,000 / 10,000 exchanges — 0.86 / 4.81 / 9.69 s without tracemalloc; 5,000-exchange memory run — 115.03 MiB Python peak.
 - GitHub Actions workflow/CI run для репозитория отсутствует; acceptance основана на локальных checks. GitHub API подтвердил опубликованный main HEAD `a55189ab6150bf9b57549246ac05eb673e7c4f0f`.
+
+
+## PHASE 14.3 — Architecture Contract v1.0 (2026-12-04)
+
+- Утверждена архитектура Advanced Stateful Security Candidates (documentation-only): trusted in-memory orchestration, locator-specific privacy coverage, transient typed operands, four basic invariants, idempotency and conservative temporal candidates.
+- Final review уточнил canonical configuration для finite float ImportLimits.max_seconds, source ordinals, identity семантических конфигураций и explicit transition evidence; acceptance matrix содержит 42 будущих synthetic scenarios.
+- Обязательный следующий этап: отдельный контракт PHASE 13 Source Coverage & Privacy Policy Hardening. Код PHASE 14.3, новые тесты и benchmark ещё не реализованы.

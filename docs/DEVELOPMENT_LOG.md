@@ -146,3 +146,8 @@ PHASE 14.2 остаётся в локальной ветке без commit/push.
 Synthetic benchmark без tracemalloc: 1,000 exchanges — **0.86 s**, 5,000 — **4.81 s**, 10,000 — **9.69 s**. Отдельный memory run 5,000 exchanges: **115.03 MiB Python peak**, 34.56 s с tracemalloc. На 10,000 exchanges сформированы 10,000 events/observations, один group и один workflow candidate; skipped_observations=0, network_access=none.
 
 High-confidence secret-pattern scan изменённых/новых файлов не выявил PEM private keys, AWS/GitHub/Google/Slack/Stripe tokens или compact JWT. Реальные HAR/PCAP/evidence не добавлялись; fixtures остаются synthetic. PHASE 14.2 опубликована в main commit a55189ab6150bf9b57549246ac05eb673e7c4f0f; GitHub API подтвердил main HEAD, совпадающий с локальным HEAD/origin/main. Codex не запускался.
+
+
+## 2026-12-04 — PHASE 14.3: Architecture Contract Acceptance
+
+Codex Draft v0.2 прошёл независимый review полного документа и сверку с моделями/функциями HAR, PHASE 13, 14.1 и 14.2. Приняты orchestration C, positive source coverage, bounded transient operands, typed rules, explicit uncertainty и staged implementation. Документационно устранены несовместимость canonical configuration с ImportLimits.max_seconds (float), неоднозначность исходных ordinals, candidate identity при изменённой конфигурации и границы explicit transition evidence. Матрица содержит 42 сценария будущей приёмки. Никаких изменений Python source/tests или утверждения production defaults. Следующий шаг — проектирование публичного coverage API PHASE 13 отдельным контрактом.
