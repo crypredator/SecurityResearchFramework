@@ -6,7 +6,8 @@ import ipaddress
 import json
 import re
 from collections import Counter
-from typing import Annotated, Literal
+from collections.abc import Callable
+from typing import Annotated, Literal, NamedTuple
 from urllib.parse import parse_qsl, unquote, urlsplit
 
 from pydantic import Field
@@ -407,7 +408,10 @@ def _normalized_name(value: str | None) -> str:
 
 
 def _field_class(name: str | None):
-    normalized = _normalized_name(name)
+    return _classified_name(_normalized_name(name))
+
+
+def _classified_name(normalized: str):
     if normalized in _SECRET_FIELDS:
         if "private_key" in normalized:
             return "cryptographic_material", "private_key_field", "medium"
@@ -452,7 +456,11 @@ def _valid_iban(value: str) -> bool:
     return remainder == 1
 
 
-def _valid_jwt(value: str) -> bool:
+class _CandidateIncomplete(ValueError):
+    pass
+
+
+def _valid_jwt(value: str, require_complete: bool = False) -> bool:
     parts = value.split(".")
     if len(parts) != 3 or not parts[0] or not parts[1]:
         return False
@@ -468,13 +476,273 @@ def _valid_jwt(value: str) -> bool:
                 )
             )
         header, payload = (json.loads(item) for item in decoded)
-    except (ValueError, UnicodeError, binascii.Error, RecursionError):
+    except (UnicodeError, binascii.Error, json.JSONDecodeError):
+        return False
+    except (RecursionError, ValueError):
+        if require_complete:
+            raise _CandidateIncomplete("inspection_incomplete") from None
         return False
     return (
         isinstance(header, dict)
         and isinstance(header.get("alg"), str)
         and isinstance(payload, dict)
     )
+
+
+class _Rule(NamedTuple):
+    pattern: re.Pattern
+    code: str
+    category: str
+    kind: str
+    confidence: str = "high"
+    group: int = 0
+
+
+_CARD_RULE = _Rule(_CARD, "payment_card_luhn", "financial_data", "payment_card")
+_TEXT_RULES = (
+    _Rule(_PEM, "pem_private_key", "cryptographic_material", "private_key"),
+    _Rule(_PEM_BEGIN, "pem_candidate_limit", "", ""),
+    _Rule(_JWT, "jwt_compact_shape", "credential", "jwt"),
+    _Rule(_GITHUB, "github_token_prefix", "credential", "api_token"),
+    _Rule(_SLACK, "slack_token_prefix", "credential", "api_token"),
+    _Rule(_GOOGLE, "google_api_key_prefix", "credential", "api_key"),
+    _Rule(
+        _AWS, "aws_access_key_id_prefix", "credential", "cloud_access_key_id", "medium"
+    ),
+    _Rule(_STRIPE, "stripe_secret_key_prefix", "credential", "payment_api_key"),
+    _Rule(_BEARER, "bearer_credential", "credential", "bearer_token", group=1),
+    _Rule(_BASIC, "basic_credential", "credential", "basic_auth_credential", group=1),
+    _Rule(_EMAIL, "email_format", "personal_data", "email"),
+    _CARD_RULE,
+    _Rule(_IBAN, "iban_mod97", "financial_data", "iban"),
+    _Rule(_SSN, "ssn_shape", "personal_data", "government_identifier"),
+    _Rule(_SNILS, "snils_shape", "personal_data", "government_identifier"),
+    _Rule(_PHONE, "phone_shape", "personal_data", "phone", "medium", 1),
+)
+_ASSIGNMENT_RULES = (
+    _Rule(
+        _SECRET_ASSIGNMENT,
+        "named_secret_assignment",
+        "credential",
+        "named_secret",
+        group=1,
+    ),
+    _Rule(
+        _PII_ASSIGNMENT,
+        "named_personal_assignment",
+        "personal_data",
+        "named_personal_data_field",
+        "medium",
+        1,
+    ),
+    _Rule(
+        _FINANCIAL_ASSIGNMENT,
+        "named_financial_assignment",
+        "financial_data",
+        "financial_value_assignment",
+        "medium",
+        1,
+    ),
+    _Rule(
+        _IP_ASSIGNMENT,
+        "ip_address_assignment",
+        "personal_data",
+        "ip_address",
+        "medium",
+        1,
+    ),
+)
+# The versioned coverage plan uses the exact shared rule registry. A
+# completed list must match the applicable plan, not just be nonempty.
+_COVERAGE_PATTERN_CHECKS = tuple(rule.code for rule in _TEXT_RULES + _ASSIGNMENT_RULES)
+_COVERAGE_NAME_CHECKS = ("name_semantics", *_COVERAGE_PATTERN_CHECKS)
+_COVERAGE_STRING_CHECKS = ("string_encoding", *_COVERAGE_PATTERN_CHECKS)
+_COVERAGE_INTEGER_CHECKS = ("int64_type", _CARD_RULE.code, "numeric_domain")
+_COVERAGE_BOOLEAN_CHECKS = ("boolean_type_domain",)
+
+# These legacy scans cap raw candidates and flush verified evidence after enumeration.
+_BUFFERED_PATTERNS = frozenset({_PEM, _PEM_BEGIN, _JWT, _PHONE, _IP_ASSIGNMENT})
+
+
+def _phone_candidate(value, match, validate):
+    candidate = match.group(1)
+    digits = sum(char.isdigit() for char in candidate)
+    context = value[max(0, match.start() - 8) : match.end() + 8]
+    date_context = bool(
+        validate(re.search, r"\d{4}[-/]\d{1,2}[-/]\d{1,2}", context)
+        or validate(re.search, r"\d{1,2}:\d{2}", context)
+    )
+    stripped = candidate.strip()
+    return (
+        10 <= digits <= 15
+        and not date_context
+        and not validate(_DATE_TIME.fullmatch, stripped)
+        and not validate(re.fullmatch, r"\d{1,3}(?:\.\d{1,3}){3}", stripped)
+        and not validate(_luhn, candidate)
+        and not validate(_SSN.fullmatch, stripped)
+        and not validate(_SNILS.fullmatch, stripped)
+        and (candidate.startswith("+") or any(char in candidate for char in " ().-"))
+    )
+
+
+def _ip_candidate(value):
+    try:
+        ipaddress.ip_address(value.strip("[]"))
+    except ValueError:
+        return False
+    return True
+
+
+def _rule_matches(
+    rule, value, *, pem_starts, interrupted, charge=None, size=0, raw_limit=None
+):
+    """Reserve each advance, including the final exhaustion check."""
+
+    def validate(fn, *args):
+        if charge is not None:
+            charge("match_validations", 1)
+            charge("candidate_bytes", size)
+        return fn(*args)
+
+    if charge is not None:
+        charge("detector_invocations", 1)
+        charge("candidate_bytes", size)
+    matches = rule.pattern.finditer(value)
+    count = 0
+    while True:
+        if charge is not None:
+            charge("match_enumerations", 1)
+        match = next(matches, None)
+        if match is None:
+            return
+        if raw_limit is not None and count >= raw_limit:
+            interrupted("value_match_limit")
+            return
+        count += 1
+        pattern = rule.pattern
+        if pattern is _PEM:
+            pem_starts.add(match.start())
+        elif pattern is _PEM_BEGIN:
+            if match.start() not in pem_starts:
+                interrupted("pem_candidate_limit")
+            continue
+        elif pattern is _JWT:
+            if charge is not None:
+                charge("match_validations", 1)
+                charge("candidate_bytes", size)
+            token = match.group(1)
+            if any(len(part) > 12_000 for part in token.split(".")):
+                interrupted("jwt_candidate_limit")
+                continue
+            try:
+                valid = validate(_valid_jwt, token, charge is not None)
+            except _CandidateIncomplete:
+                interrupted("jwt_candidate_limit")
+                continue
+            if not valid:
+                continue
+        elif pattern is _CARD:
+            if not validate(_luhn, match.group()):
+                continue
+        elif pattern is _IBAN:
+            if not validate(_valid_iban, match.group()):
+                continue
+        elif pattern is _PHONE:
+            if not validate(_phone_candidate, value, match, validate):
+                continue
+        elif pattern is _IP_ASSIGNMENT:
+            if not validate(_ip_candidate, match.group(1)):
+                continue
+        yield match
+
+
+_Charge = Callable[[str, int], None]
+
+
+def _inspection_size(text: str, charge: _Charge) -> int:
+    if type(text) is not str or len(text) > 65536:
+        raise ValueError("inspection_incomplete")
+    if text.isascii():
+        return len(text)
+    charge("candidate_bytes", 4 * len(text))
+    try:
+        return len(text.encode("utf-8", errors="strict"))
+    except UnicodeError:
+        pass
+    raise ValueError("inspection_incomplete")
+
+
+def _coverage_patterns(text, rules, size, charge, completed=None):
+    incomplete = False
+    rule_incomplete = False
+
+    def interrupted(code):
+        nonlocal incomplete, rule_incomplete
+        incomplete = rule_incomplete = True
+
+    pem_starts = set()
+    for rule in rules:
+        rule_incomplete = False
+        matches = _rule_matches(
+            rule,
+            text,
+            pem_starts=pem_starts,
+            interrupted=interrupted,
+            charge=charge,
+            size=size,
+        )
+        if next(matches, None) is not None:
+            return True
+        if completed is not None and not rule_incomplete:
+            completed.append(rule.code)
+    if incomplete:
+        raise ValueError("inspection_incomplete")
+    return False
+
+
+def inspect_name(name: str, charge: _Charge, *, completed=None) -> bool:
+    """Check semantic field classification and embedded sensitive content."""
+    size = _inspection_size(name, charge)
+    if not name:
+        raise ValueError("inspection_incomplete")
+    charge("detector_invocations", 1)
+    charge("candidate_bytes", size)
+    normalized = _normalized_name(name)
+    if _classified_name(normalized) or normalized == "ip_address":
+        return True
+    if completed is not None:
+        completed.append("name_semantics")
+    return _coverage_patterns(
+        name, _TEXT_RULES + _ASSIGNMENT_RULES, size, charge, completed
+    )
+
+
+def inspect_text(
+    text: str, field_name: str | None, charge: _Charge, *, completed=None
+) -> bool:
+    """Check all applicable rules, raising a closed error on incomplete work."""
+    if field_name is not None:
+        if inspect_name(field_name, charge, completed=completed):
+            return True
+    size = _inspection_size(text, charge)
+    if not text:
+        raise ValueError("empty_value")
+    if completed is not None:
+        completed.append("string_encoding")
+    return _coverage_patterns(
+        text, _TEXT_RULES + _ASSIGNMENT_RULES, size, charge, completed
+    )
+
+
+def inspect_integer(value: int, charge: _Charge, *, completed=None) -> bool:
+    """Check decimal card shape and Luhn on a signed int64."""
+    if type(value) is not int or not -(1 << 63) <= value < (1 << 63):
+        raise ValueError("integer_range")
+    charge("candidate_bytes", 20)
+    text = str(value)
+    if completed is not None:
+        completed.append("int64_type")
+    return _coverage_patterns(text, (_CARD_RULE,), len(text), charge, completed)
 
 
 def _media_type(message: NormalizedMessage):
@@ -915,238 +1183,59 @@ def analyze_sensitive_data(
                     end_offset=absolute_end,
                 )
 
-        pem_matches = []
-        for pem_index, match in enumerate(_PEM.finditer(value)):
-            if pem_index >= options.max_matches_per_value:
-                diagnostics.append(
-                    SensitiveDiagnostic(
-                        code="value_match_limit",
-                        stage="patterns",
-                        position=exchange.position,
-                        message_id=message.core.id,
-                    )
+        def interrupted(code):
+            nonlocal partial
+            diagnostics.append(
+                SensitiveDiagnostic(
+                    code=code,
+                    stage="patterns",
+                    position=exchange.position,
+                    message_id=message.core.id,
                 )
-                partial = True
-                break
-            pem_matches.append(match)
-        emit(
-            pem_matches,
-            "pem_private_key",
-            "cryptographic_material",
-            "private_key",
-        )
-        matched_pem_starts = {match.start() for match in pem_matches}
-        for marker_index, marker in enumerate(_PEM_BEGIN.finditer(value)):
-            if marker_index >= options.max_matches_per_value:
-                diagnostics.append(
-                    SensitiveDiagnostic(
-                        code="value_match_limit",
-                        stage="patterns",
-                        position=exchange.position,
-                        message_id=message.core.id,
-                    )
-                )
-                partial = True
-                break
-            if marker.start() not in matched_pem_starts:
-                diagnostics.append(
-                    SensitiveDiagnostic(
-                        code="pem_candidate_limit",
-                        stage="patterns",
-                        position=exchange.position,
-                        message_id=message.core.id,
-                    )
-                )
-                partial = True
+            )
+            partial = True
 
-        valid_jwt_matches = []
-        for jwt_index, match in enumerate(_JWT.finditer(value)):
-            if jwt_index >= options.max_matches_per_value:
-                diagnostics.append(
-                    SensitiveDiagnostic(
-                        code="value_match_limit",
-                        stage="patterns",
-                        position=exchange.position,
-                        message_id=message.core.id,
-                    )
-                )
-                partial = True
-                break
-            if any(len(part) > 12_000 for part in match.group(1).split(".")):
-                diagnostics.append(
-                    SensitiveDiagnostic(
-                        code="jwt_candidate_limit",
-                        stage="patterns",
-                        position=exchange.position,
-                        message_id=message.core.id,
-                    )
-                )
-                partial = True
-                continue
-            if _valid_jwt(match.group(1)):
-                valid_jwt_matches.append(match)
-        emit(
-            valid_jwt_matches,
-            "jwt_compact_shape",
-            "credential",
-            "jwt",
-        )
-        emit(_GITHUB.finditer(value), "github_token_prefix", "credential", "api_token")
-        emit(_SLACK.finditer(value), "slack_token_prefix", "credential", "api_token")
-        emit(_GOOGLE.finditer(value), "google_api_key_prefix", "credential", "api_key")
-        emit(
-            _AWS.finditer(value),
-            "aws_access_key_id_prefix",
-            "credential",
-            "cloud_access_key_id",
-            "medium",
-        )
-        emit(
-            _STRIPE.finditer(value),
-            "stripe_secret_key_prefix",
-            "credential",
-            "payment_api_key",
-        )
-        emit(
-            _BEARER.finditer(value),
-            "bearer_credential",
-            "credential",
-            "bearer_token",
-            capture_group=1,
-        )
-        emit(
-            _BASIC.finditer(value),
-            "basic_credential",
-            "credential",
-            "basic_auth_credential",
-            capture_group=1,
-        )
-        emit(_EMAIL.finditer(value), "email_format", "personal_data", "email")
-        emit(
-            (m for m in _CARD.finditer(value) if _luhn(m.group(0))),
-            "payment_card_luhn",
-            "financial_data",
-            "payment_card",
-        )
-        emit(
-            (m for m in _IBAN.finditer(value) if _valid_iban(m.group(0))),
-            "iban_mod97",
-            "financial_data",
-            "iban",
-        )
-        emit(
-            _SSN.finditer(value), "ssn_shape", "personal_data", "government_identifier"
-        )
-        emit(
-            _SNILS.finditer(value),
-            "snils_shape",
-            "personal_data",
-            "government_identifier",
-        )
-        if allow_phone:
-            phone_matches = []
-            for phone_index, match in enumerate(_PHONE.finditer(value)):
-                if phone_index >= options.max_matches_per_value:
-                    diagnostics.append(
-                        SensitiveDiagnostic(
-                            code="value_match_limit",
-                            stage="patterns",
-                            position=exchange.position,
-                            message_id=message.core.id,
-                        )
-                    )
-                    partial = True
-                    break
-                candidate = match.group(1)
-                digits = sum(char.isdigit() for char in candidate)
-                context = value[max(0, match.start() - 8) : match.end() + 8]
-                date_context = bool(
-                    re.search(r"\d{4}[-/]\d{1,2}[-/]\d{1,2}", context)
-                    or re.search(r"\d{1,2}:\d{2}", context)
-                )
-                if (
-                    10 <= digits <= 15
-                    and not date_context
-                    and not _DATE_TIME.fullmatch(candidate.strip())
-                    and not re.fullmatch(r"\d{1,3}(?:\.\d{1,3}){3}", candidate.strip())
-                    and not _luhn(candidate)
-                    and not _SSN.fullmatch(candidate.strip())
-                    and not _SNILS.fullmatch(candidate.strip())
-                    and (
-                        candidate.startswith("+")
-                        or any(char in candidate for char in " ().-")
-                    )
-                ):
-                    phone_matches.append(match)
-            emit(phone_matches, "phone_shape", "personal_data", "phone", "medium", 1)
-        if _normalized_name(field_name) == "ip_address":
-            try:
-                ipaddress.ip_address(value.strip("[]"))
-            except ValueError:
-                pass
-            else:
-                add(
-                    message,
-                    exchange,
-                    source_field=source_field,
-                    field_name=field_name,
-                    ordinal=ordinal,
-                    detector_code="ip_address_field",
-                    data_class="personal_data",
-                    sensitive_kind="ip_address",
-                    confidence="medium",
-                    json_pointer=json_pointer,
-                )
-        if source_field in {"body", "form", "url.query", "url.path", "url.fragment"}:
-            emit(
-                _SECRET_ASSIGNMENT.finditer(value),
-                "named_secret_assignment",
-                "credential",
-                "named_secret",
-                capture_group=1,
-            )
-            emit(
-                _PII_ASSIGNMENT.finditer(value),
-                "named_personal_assignment",
-                "personal_data",
-                "named_personal_data_field",
-                "medium",
-                capture_group=1,
-            )
-            emit(
-                _FINANCIAL_ASSIGNMENT.finditer(value),
-                "named_financial_assignment",
-                "financial_data",
-                "financial_value_assignment",
-                "medium",
-                capture_group=1,
-            )
-            valid_ip_matches = []
-            for ip_index, match in enumerate(_IP_ASSIGNMENT.finditer(value)):
-                if ip_index >= options.max_matches_per_value:
-                    diagnostics.append(
-                        SensitiveDiagnostic(
-                            code="value_match_limit",
-                            stage="patterns",
-                            position=exchange.position,
-                            message_id=message.core.id,
-                        )
-                    )
-                    partial = True
-                    break
-                try:
-                    ipaddress.ip_address(match.group(1).strip("[]"))
-                except ValueError:
+        pem_starts = set()
+
+        def apply_rules(rules):
+            for rule in rules:
+                if rule.pattern is _PHONE and not allow_phone:
                     continue
-                valid_ip_matches.append(match)
-            emit(
-                valid_ip_matches,
-                "ip_address_assignment",
-                "personal_data",
-                "ip_address",
-                "medium",
-                capture_group=1,
+                buffered = rule.pattern in _BUFFERED_PATTERNS
+                matches = _rule_matches(
+                    rule,
+                    value,
+                    pem_starts=pem_starts,
+                    interrupted=interrupted,
+                    raw_limit=options.max_matches_per_value if buffered else None,
+                )
+                if buffered:
+                    matches = list(matches)
+                emit(
+                    matches,
+                    rule.code,
+                    rule.category,
+                    rule.kind,
+                    rule.confidence,
+                    rule.group,
+                )
+
+        apply_rules(_TEXT_RULES)
+        if _normalized_name(field_name) == "ip_address" and _ip_candidate(value):
+            add(
+                message,
+                exchange,
+                source_field=source_field,
+                field_name=field_name,
+                ordinal=ordinal,
+                detector_code="ip_address_field",
+                data_class="personal_data",
+                sensitive_kind="ip_address",
+                confidence="medium",
+                json_pointer=json_pointer,
             )
+        if source_field in {"body", "form", "url.query", "url.path", "url.fragment"}:
+            apply_rules(_ASSIGNMENT_RULES)
 
     def scan_json(message: NormalizedMessage, exchange: NormalizedExchange, root):
         nonlocal partial

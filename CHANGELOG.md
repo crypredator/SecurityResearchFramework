@@ -169,3 +169,12 @@
 - Утверждена архитектура Advanced Stateful Security Candidates (documentation-only): trusted in-memory orchestration, locator-specific privacy coverage, transient typed operands, four basic invariants, idempotency and conservative temporal candidates.
 - Final review уточнил canonical configuration для finite float ImportLimits.max_seconds, source ordinals, identity семантических конфигураций и explicit transition evidence; acceptance matrix содержит 42 будущих synthetic scenarios.
 - Обязательный следующий этап: отдельный контракт PHASE 13 Source Coverage & Privacy Policy Hardening. Код PHASE 14.3, новые тесты и benchmark ещё не реализованы.
+
+
+## PHASE 13.1 — Source Coverage & Privacy Policy (local, publication pending; 2026-12-05)
+
+- Add receipt-bound typed source coverage inspection, shared PHASE 13 detector primitives, positive proof, allow/block/unknown policy and run-local trusted lookup.
+- Harden normalized representation checks, canonical shared provenance, explicit limit/diagnostic accounting and privacy-safe output. Preserve existing Core, HAR, PHASE 14.1/14.2 source and legacy parity.
+- Local tests: 884 full, 170 targeted; 4 fixed parity cases and 30 extra differential comparisons. Synthetic benchmark and 56-scenario traceability recorded. Not yet published; no separate author-independent review claimed.
+
+PHASE 13.1 release authorized on 2026-12-05; repeat pre-publication suite 884 passed. This entry supersedes the earlier local pending-publication marker. PHASE 14.3.1 is not implemented in this release.

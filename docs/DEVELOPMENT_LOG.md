@@ -151,3 +151,10 @@ High-confidence secret-pattern scan изменённых/новых файлов
 ## 2026-12-04 — PHASE 14.3: Architecture Contract Acceptance
 
 Codex Draft v0.2 прошёл независимый review полного документа и сверку с моделями/функциями HAR, PHASE 13, 14.1 и 14.2. Приняты orchestration C, positive source coverage, bounded transient operands, typed rules, explicit uncertainty и staged implementation. Документационно устранены несовместимость canonical configuration с ImportLimits.max_seconds (float), неоднозначность исходных ordinals, candidate identity при изменённой конфигурации и границы explicit transition evidence. Матрица содержит 42 сценария будущей приёмки. Никаких изменений Python source/tests или утверждения production defaults. Следующий шаг — проектирование публичного coverage API PHASE 13 отдельным контрактом.
+
+
+## 2026-12-05 — PHASE 13.1 implementation and final local technical review
+
+Recovered Codex's interrupted implementation, completed bounded source resolver and positive coverage proof, preserved legacy detector parity, added regression hardening for source representation, diagnostic loss, exact provenance, malformed copied models, type-specific plans and trusted context. Final: 884 full pytest, 170 targeted, four fixed parity cases on baseline/current and 30 extra exact legacy comparisons without mismatches. Synthetic benchmark 1000 individual requests 427.10 ms with raised detector budget; production limits provisional. Traceability for 56 contract scenarios recorded. Review performed by assistant who also authored part of code; no separate author-independent acceptance. Publication pending, no commit/push in this session.
+
+PHASE 13.1 release authorized by user. Pre-publication repeat: 884 full pytest in 3.54 s, full Ruff, scoped format (10 Python paths), compileall, pip check and diff check passed. Only the accepted PHASE 13.1 changeset is included; no Core, HAR, PHASE 14.1/14.2 or dependency changes. Next phase: 14.3.1. Earlier local-review results are historical; no separate author-independent review is claimed.

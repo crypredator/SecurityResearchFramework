@@ -1,0 +1,654 @@
+{
+  "baseline_sha": "d50df833b71d8238a019ab4b0fee09b6aa6fee2a",
+  "python": "3.12.6",
+  "pydantic": "2.14.4",
+  "architecture": "64bit",
+  "case": {
+    "case": "phase-13-1-synthetic-baseline",
+    "blobs": [],
+    "receipts": [],
+    "occurrences": [],
+    "receipt_occurrence_links": [],
+    "messages": [],
+    "evidence": [],
+    "contexts": [],
+    "observations": [],
+    "claims": [],
+    "assessments": [],
+    "findings": []
+  },
+  "runs": {
+    "complete": {
+      "fixture": "fixture_9fe5dc5f48a3.b64",
+      "sha256": "9fe5dc5f48a30fb36a869cd8b8cb1065424bafd6786f4a92854f7a709be0a644",
+      "options": {
+        "import": {
+          "max_bytes": 8388608,
+          "max_entries": 10000,
+          "max_body": 1048576,
+          "max_encoded_body": 2097152,
+          "max_depth": 64,
+          "max_seconds": 15.0,
+          "source": "synthetic parity HAR",
+          "registration_key": "fixture-complete"
+        },
+        "sensitive": {
+          "max_exchanges": 100000,
+          "max_diagnostics": 10000,
+          "max_evidence_per_message": 256,
+          "max_total_evidence": 100000,
+          "max_body_bytes": 1048576,
+          "max_total_body_bytes": 16777216,
+          "max_candidate_bytes": 65536,
+          "max_total_candidate_bytes": 67108864,
+          "max_url_bytes": 1048576,
+          "max_path_segments": 128,
+          "max_json_depth": 32,
+          "max_json_nodes": 20000,
+          "max_headers_per_message": 512,
+          "max_cookies_per_message": 256,
+          "max_parameters_per_message": 4096,
+          "max_messages_per_exchange": 2,
+          "max_matches_per_value": 128
+        },
+        "business": {
+          "max_exchanges": 1000,
+          "max_url_bytes": 4096,
+          "max_json_bytes": 65536,
+          "max_total_bytes": 1048576,
+          "max_json_depth": 16,
+          "max_json_nodes": 2048,
+          "max_fields": 4096,
+          "max_comparisons": 4096,
+          "max_diagnostics": 100
+        },
+        "workflow": {
+          "max_exchanges": 1000,
+          "max_correlation_mappings": 24,
+          "max_tenant_mappings": 8,
+          "max_headers_per_message": 128,
+          "max_parameters_per_message": 256,
+          "max_url_bytes": 4096,
+          "max_json_bytes": 65536,
+          "max_total_json_bytes": 4194304,
+          "max_json_depth": 16,
+          "max_json_nodes": 2048,
+          "max_observations": 4096,
+          "max_value_bytes": 1024,
+          "max_total_value_bytes": 4194304,
+          "max_group_members": 128,
+          "max_groups": 1000,
+          "max_links": 4096,
+          "max_workflow_events": 256,
+          "max_workflows": 1000,
+          "max_location_bytes": 4096,
+          "max_diagnostics": 100
+        },
+        "profile": {
+          "profile_id": "checkout",
+          "version": "1",
+          "correlation_mappings": [
+            {
+              "mapping_id": "workflow-header",
+              "role": "workflow_id",
+              "namespace": "checkout",
+              "source": "header",
+              "direction": "request",
+              "name": "X-Workflow-ID"
+            }
+          ],
+          "tenant_mappings": [],
+          "tenant_policy": "tenant_not_applicable",
+          "lifecycle_profile": {
+            "profile_id": "generic-resource",
+            "version": "1",
+            "collections": [
+              "accounts",
+              "orders",
+              "documents",
+              "projects",
+              "invoices",
+              "files",
+              "records",
+              "items",
+              "resources",
+              "users",
+              "customers",
+              "members",
+              "tenants",
+              "organizations",
+              "workspaces"
+            ],
+            "state_fields": [
+              "status",
+              "state",
+              "phase",
+              "lifecycle_status",
+              "lifecycle_state",
+              "version",
+              "revision"
+            ],
+            "safe_labels": [
+              "pending",
+              "active",
+              "inactive",
+              "approved",
+              "rejected",
+              "paid",
+              "unpaid",
+              "processing",
+              "completed",
+              "failed",
+              "cancelled",
+              "canceled",
+              "draft",
+              "submitted",
+              "open",
+              "closed",
+              "archived",
+              "expired",
+              "suspended",
+              "locked",
+              "deleted",
+              "enabled",
+              "disabled",
+              "created"
+            ],
+            "resource_fields": [
+              "resource_id",
+              "object_id",
+              "entity_id",
+              "uuid",
+              "id"
+            ],
+            "tenant_fields": [
+              "tenant_id"
+            ]
+          }
+        }
+      },
+      "receipt": {
+        "case": "phase-13-1-synthetic-baseline",
+        "blob_id": "9fe5dc5f48a30fb36a869cd8b8cb1065424bafd6786f4a92854f7a709be0a644",
+        "registration_key": "fixture-complete",
+        "source": "synthetic parity HAR",
+        "id": "14b5bcf83f4dcbf88328b1967595977934e3dd3235e4901021e47e17e571aec7"
+      },
+      "import_status": "complete"
+    },
+    "mixed": {
+      "fixture": "fixture_8b1219d1f783.b64",
+      "sha256": "8b1219d1f7836ca2bd7e98c8dff47cc9aa6528edc042cfd8d11a1dce90c100c2",
+      "options": {
+        "import": {
+          "max_bytes": 8388608,
+          "max_entries": 10000,
+          "max_body": 1048576,
+          "max_encoded_body": 2097152,
+          "max_depth": 64,
+          "max_seconds": 15.0,
+          "source": "synthetic parity HAR",
+          "registration_key": "fixture-mixed"
+        },
+        "sensitive": {
+          "max_exchanges": 100000,
+          "max_diagnostics": 10000,
+          "max_evidence_per_message": 256,
+          "max_total_evidence": 100000,
+          "max_body_bytes": 1048576,
+          "max_total_body_bytes": 16777216,
+          "max_candidate_bytes": 65536,
+          "max_total_candidate_bytes": 67108864,
+          "max_url_bytes": 1048576,
+          "max_path_segments": 128,
+          "max_json_depth": 32,
+          "max_json_nodes": 20000,
+          "max_headers_per_message": 512,
+          "max_cookies_per_message": 256,
+          "max_parameters_per_message": 4096,
+          "max_messages_per_exchange": 2,
+          "max_matches_per_value": 128
+        },
+        "business": {
+          "max_exchanges": 1000,
+          "max_url_bytes": 4096,
+          "max_json_bytes": 65536,
+          "max_total_bytes": 1048576,
+          "max_json_depth": 16,
+          "max_json_nodes": 2048,
+          "max_fields": 4096,
+          "max_comparisons": 4096,
+          "max_diagnostics": 100
+        },
+        "workflow": {
+          "max_exchanges": 1000,
+          "max_correlation_mappings": 24,
+          "max_tenant_mappings": 8,
+          "max_headers_per_message": 128,
+          "max_parameters_per_message": 256,
+          "max_url_bytes": 4096,
+          "max_json_bytes": 65536,
+          "max_total_json_bytes": 4194304,
+          "max_json_depth": 16,
+          "max_json_nodes": 2048,
+          "max_observations": 4096,
+          "max_value_bytes": 1024,
+          "max_total_value_bytes": 4194304,
+          "max_group_members": 128,
+          "max_groups": 1000,
+          "max_links": 4096,
+          "max_workflow_events": 256,
+          "max_workflows": 1000,
+          "max_location_bytes": 4096,
+          "max_diagnostics": 100
+        },
+        "profile": {
+          "profile_id": "checkout",
+          "version": "1",
+          "correlation_mappings": [
+            {
+              "mapping_id": "workflow-header",
+              "role": "workflow_id",
+              "namespace": "checkout",
+              "source": "header",
+              "direction": "request",
+              "name": "X-Workflow-ID"
+            }
+          ],
+          "tenant_mappings": [],
+          "tenant_policy": "tenant_not_applicable",
+          "lifecycle_profile": {
+            "profile_id": "generic-resource",
+            "version": "1",
+            "collections": [
+              "accounts",
+              "orders",
+              "documents",
+              "projects",
+              "invoices",
+              "files",
+              "records",
+              "items",
+              "resources",
+              "users",
+              "customers",
+              "members",
+              "tenants",
+              "organizations",
+              "workspaces"
+            ],
+            "state_fields": [
+              "status",
+              "state",
+              "phase",
+              "lifecycle_status",
+              "lifecycle_state",
+              "version",
+              "revision"
+            ],
+            "safe_labels": [
+              "pending",
+              "active",
+              "inactive",
+              "approved",
+              "rejected",
+              "paid",
+              "unpaid",
+              "processing",
+              "completed",
+              "failed",
+              "cancelled",
+              "canceled",
+              "draft",
+              "submitted",
+              "open",
+              "closed",
+              "archived",
+              "expired",
+              "suspended",
+              "locked",
+              "deleted",
+              "enabled",
+              "disabled",
+              "created"
+            ],
+            "resource_fields": [
+              "resource_id",
+              "object_id",
+              "entity_id",
+              "uuid",
+              "id"
+            ],
+            "tenant_fields": [
+              "tenant_id"
+            ]
+          }
+        }
+      },
+      "receipt": {
+        "case": "phase-13-1-synthetic-baseline",
+        "blob_id": "8b1219d1f7836ca2bd7e98c8dff47cc9aa6528edc042cfd8d11a1dce90c100c2",
+        "registration_key": "fixture-mixed",
+        "source": "synthetic parity HAR",
+        "id": "056a7c1fb2b66f5ab8db258fe7197396244cd485cac85d7ac1bd0ee756a0cb0e"
+      },
+      "import_status": "complete"
+    },
+    "suppressed": {
+      "fixture": "fixture_8b1219d1f783.b64",
+      "sha256": "8b1219d1f7836ca2bd7e98c8dff47cc9aa6528edc042cfd8d11a1dce90c100c2",
+      "options": {
+        "import": {
+          "max_bytes": 8388608,
+          "max_entries": 10000,
+          "max_body": 1048576,
+          "max_encoded_body": 2097152,
+          "max_depth": 64,
+          "max_seconds": 15.0,
+          "source": "synthetic parity HAR",
+          "registration_key": "fixture-suppressed"
+        },
+        "sensitive": {
+          "max_exchanges": 100000,
+          "max_diagnostics": 1,
+          "max_evidence_per_message": 256,
+          "max_total_evidence": 1,
+          "max_body_bytes": 1048576,
+          "max_total_body_bytes": 16777216,
+          "max_candidate_bytes": 65536,
+          "max_total_candidate_bytes": 67108864,
+          "max_url_bytes": 1048576,
+          "max_path_segments": 128,
+          "max_json_depth": 32,
+          "max_json_nodes": 20000,
+          "max_headers_per_message": 512,
+          "max_cookies_per_message": 256,
+          "max_parameters_per_message": 4096,
+          "max_messages_per_exchange": 2,
+          "max_matches_per_value": 128
+        },
+        "business": {
+          "max_exchanges": 1000,
+          "max_url_bytes": 4096,
+          "max_json_bytes": 65536,
+          "max_total_bytes": 1048576,
+          "max_json_depth": 16,
+          "max_json_nodes": 2048,
+          "max_fields": 4096,
+          "max_comparisons": 4096,
+          "max_diagnostics": 100
+        },
+        "workflow": {
+          "max_exchanges": 1000,
+          "max_correlation_mappings": 24,
+          "max_tenant_mappings": 8,
+          "max_headers_per_message": 128,
+          "max_parameters_per_message": 256,
+          "max_url_bytes": 4096,
+          "max_json_bytes": 65536,
+          "max_total_json_bytes": 4194304,
+          "max_json_depth": 16,
+          "max_json_nodes": 2048,
+          "max_observations": 4096,
+          "max_value_bytes": 1024,
+          "max_total_value_bytes": 4194304,
+          "max_group_members": 128,
+          "max_groups": 1000,
+          "max_links": 4096,
+          "max_workflow_events": 256,
+          "max_workflows": 1000,
+          "max_location_bytes": 4096,
+          "max_diagnostics": 100
+        },
+        "profile": {
+          "profile_id": "checkout",
+          "version": "1",
+          "correlation_mappings": [
+            {
+              "mapping_id": "workflow-header",
+              "role": "workflow_id",
+              "namespace": "checkout",
+              "source": "header",
+              "direction": "request",
+              "name": "X-Workflow-ID"
+            }
+          ],
+          "tenant_mappings": [],
+          "tenant_policy": "tenant_not_applicable",
+          "lifecycle_profile": {
+            "profile_id": "generic-resource",
+            "version": "1",
+            "collections": [
+              "accounts",
+              "orders",
+              "documents",
+              "projects",
+              "invoices",
+              "files",
+              "records",
+              "items",
+              "resources",
+              "users",
+              "customers",
+              "members",
+              "tenants",
+              "organizations",
+              "workspaces"
+            ],
+            "state_fields": [
+              "status",
+              "state",
+              "phase",
+              "lifecycle_status",
+              "lifecycle_state",
+              "version",
+              "revision"
+            ],
+            "safe_labels": [
+              "pending",
+              "active",
+              "inactive",
+              "approved",
+              "rejected",
+              "paid",
+              "unpaid",
+              "processing",
+              "completed",
+              "failed",
+              "cancelled",
+              "canceled",
+              "draft",
+              "submitted",
+              "open",
+              "closed",
+              "archived",
+              "expired",
+              "suspended",
+              "locked",
+              "deleted",
+              "enabled",
+              "disabled",
+              "created"
+            ],
+            "resource_fields": [
+              "resource_id",
+              "object_id",
+              "entity_id",
+              "uuid",
+              "id"
+            ],
+            "tenant_fields": [
+              "tenant_id"
+            ]
+          }
+        }
+      },
+      "receipt": {
+        "case": "phase-13-1-synthetic-baseline",
+        "blob_id": "8b1219d1f7836ca2bd7e98c8dff47cc9aa6528edc042cfd8d11a1dce90c100c2",
+        "registration_key": "fixture-suppressed",
+        "source": "synthetic parity HAR",
+        "id": "312786a2dd81d8013306661c6d9e10f9be5aaf90c5aac331ae7e406c701ee2d5"
+      },
+      "import_status": "complete"
+    },
+    "partial_import": {
+      "fixture": "fixture_8b1219d1f783.b64",
+      "sha256": "8b1219d1f7836ca2bd7e98c8dff47cc9aa6528edc042cfd8d11a1dce90c100c2",
+      "options": {
+        "import": {
+          "max_bytes": 8388608,
+          "max_entries": 1,
+          "max_body": 1048576,
+          "max_encoded_body": 2097152,
+          "max_depth": 64,
+          "max_seconds": 15.0,
+          "source": "synthetic parity HAR",
+          "registration_key": "fixture-partial_import"
+        },
+        "sensitive": {
+          "max_exchanges": 100000,
+          "max_diagnostics": 10000,
+          "max_evidence_per_message": 256,
+          "max_total_evidence": 100000,
+          "max_body_bytes": 1048576,
+          "max_total_body_bytes": 16777216,
+          "max_candidate_bytes": 65536,
+          "max_total_candidate_bytes": 67108864,
+          "max_url_bytes": 1048576,
+          "max_path_segments": 128,
+          "max_json_depth": 32,
+          "max_json_nodes": 20000,
+          "max_headers_per_message": 512,
+          "max_cookies_per_message": 256,
+          "max_parameters_per_message": 4096,
+          "max_messages_per_exchange": 2,
+          "max_matches_per_value": 128
+        },
+        "business": {
+          "max_exchanges": 1000,
+          "max_url_bytes": 4096,
+          "max_json_bytes": 65536,
+          "max_total_bytes": 1048576,
+          "max_json_depth": 16,
+          "max_json_nodes": 2048,
+          "max_fields": 4096,
+          "max_comparisons": 4096,
+          "max_diagnostics": 100
+        },
+        "workflow": {
+          "max_exchanges": 1000,
+          "max_correlation_mappings": 24,
+          "max_tenant_mappings": 8,
+          "max_headers_per_message": 128,
+          "max_parameters_per_message": 256,
+          "max_url_bytes": 4096,
+          "max_json_bytes": 65536,
+          "max_total_json_bytes": 4194304,
+          "max_json_depth": 16,
+          "max_json_nodes": 2048,
+          "max_observations": 4096,
+          "max_value_bytes": 1024,
+          "max_total_value_bytes": 4194304,
+          "max_group_members": 128,
+          "max_groups": 1000,
+          "max_links": 4096,
+          "max_workflow_events": 256,
+          "max_workflows": 1000,
+          "max_location_bytes": 4096,
+          "max_diagnostics": 100
+        },
+        "profile": {
+          "profile_id": "checkout",
+          "version": "1",
+          "correlation_mappings": [
+            {
+              "mapping_id": "workflow-header",
+              "role": "workflow_id",
+              "namespace": "checkout",
+              "source": "header",
+              "direction": "request",
+              "name": "X-Workflow-ID"
+            }
+          ],
+          "tenant_mappings": [],
+          "tenant_policy": "tenant_not_applicable",
+          "lifecycle_profile": {
+            "profile_id": "generic-resource",
+            "version": "1",
+            "collections": [
+              "accounts",
+              "orders",
+              "documents",
+              "projects",
+              "invoices",
+              "files",
+              "records",
+              "items",
+              "resources",
+              "users",
+              "customers",
+              "members",
+              "tenants",
+              "organizations",
+              "workspaces"
+            ],
+            "state_fields": [
+              "status",
+              "state",
+              "phase",
+              "lifecycle_status",
+              "lifecycle_state",
+              "version",
+              "revision"
+            ],
+            "safe_labels": [
+              "pending",
+              "active",
+              "inactive",
+              "approved",
+              "rejected",
+              "paid",
+              "unpaid",
+              "processing",
+              "completed",
+              "failed",
+              "cancelled",
+              "canceled",
+              "draft",
+              "submitted",
+              "open",
+              "closed",
+              "archived",
+              "expired",
+              "suspended",
+              "locked",
+              "deleted",
+              "enabled",
+              "disabled",
+              "created"
+            ],
+            "resource_fields": [
+              "resource_id",
+              "object_id",
+              "entity_id",
+              "uuid",
+              "id"
+            ],
+            "tenant_fields": [
+              "tenant_id"
+            ]
+          }
+        }
+      },
+      "receipt": {
+        "case": "phase-13-1-synthetic-baseline",
+        "blob_id": "8b1219d1f7836ca2bd7e98c8dff47cc9aa6528edc042cfd8d11a1dce90c100c2",
+        "registration_key": "fixture-partial_import",
+        "source": "synthetic parity HAR",
+        "id": "13e4574079ac93399c7be89a01b6d0d460175e75ecfb764fd622a620909399be"
+      },
+      "import_status": "partial"
+    }
+  }
+}

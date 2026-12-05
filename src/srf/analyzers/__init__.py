@@ -28,6 +28,17 @@ from .sensitive_data import (
     SensitiveOptions,
     analyze_sensitive_data,
 )
+from .source_coverage import (
+    CoverageBatchV1,
+    CoverageContext,
+    CoverageLimits,
+    CoverageRequest,
+    PrivacyPolicyV1,
+    SourceCoverageV1,
+    SourceLocator,
+    SourceMapping,
+    inspect_source_coverage,
+)
 from .workflow_correlation import (
     AsyncOperationCandidate,
     CorrelationFieldMapping,
@@ -49,6 +60,15 @@ from .workflow_correlation import (
 )
 
 __all__ = [
+    "CoverageBatchV1",
+    "CoverageContext",
+    "CoverageLimits",
+    "CoverageRequest",
+    "PrivacyPolicyV1",
+    "SourceCoverageV1",
+    "SourceLocator",
+    "SourceMapping",
+    "inspect_source_coverage",
     "BusinessLogicAnalysis",
     "BusinessLogicOptions",
     "LifecycleProfile",

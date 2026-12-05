@@ -18,3 +18,8 @@
 Локальные справочники OWASP, CWE, CVE и версии CVSS поддерживают классификацию по мере готовности данных. К v1.0 требуется сквозная проверка от синтетического импорта до отчёта, в том числе на неполном и противоречивом evidence. Базовые ссылки на источник нужны с этапа 1. Возможный LEVEL 3 согласуется отдельно.
 
 Объём реализации каждого движка согласуется отдельно.
+
+
+**Local checkpoint (2026-12-05):** PHASE 13.1 Source Coverage & Privacy Policy implemented, locally verified (884 full / 170 targeted), publication pending. PHASE 14.3 contract approved; PHASE 14.3.1 Analysis Foundation is next after prerequisite acceptance/publication. No changes to planned 14.3.2–14.3.4 scope.
+
+**Release decision (2026-12-05):** PHASE 13.1 accepted for publication. The next separate implementation stage is PHASE 14.3.1 Analysis Foundation, followed by 14.3.2 Business Invariants, 14.3.3 Idempotency and 14.3.4 Concurrency. Existing limits and real-capture validation remain open.
