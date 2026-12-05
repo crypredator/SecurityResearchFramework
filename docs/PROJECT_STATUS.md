@@ -130,3 +130,7 @@ PHASE 13.1 is published at `9c9c4076d4b1e21f4330a76fe5181066b55b98aa`. PHASE 14.
 ## Current release checkpoint — 2026-12-05 — PHASE 14.3.2
 
 PHASE 14.3.1 published at `00fce16646c59b30949474c96746ac2e9ab5a720`. PHASE 14.3.2 Business Invariants completed and accepted for publication after final local technical review: **1049 full pytest, 77 Stage B targeted, 88 unchanged Foundation tests**. Four typed invariant rules and evidence-safe candidate outputs are implemented. All scoped quality gates and five synthetic benchmarks passed. The commit containing this record identifies release; verify GitHub main after push. See [Stage B final report](reports/PHASE_14_3_2_BUSINESS_INVARIANTS.md). Earlier checkpoints are historical. No claim of confirmed vulnerabilities, author-independent review, real HAR validation, CI or production accuracy. Next separately scoped PHASE 14.3.3 Idempotency, then 14.3.4 Concurrency.
+
+## Stage C preparation — 2026-12-05
+
+PHASE 14.3.2 published code baseline `cb4452f2f9b1eba7d6a5187bf4e4c892904cadee` independently rechecked against GitHub and local refs. Full pytest 1049 passed in 5.36 s, Ruff PASS. [PHASE 14.3.3 implementation scope](PHASE_14_3_3_IDEMPOTENCY_IMPLEMENTATION_SCOPE.md) prepared for direct assistant implementation, without Codex. No Stage C code or new tests at this checkpoint. C1 profile/config validation next; C2 scope/TTL, C3 effect evaluation and C4 acceptance remain pending.
