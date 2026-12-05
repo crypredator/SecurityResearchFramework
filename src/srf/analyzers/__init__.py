@@ -37,6 +37,17 @@ from .http_inventory import (
     InventoryOptions,
     analyze_http_inventory,
 )
+from .idempotency import (
+    IdempotencyAnalysis,
+    IdempotencyCandidate,
+    IdempotencyEvaluation,
+    IdempotencyEvidence,
+    IdempotencyLimits,
+    IdempotencyProfile,
+    IdempotencySummary,
+    WindowProof,
+    analyze_idempotency,
+)
 from .identity_authorization import (
     IdentityAuthorizationAnalysis,
     IdentityOptions,
@@ -86,6 +97,15 @@ from .workflow_correlation import (
 )
 
 __all__ = [
+    "IdempotencyAnalysis",
+    "IdempotencyCandidate",
+    "IdempotencyEvaluation",
+    "IdempotencyEvidence",
+    "IdempotencyLimits",
+    "IdempotencyProfile",
+    "IdempotencySummary",
+    "WindowProof",
+    "analyze_idempotency",
     "AllowedTransition",
     "ForbiddenTransition",
     "InvariantProfile",

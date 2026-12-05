@@ -1,6 +1,6 @@
 # PHASE 14.3.3 — Idempotency: implementation scope
 
-**Status: Prepared for implementation; no Stage C code or tests yet.**
+**Status: Stage C implemented; final local checks passed; release authorized.**
 **Published Stage B parent:** cb4452f2f9b1eba7d6a5187bf4e4c892904cadee.
 **Baseline recheck (2026-12-05):** 1049 pytest passed (5.36 s), Ruff PASS; HEAD/main/origin/main and GitHub main matched; clean tree before preparation.
 
@@ -75,3 +75,7 @@ At each local checkpoint record actual completed code/tests and exact next opera
 Implement C1 typed profile and validation first, including closed mapping roles and safe semantic identity. Verify the proposed clock, route and final-record source bindings against native Foundation evidence before enabling any candidate path. If these contracts cannot be expressed safely in the current API, stop at an explicit blocker rather than weakening them.
 
 Stage C is prepared, not implemented or accepted. Stage B remains the published code baseline. Real HAR compatibility, production accuracy and independent review remain open.
+
+## 8. Implementation checkpoint (2026-12-05)
+
+Stage C Idempotency implemented; local technical verification 1191 full / 142 targeted tests, all 1049 prior tests retained; Ruff, scoped format, compileall, pip check, diff check and seven synthetic workloads passed. Mixed 1000 exchanges (100 applicable, 1700 locators) 3.9293 s, peak Python bytes 35143317 excluding import. Fully applicable 500/1000 capacity workloads abstain because of existing coverage/request limits. Closed explicit profiles, exact locators, narrow item routes/tenant binding/authoritative relative clock/final record semantics, conservative group taint, complete shared proofs and atomic evidence limits. No author-independent review, actual HAR validation or measured production accuracy. Next separately scoped PHASE 14.3.4 Concurrency. [Final Stage C report](reports/PHASE_14_3_3_IDEMPOTENCY.md) supersedes preparation-only markers above. Release authorized; verify remote main. No Stage D implementation.

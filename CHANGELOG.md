@@ -193,3 +193,8 @@ PHASE 13.1 release authorized on 2026-12-05; repeat pre-publication suite 884 pa
 - Atomic candidate and verdict proofs share existing comparison/evidence/diagnostic budgets; bounded planning and explicit partial/suppression counters.
 - Final local technical verification: 1049 full / 77 Stage B targeted / 88 Foundation tests, all 972 previous tests retained; Ruff, scoped format, compileall, pip check, diff check and five synthetic workloads passed.
 - Release authorized after local technical review; no separate author-independent or production validation is claimed. Next separate implementation task: PHASE 14.3.3 Idempotency.
+
+## PHASE 14.3.3 — Idempotency (2026-12-05)
+
+- Add typed offline retry/window and final-effect analysis, group counterevidence checks, privacy-safe proof references and stable candidate identity in one owning Foundation run.
+- Stage C Idempotency implemented; local technical verification 1191 full / 142 targeted tests, all 1049 prior tests retained; Ruff, scoped format, compileall, pip check, diff check and seven synthetic workloads passed. Mixed 1000 exchanges (100 applicable, 1700 locators) 3.9293 s, peak Python bytes 35143317 excluding import. Fully applicable 500/1000 capacity workloads abstain because of existing coverage/request limits. Closed explicit profiles, exact locators, narrow item routes/tenant binding/authoritative relative clock/final record semantics, conservative group taint, complete shared proofs and atomic evidence limits. No author-independent review, actual HAR validation or measured production accuracy. Next separately scoped PHASE 14.3.4 Concurrency.
