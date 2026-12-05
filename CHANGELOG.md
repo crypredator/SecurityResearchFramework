@@ -185,3 +185,11 @@ PHASE 13.1 release authorized on 2026-12-05; repeat pre-publication suite 884 pa
 - Require explicit tenant/resource evidence for cross-event comparisons; reject incompatible source, dependency, configuration and coverage records before resolution. No domain candidate generation.
 - Final local technical verification: 972 full / 88 targeted tests, all 884 previous tests retained; Ruff, scoped formatting, compileall, pip check and diff check passed. Seven synthetic benchmark workloads passed.
 - Release authorized after local technical review. No separate author-independent review or production validation is claimed. Next separate implementation task: PHASE 14.3.2.
+
+## PHASE 14.3.2 — Business Invariants (2026-12-05)
+
+- Add offline typed allowed_transition, forbidden_transition, monotonic_constraint and required_relationship evaluation in a single owning Foundation run.
+- Require positive exact operand coverage, explicit operation/projection semantics, compatible resource/tenant bindings, authoritative sequence/epoch evidence and privacy-safe semantic candidate IDs.
+- Atomic candidate and verdict proofs share existing comparison/evidence/diagnostic budgets; bounded planning and explicit partial/suppression counters.
+- Final local technical verification: 1049 full / 77 Stage B targeted / 88 Foundation tests, all 972 previous tests retained; Ruff, scoped format, compileall, pip check, diff check and five synthetic workloads passed.
+- Release authorized after local technical review; no separate author-independent or production validation is claimed. Next separate implementation task: PHASE 14.3.3 Idempotency.

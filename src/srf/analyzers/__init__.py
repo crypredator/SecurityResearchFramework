@@ -11,6 +11,21 @@ from .analysis_foundation import (
     OperandOutcome,
     analyze_foundation,
 )
+from .business_invariants import (
+    AllowedTransition,
+    AnalysisSummary,
+    CandidateDiagnostic,
+    CandidateEvidence,
+    ForbiddenTransition,
+    InvariantLimits,
+    InvariantProfile,
+    MonotonicConstraint,
+    RequiredRelationship,
+    RuleEvaluation,
+    StatefulSecurityAnalysis,
+    StatefulSecurityCandidate,
+    analyze_business_invariants,
+)
 from .business_logic import (
     BusinessLogicAnalysis,
     BusinessLogicOptions,
@@ -71,6 +86,19 @@ from .workflow_correlation import (
 )
 
 __all__ = [
+    "AllowedTransition",
+    "ForbiddenTransition",
+    "InvariantProfile",
+    "InvariantLimits",
+    "MonotonicConstraint",
+    "RequiredRelationship",
+    "CandidateEvidence",
+    "CandidateDiagnostic",
+    "RuleEvaluation",
+    "StatefulSecurityCandidate",
+    "StatefulSecurityAnalysis",
+    "AnalysisSummary",
+    "analyze_business_invariants",
     "AggregateLimits",
     "FoundationAnalysis",
     "FoundationDiagnostic",

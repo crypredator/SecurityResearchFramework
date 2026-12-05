@@ -1,6 +1,6 @@
 # PHASE 14.3 — Advanced Stateful Security Candidates
 
-**v1.0 — Approved Architecture — Stage A Implemented; Stages B-D Pending**
+**v1.0 — Approved Architecture — Stages A-B Implemented; Stages C-D Pending**
 4 декабря 2026 · baseline `20d1cd7a7b971083b4221da1dbbe273f4013fafb`
 
 ## 1. Назначение и границы
@@ -260,3 +260,9 @@ PHASE 13.1 prerequisite published at `9c9c4076d4b1e21f4330a76fe5181066b55b98aa`.
 The public manifest uses a versioned digest of numeric effective options only, with private profiles/policies bound structurally inside the owning run. Stage B must establish validated semantic rule/candidate identity separately without leaking configuration metadata. Cross-event comparisons currently require observed tenant/origin, an upstream resource relation and exact positive clearance of the resource and separately declared tenant resource identity in distinct namespaces. Unsupported tenant sources/multiple mappings are indeterminate; no expansion of PHASE 13.1 usages. Aggregate reservations are provisional declared work allowances, not hard CPU/RSS bounds. Private version-pinned resolver/native helper use, author-independent review, actual HAR validation and CI remain limitations.
 
 Stage B requires its own approved scope and criteria. No business invariant, idempotency, concurrency or other security candidates are emitted by stage A.
+
+## 19. Stage B implementation checkpoint (2026-12-05)
+
+Stage A Foundation published at `00fce16646c59b30949474c96746ac2e9ab5a720`. Stage B is implemented and accepted for publication after local technical review (1049 full pytest, 77 Stage B targeted; 88 unchanged Foundation tests; five synthetic workloads and scoped quality checks passed). [Stage B implementation and final-review report](reports/PHASE_14_3_2_BUSINESS_INVARIANTS.md). The commit containing this record identifies release. Earlier pending statements refer to historical checkpoints or remaining stages. The 42-row master matrix remains the specification; no claim that C/D passed.
+
+Implemented MVP is four typed rules only, closed profile vocabulary, explicit collection/operation and semantic source declarations, exact caller-supplied coverage requests, positive proof for every proven verdict, atomic candidate output and bounded shared budgets. Tenant-dependent Stage B relations require the exact same cleared response JSON tenant member referenced by workflow and lifecycle resource evidence; other joins abstain. Same-record rules do not establish backend state. Monotonic relations use independent authoritative sequence, epoch and projection guard, not HAR ordering. Confidence limited; unsearched counterevidence unknown. Full private workflow/policy snapshot bound to safe semantic configuration identity. No new parser/classifier, prior analyzer or dependency changes. No separate author-independent review, real HAR validation, CI or production accuracy guarantee. Stage C (Idempotency) and D (Concurrency) require separate implementation/acceptance; no changes to their contract semantics.
