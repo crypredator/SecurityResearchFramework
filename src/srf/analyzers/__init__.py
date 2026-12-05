@@ -1,5 +1,16 @@
 """Offline analyzers for normalized research artifacts."""
 
+from ._foundation_config import AggregateLimits
+from .analysis_foundation import (
+    FoundationAnalysis,
+    FoundationDiagnostic,
+    FoundationManifest,
+    FoundationOptions,
+    FoundationSummary,
+    OperandEvidence,
+    OperandOutcome,
+    analyze_foundation,
+)
 from .business_logic import (
     BusinessLogicAnalysis,
     BusinessLogicOptions,
@@ -60,6 +71,15 @@ from .workflow_correlation import (
 )
 
 __all__ = [
+    "AggregateLimits",
+    "FoundationAnalysis",
+    "FoundationDiagnostic",
+    "FoundationManifest",
+    "FoundationOptions",
+    "FoundationSummary",
+    "OperandEvidence",
+    "OperandOutcome",
+    "analyze_foundation",
     "CoverageBatchV1",
     "CoverageContext",
     "CoverageLimits",

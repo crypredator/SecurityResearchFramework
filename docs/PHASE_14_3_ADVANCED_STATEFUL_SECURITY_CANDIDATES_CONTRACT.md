@@ -1,6 +1,6 @@
 # PHASE 14.3 — Advanced Stateful Security Candidates
 
-**v1.0 — Approved Architecture — Implementation Pending**
+**v1.0 — Approved Architecture — Stage A Implemented; Stages B-D Pending**
 4 декабря 2026 · baseline `20d1cd7a7b971083b4221da1dbbe273f4013fafb`
 
 ## 1. Назначение и границы
@@ -252,3 +252,11 @@ HAR отражает представления экспортёра и може
 ## 17. Definition of Done
 
 Для последующей реализации требуется отдельно утверждённое техническое задание каждого этапа. Приёмка включает 42 сценария, отрицательные тесты rule tags, стабильные IDs, проверку provenance и privacy при частичных и пустых результатах, отсутствие network I/O и Core mutation, deterministic truncation на плотной группе и замер общего пика памяти. Должны проходить baseline regression, targeted tests, Ruff, scoped format, compileall и pip check. Отчёт фиксирует границы достоверности и результаты синтетических испытаний. Architecture contract принят; реализация, выполнение новых synthetic scenarios и performance acceptance ещё не проводились.
+
+## 18. Stage A implementation checkpoint (2026-12-05)
+
+PHASE 13.1 prerequisite published at `9c9c4076d4b1e21f4330a76fe5181066b55b98aa`. Stage A Foundation is implemented and accepted for publication after local technical review (972 full pytest, 88 targeted; synthetic benchmark and scoped quality checks passed). [Implementation and final-review report](reports/PHASE_14_3_1_ANALYSIS_FOUNDATION.md). The commit containing this record identifies the release. Earlier implementation-pending statements refer to the original architecture approval or remaining stages. The 42-row master matrix remains the specification, not a claim that stages B-D have passed. No changes to the semantics of those stages.
+
+The public manifest uses a versioned digest of numeric effective options only, with private profiles/policies bound structurally inside the owning run. Stage B must establish validated semantic rule/candidate identity separately without leaking configuration metadata. Cross-event comparisons currently require observed tenant/origin, an upstream resource relation and exact positive clearance of the resource and separately declared tenant resource identity in distinct namespaces. Unsupported tenant sources/multiple mappings are indeterminate; no expansion of PHASE 13.1 usages. Aggregate reservations are provisional declared work allowances, not hard CPU/RSS bounds. Private version-pinned resolver/native helper use, author-independent review, actual HAR validation and CI remain limitations.
+
+Stage B requires its own approved scope and criteria. No business invariant, idempotency, concurrency or other security candidates are emitted by stage A.

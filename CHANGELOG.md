@@ -178,3 +178,10 @@
 - Local tests: 884 full, 170 targeted; 4 fixed parity cases and 30 extra differential comparisons. Synthetic benchmark and 56-scenario traceability recorded. Not yet published; no separate author-independent review claimed.
 
 PHASE 13.1 release authorized on 2026-12-05; repeat pre-publication suite 884 passed. This entry supersedes the earlier local pending-publication marker. PHASE 14.3.1 is not implemented in this release.
+
+## PHASE 14.3.1 — Analysis Foundation (2026-12-05)
+
+- Add offline trusted orchestration, typed manifest, effective option mapping, positive PHASE 13.1 clearance, bounded transient operands and privacy-safe references.
+- Require explicit tenant/resource evidence for cross-event comparisons; reject incompatible source, dependency, configuration and coverage records before resolution. No domain candidate generation.
+- Final local technical verification: 972 full / 88 targeted tests, all 884 previous tests retained; Ruff, scoped formatting, compileall, pip check and diff check passed. Seven synthetic benchmark workloads passed.
+- Release authorized after local technical review. No separate author-independent review or production validation is claimed. Next separate implementation task: PHASE 14.3.2.
