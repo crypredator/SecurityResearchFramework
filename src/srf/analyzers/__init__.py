@@ -54,6 +54,12 @@ from .identity_authorization import (
     IdentityOptions,
     analyze_identity_authorization,
 )
+from .pipeline import (
+    PipelineAnalysis,
+    PipelineOptions,
+    PipelineSummary,
+    analyze_pipeline,
+)
 from .semantic_response import (
     ResponseAssessment,
     SemanticOptions,
@@ -98,6 +104,10 @@ from .workflow_correlation import (
 )
 
 __all__ = [
+    "PipelineAnalysis",
+    "PipelineOptions",
+    "PipelineSummary",
+    "analyze_pipeline",
     "ConcurrencyAnalysis",
     "ConflictProfile",
     "analyze_concurrency",

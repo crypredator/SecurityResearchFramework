@@ -196,3 +196,23 @@ Only conflicting_transition is enabled, with temporal_relation=unknown, limited 
 ## 15. Publication authorized - 2026-12-06
 
 User accepted publication of the bounded Concurrency MVP subset, experimental Clock Provenance source and HAR budget change. Full temporal Stage D and G0 remain unaccepted. Final verification 1239 tests. The Git commit containing this checkpoint is the intended new main baseline, subject to remote verification after push. Next: scope Unified Analysis Pipeline. Earlier pending release and runtime directions are historical. See docs/HANDOFF.md and docs/PROJECT_STATUS.md.
+
+## 16. PHASE 15.1 Baseline Pipeline — local implementation pending independent acceptance
+
+Baseline e880b37dd4a2495726833e4ab5354c3cbd1fb3c9. analyze_pipeline(import_result, *, options=None) dispatches six sequential baseline stages on one import. Native typed results are local to stage.native and excluded from serialization. PipelineSummary is the CLI projection for srf http analyze; exits complete/partial/failed are 0/1/2. Exchange limit defaults to 1000, over-budget input yields partial with all stages skipped. Native budgets and workflow dependency calls are preserved. No aggregate CPU/RSS bound. Twelve targeted tests passed; scoped Ruff check and formatting passed. Changed pipeline.py, analyzers/__init__.py, cli.py, test_pipeline.py, test_pipeline_cli.py and this checkpoint. Full suite and independent acceptance deferred to Commander.
+
+## 17. PHASE 15.1 - Commander acceptance review, 2026-12-06
+
+Supersedes section 16. Baseline Pipeline local technical checks passed. Final 1261 pytest passed (16.58 s), 22 targeted Pipeline/CLI tests (12 Codex + 10 review), Ruff/scoped format, compileall, pip check and diff check passed. Corrections: bounded input preflight, typed config/status guards, BusinessLogic event provenance, closed numeric stage metrics, no network regression. Separate normalized-input allowance 64 MiB, max 1000 exchanges; raw HAR default/max still 32/64 MiB. Both existing local captures returned all six stage metrics, partial due to native stages; controlled six-exchange capture complete. No capture data published. Old short-substring privacy test was intermittently failing, synthetic receipt digest collision reproduced; final suite green, old test unchanged. See docs/reports/PHASE_15_1_BASELINE_PIPELINE.md. No upstream/Core/HAR changes. No commit/push. Pending explicit publication authorization. Next PHASE 15.2 profile-driven advanced pipeline, then GUI. No new clock work.
+
+## 2026-12-06 - PHASE 15.1 Baseline Pipeline publication
+
+User authorized publication on 2026-12-06. Parent published main: e880b37dd4a2495726833e4ab5354c3cbd1fb3c9. The commit containing this record is the intended new main baseline, subject to remote verification.
+
+- Public analyze_pipeline(import_result, *, options=None) orchestrates six existing baseline analyzers sequentially on one import; typed native results are local-only and excluded from serialization. CLI http analyze prints a closed numeric/status summary with no native payloads. Existing inventory CLI is preserved.
+- Baseline preflight: 1000 exchanges and 64 MiB normalized-input allowance (not a measured CPU/RSS cap); raw HAR default/max remain 32/64 MiB. No upstream/Core/HAR contract change. Native limits and internal dependency calls remain in effect.
+- Final local technical verification: 1261 pytest passed in 16.58 s (22 targeted, 22 new since published baseline); Ruff and scoped format passed, compileall, pip check and diff check passed during review. Three local integration smoke checks returned six stage summaries. The two real captures had partial native stages; controlled synthetic capture complete. No measured field precision/recall. An old short-substring privacy assertion failed once; synthetic receipt-ID substring coincidence reproduced, exact original failing ID not retained. Original test unchanged; final suite passed.
+- Next: PHASE 15.2 profile-driven Advanced Pipeline, then desktop GUI. Keep explicit source-bound requests/profiles and privacy policies, no auto-inference of business semantics, no Clock Provenance promotion or temporal Stage D expansion.
+- Publish source, synthetic tests and sanitized documentation only; no real captures or private evidence.
+
+See [PHASE 15.1 report](docs/reports/PHASE_15_1_BASELINE_PIPELINE.md). Earlier pending markers and old test totals are historical.

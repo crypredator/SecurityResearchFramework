@@ -6,6 +6,7 @@ from importlib.metadata import version
 from pathlib import Path
 
 from srf.analyzers.http_inventory import analyze_http_inventory
+from srf.analyzers.pipeline import analyze_pipeline
 from srf.core.validation import ResearchCase
 from srf.integrations.http.har import import_artifact
 from srf.integrations.http.models import DEFAULT_HAR_MIB, MAX_HAR_MIB, ImportOptions
@@ -24,6 +25,13 @@ def _parser() -> argparse.ArgumentParser:
     inventory = http_commands.add_parser(
         "inventory", help="Import a local HAR 1.2 file and inventory observed endpoints"
     )
+    analyze = http_commands.add_parser("analyze", help="Run offline baseline analysis")
+    for command in (inventory, analyze):
+        _har_arguments(command)
+    return parser
+
+
+def _har_arguments(inventory):
     inventory.add_argument("har_path", type=Path, help="Local HAR 1.2 file")
     inventory.add_argument(
         "--case-id", default="local-import", help="Research case identifier"
@@ -39,7 +47,6 @@ def _parser() -> argparse.ArgumentParser:
             f"hard ceiling {MAX_HAR_MIB})"
         ),
     )
-    return parser
 
 
 def _is_network_path(path: Path) -> bool:
@@ -95,6 +102,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     except OSError:
         return _input_failure("input_read_failed")
 
+    if args.http_command == "analyze":
+        summary = analyze_pipeline(imported).summary
+        print(summary.model_dump_json(indent=2))
+        return {"complete": 0, "partial": 1, "failed": 2}[summary.status]
     inventory = analyze_http_inventory(imported)
     print(inventory.model_dump_json(indent=2))
     return {"complete": 0, "partial": 1, "failed": 2}[inventory.status]

@@ -18,11 +18,10 @@ SRF — самостоятельный локальный Security Research Fram
 - PHASE 14.2-14.3.3: offline Workflow Correlation, Source Coverage & Privacy Policy, Analysis Foundation, Business Invariants and Idempotency candidates.
 - PHASE 14.3.4 MVP: Conflicting State Transition candidates only, with explicit profiles, positive coverage, observed tenant/resource binding and unknown temporal order.
 - Experimental [Burp Clock Capture v0.1.1](extensions/burp-clock-capture/README.md) and standalone Ed25519 verification; no production temporal profile is enabled.
-- CLI: `srf http inventory <local-har-path> [--case-id CASE_ID] [--max-har-mib 1..64]`; default HAR budget 32 MiB. Other analyzers are Python APIs, not yet a unified CLI/GUI workflow.
-- Latest local verification: **1239 passed**, Ruff, scoped formatting, compileall, pip check and diff check passed.
+- CLI: `srf http inventory <local-har-path> [--case-id CASE_ID] [--max-har-mib 1..64]`; default HAR budget 32 MiB. Baseline pipeline CLI: `srf http analyze <local-har-path>` (six stages, safe numeric summary). Advanced analyzers remain explicit Python APIs.
+- Latest local verification: **1261 passed**, Ruff, scoped formatting, compileall, pip check and diff check passed.
 
-SRF does not confirm backend execution, business success, authorization failures or vulnerabilities from observations alone. Race Condition, TOCTOU and Stale State are deferred. Unified Analysis Pipeline, desktop GUI, persistent storage, additional import adapters and packaging are not implemented yet.
-- Current local verification: 1239 pytest passed; Ruff, scoped formatting, compileall and pip check passed.
+SRF does not confirm backend execution, business success, authorization failures or vulnerabilities from observations alone. Race Condition, TOCTOU and Stale State are deferred. Advanced Pipeline integration, desktop GUI, persistent storage, additional import adapters and packaging are not implemented yet.
 
 SRF does not yet provide a unified analyst pipeline, desktop GUI, persistent storage, confirmed vulnerability verdicts or supported Race Condition/TOCTOU/Stale State detection. The stateful rules produce evidence-linked hypotheses under explicit profiles.
 

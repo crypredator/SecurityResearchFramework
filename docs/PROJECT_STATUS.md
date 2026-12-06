@@ -161,3 +161,15 @@ User authorized publication on 2026-12-06. Parent published main: 772bb320d8ef7a
 - Only source, docs and synthetic tests are published. No real HAR, keys, capture sidecars, generated JAR/dependency binaries or local test lab files.
 
 See [Clock Provenance report](reports/PHASE_14_3_4A_CLOCK_DOMAIN_PROVENANCE.md) and [Concurrency MVP report](reports/PHASE_14_3_4_CONCURRENCY.md). Earlier pending checkpoints are historical.
+
+## 2026-12-06 - PHASE 15.1 Baseline Pipeline publication
+
+User authorized publication on 2026-12-06. Parent published main: e880b37dd4a2495726833e4ab5354c3cbd1fb3c9. The commit containing this record is the intended new main baseline, subject to remote verification.
+
+- Public analyze_pipeline(import_result, *, options=None) orchestrates six existing baseline analyzers sequentially on one import; typed native results are local-only and excluded from serialization. CLI http analyze prints a closed numeric/status summary with no native payloads. Existing inventory CLI is preserved.
+- Baseline preflight: 1000 exchanges and 64 MiB normalized-input allowance (not a measured CPU/RSS cap); raw HAR default/max remain 32/64 MiB. No upstream/Core/HAR contract change. Native limits and internal dependency calls remain in effect.
+- Final local technical verification: 1261 pytest passed in 16.58 s (22 targeted, 22 new since published baseline); Ruff and scoped format passed, compileall, pip check and diff check passed during review. Three local integration smoke checks returned six stage summaries. The two real captures had partial native stages; controlled synthetic capture complete. No measured field precision/recall. An old short-substring privacy assertion failed once; synthetic receipt-ID substring coincidence reproduced, exact original failing ID not retained. Original test unchanged; final suite passed.
+- Next: PHASE 15.2 profile-driven Advanced Pipeline, then desktop GUI. Keep explicit source-bound requests/profiles and privacy policies, no auto-inference of business semantics, no Clock Provenance promotion or temporal Stage D expansion.
+- Publish source, synthetic tests and sanitized documentation only; no real captures or private evidence.
+
+See [PHASE 15.1 report](reports/PHASE_15_1_BASELINE_PIPELINE.md). Earlier pending markers and old test totals are historical.
