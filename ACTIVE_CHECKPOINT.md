@@ -216,3 +216,28 @@ User authorized publication on 2026-12-06. Parent published main: e880b37dd4a249
 - Publish source, synthetic tests and sanitized documentation only; no real captures or private evidence.
 
 See [PHASE 15.1 report](docs/reports/PHASE_15_1_BASELINE_PIPELINE.md). Earlier pending markers and old test totals are historical.
+
+## PHASE 15.2 — Profile-driven Advanced Pipeline, pending independent acceptance
+
+Baseline af3c47a721d517f8915121e123df1cbaee0c6217. Public analyze_advanced_pipeline runs only explicitly configured stages on one ImportResult. Public analyze_research combines the baseline result with optional advanced analysis. Configuration is bound to the source blob and receipt. Each configured stage uses its existing public API and retains its own Foundation run and limits. Standalone Foundation defaults to disabled. Current native defaults support one invariant profile and one idempotency profile per run.
+
+Native stage results are available through stage.native and excluded from serialization. Advanced summaries use fixed status, diagnostic and metric vocabularies. Manifest bindings and Concurrency evidence membership are checked before publication. Concurrency retains unknown temporal relation. Pipeline preflight retains the 1,000 exchange and 64 MiB normalized-input allowance, while advanced requests are capped at 1,024 and by native limits. Native budgets apply independently.
+
+Verification on synthetic inputs: 13 advanced and 22 baseline/CLI tests passed. Ruff check and formatting passed for the three affected Python files. Source binding failure, malformed configuration, request refusal, privacy projection, real native stage dispatch and rejected Concurrency evidence were exercised. Full suite and independent acceptance remain open. Local changes only.
+
+## PHASE 15.2 - Commander acceptance review, 2026-12-06
+
+Supersedes earlier pending PHASE 15.2 notes. Advanced Pipeline local technical checks passed. Final 1289 pytest passed (15.42 s), 28 advanced tests (13 Codex + 15 review); Ruff/scoped format, compileall, pip check and diff check passed. Corrections: baseline preflight gate applies globally, invalid-import status, native manifest config matching, complete role-bound Concurrency evidence checks, Foundation exhaustion diagnostics. Three explicit-profile synthetic combined research scenarios produced one candidate each; Business Invariants and Concurrency complete, Idempotency partial; repeated safe summaries identical. Existing baseline API/CLI and analyzer algorithms unchanged; no temporal promotion, no auto profile inference, no real captures assigned invented profiles. See docs/reports/PHASE_15_2_ADVANCED_PIPELINE.md. Pending publication approval; no commit/push. Next PHASE 16 Desktop GUI, including explicit advanced configuration workflow.
+
+## 2026-12-06 - PHASE 15.2 Advanced Pipeline publication
+
+User authorized publication on 2026-12-06. Parent published main: af3c47a721d517f8915121e123df1cbaee0c6217. The commit containing this record is the intended new main baseline, subject to remote verification.
+
+- Public analyze_advanced_pipeline(import_result, *, options) runs explicitly configured advanced stages; analyze_research(import_result, *, options=None, advanced=None) combines the six baseline stages and up to four advanced stages on the same local ImportResult.
+- Typed, source-bound profiles, PrivacyPolicy and Coverage Requests are required. No inferred business semantics, no external trusted bundles, no temporal promotion. Native results remain local-only and excluded from serialization. Missing configuration, partial analysis and failure remain distinct.
+- Commander review fixed the global preflight gate, invalid import status, strengthened manifest/configuration checks and twelve-proof Concurrency membership checks. Native analyzer budgets remain independent. Existing CLI and analyzer algorithms unchanged.
+- Final local technical verification: 1289 pytest passed in 15.42 s (28 new tests, 13 Codex + 15 review); Ruff, scoped format, compileall, pip check and diff check passed. Three synthetic explicit-profile integration checks yielded one candidate each; Invariants and Concurrency complete, Idempotency partial; repeated summaries identical. No measured field precision/recall, aggregate CPU/RSS bound or independent review of assistant-authored changes. The historical short-substring test caveat remains.
+- Next: PHASE 16 Desktop GUI. First build a responsive local baseline viewer, then explicit advanced configuration and evidence workflow. No automatic profile inference or clock research. Advanced configuration currently remains Python API only.
+- Publish source, synthetic tests and sanitized documentation only; no real capture, credentials or private evidence.
+
+See [PHASE 15.2 report](docs/reports/PHASE_15_2_ADVANCED_PIPELINE.md). Earlier pending markers and old test totals are historical.

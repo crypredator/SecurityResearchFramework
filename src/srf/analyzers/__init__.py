@@ -1,6 +1,14 @@
 """Offline analyzers for normalized research artifacts."""
 
 from ._foundation_config import AggregateLimits
+from .advanced_pipeline import (
+    AdvancedPipelineAnalysis,
+    AdvancedPipelineOptions,
+    AdvancedPipelineSummary,
+    ResearchAnalysis,
+    analyze_advanced_pipeline,
+    analyze_research,
+)
 from .analysis_foundation import (
     FoundationAnalysis,
     FoundationDiagnostic,
@@ -104,6 +112,12 @@ from .workflow_correlation import (
 )
 
 __all__ = [
+    "AdvancedPipelineAnalysis",
+    "AdvancedPipelineOptions",
+    "AdvancedPipelineSummary",
+    "ResearchAnalysis",
+    "analyze_advanced_pipeline",
+    "analyze_research",
     "PipelineAnalysis",
     "PipelineOptions",
     "PipelineSummary",
