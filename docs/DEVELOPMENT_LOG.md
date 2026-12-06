@@ -170,3 +170,26 @@ Recovered Codex's partial profile/evaluator/benchmark files, completed all four 
 ## 2026-12-05 — PHASE 14.3.3 public integration and local verification
 
 Stage C Idempotency implemented; local technical verification 1191 full / 142 targeted tests, all 1049 prior tests retained; Ruff, scoped format, compileall, pip check, diff check and seven synthetic workloads passed. Mixed 1000 exchanges (100 applicable, 1700 locators) 3.9293 s, peak Python bytes 35143317 excluding import. Fully applicable 500/1000 capacity workloads abstain because of existing coverage/request limits. Closed explicit profiles, exact locators, narrow item routes/tenant binding/authoritative relative clock/final record semantics, conservative group taint, complete shared proofs and atomic evidence limits. No author-independent review, actual HAR validation or measured production accuracy. Next separately scoped PHASE 14.3.4 Concurrency. No previous analyzer implementation or dependency changes; package exports only. The incomplete earlier C1-C3 checkpoint is historical. User authorized publication.
+
+## 2026-12-06 - MVP release checkpoint
+
+User authorized publication of the bounded Stage D MVP subset and experimental Clock Provenance prototype. Parent published baseline: 772bb320d8ef7a14563edc8d2b2fd4339026c37b. Local verification: 1239 pytest passed (25 Concurrency tests, 48 new tests since the published baseline); Ruff, scoped formatting, compileall, pip check and diff check passed. The commit containing this record identifies the new release checkpoint; verify remote main after push.
+
+- Stage D: only conflicting_transition, explicit typed profile and positive coverage, exact resource/tenant/origin/epoch/base-version binding, twelve evidence references, conservative membership and aggregate-budget checks. Confidence limited; temporal_relation always unknown. This is not completion of the full Stage D master contract.
+- Experimental Burp Clock Capture v0.1.1 and standalone Ed25519 verifier: signed exact-HAR binding, bounded capture, frozen Stop counters, fail-closed trust and clock status. Actual exports verified locally; controlled six-exchange capture had zero pending/orphan/resource skips, but wall mapping was unstable. G0 remains open, production allowlist empty. No Race Condition, TOCTOU or Stale State inference.
+- Default HAR budget 32 MiB, explicit maximum 64 MiB. Earlier source/analysis limits otherwise unchanged.
+- See [Stage D MVP report](reports/PHASE_14_3_4_CONCURRENCY.md), [Clock Provenance report](reports/PHASE_14_3_4A_CLOCK_DOMAIN_PROVENANCE.md) and repository-root ACTIVE_CHECKPOINT.md. Older pending checkpoints are historical.
+- Next: separately scope Unified Analysis Pipeline for MVP, then desktop GUI, practical validation and Windows packaging. Defer clock research and temporal rules; do not weaken the master contract or repeat accepted implementation phases. No production accuracy or author-independent review of assistant-authored fixes is claimed.
+
+## 2026-12-06 - Clock Provenance prototype and Concurrency MVP subset
+
+User authorized publication on 2026-12-06. Parent published main: 772bb320d8ef7a14563edc8d2b2fd4339026c37b. The commit containing this checkpoint identifies the new development baseline; verify the remote main after push.
+
+- PHASE 14.3.4a: experimental Burp Proxy-only Clock Capture 0.1.1 source, build and synthetic interop tests; detached Ed25519 attestation bound to exact HAR bytes and entry positions. Actual runtime exports verified locally. Controlled six-exchange capture had zero pending/orphan/skips, all 15 callback interval pairs disjoint, but unstable wall mapping. G0 remains open, production allowlist empty, temporal capability unknown. No backend overlap claim.
+- HAR default import budget 32 MiB, configurable up to 64 MiB via API/CLI; other limits unchanged.
+- PHASE 14.3.4 MVP subset: offline conflicting_transition only, explicit typed ConflictProfile, one trusted Foundation run, resource/tenant/origin/epoch/base-version binding, declared exclusive outcomes, complete evidence, aggregate preflight and fail-closed membership. Race Condition, TOCTOU and Stale State deferred. No master contract change or full Stage D/14.3.4a acceptance.
+- Full regression 1239 passed in 16.23 s; 25 Concurrency tests, 48 new tests since the published baseline; Ruff, scoped formatting, compileall, pip check and diff checks passed. Small bounded synthetic smoke benchmarks passed repeat checks. No measured field precision/recall or full independent audit of assistant-authored changes.
+- Next: separately scope Unified Analysis Pipeline, then desktop GUI, practical validation and Windows packaging. Do not reopen clock investigation for MVP. Preserve all earlier public APIs and positive-evidence/uncertainty constraints.
+- Only source, docs and synthetic tests are published. No real HAR, keys, capture sidecars, generated JAR/dependency binaries or local test lab files.
+
+See [Clock Provenance report](reports/PHASE_14_3_4A_CLOCK_DOMAIN_PROVENANCE.md) and [Concurrency MVP report](reports/PHASE_14_3_4_CONCURRENCY.md). Earlier pending checkpoints are historical.

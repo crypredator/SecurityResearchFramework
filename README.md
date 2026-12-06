@@ -15,10 +15,16 @@ SRF — самостоятельный локальный Security Research Fram
 - PHASE 13 добавляет offline Sensitive Data Analysis: credential/PII/financial-data candidates, безопасные source locators, masking markers и bounded scanning без сохранения raw values.
 - PHASE 14.1 добавляет offline Business Logic & Stateful Observation: operation-intent candidates, resource identity candidates, RequestedStateHint, response-only partial StateSnapshot и осторожные exporter-interval transition candidates. Бизнес-результат остаётся `unknown`; ownership, причинность и уязвимость не подтверждаются.
 - LifecycleProfile поддерживает custom top-level JSON vocabulary с guard на основе PHASE 13 secret/PII/financial field sets; sensitive field names запрещены для resource/state/tenant mappings.
-- CLI поддерживает `srf http inventory <local-har-path> [--case-id CASE_ID]`; пять analyzer доступны как Python API, дополнительные analyzer CLI workflows не добавлялись.
-- Последняя локальная проверка: `558 passed`, Ruff check/format и compileall пройдены.
+- PHASE 14.2-14.3.3: offline Workflow Correlation, Source Coverage & Privacy Policy, Analysis Foundation, Business Invariants and Idempotency candidates.
+- PHASE 14.3.4 MVP: Conflicting State Transition candidates only, with explicit profiles, positive coverage, observed tenant/resource binding and unknown temporal order.
+- Experimental [Burp Clock Capture v0.1.1](extensions/burp-clock-capture/README.md) and standalone Ed25519 verification; no production temporal profile is enabled.
+- CLI: `srf http inventory <local-har-path> [--case-id CASE_ID] [--max-har-mib 1..64]`; default HAR budget 32 MiB. Other analyzers are Python APIs, not yet a unified CLI/GUI workflow.
+- Latest local verification: **1239 passed**, Ruff, scoped formatting, compileall, pip check and diff check passed.
 
-SRF пока не выполняет endpoint-specific business outcome verification, полноценный workflow graph, business invariant verdicts, race/TOCTOU detection, WAF/cache attribution или vulnerability detection. Persistent storage и дополнительные import adapters ещё не реализованы.
+SRF does not confirm backend execution, business success, authorization failures or vulnerabilities from observations alone. Race Condition, TOCTOU and Stale State are deferred. Unified Analysis Pipeline, desktop GUI, persistent storage, additional import adapters and packaging are not implemented yet.
+- Current local verification: 1239 pytest passed; Ruff, scoped formatting, compileall and pip check passed.
+
+SRF does not yet provide a unified analyst pipeline, desktop GUI, persistent storage, confirmed vulnerability verdicts or supported Race Condition/TOCTOU/Stale State detection. The stateful rules produce evidence-linked hypotheses under explicit profiles.
 
 ## Принципы
 
@@ -36,6 +42,8 @@ $python = 'C:\PROGI\Bug Hunting\instrumenti\venvs\srf\Scripts\python.exe'
 & $python -m srf --help
 & $python -m srf --version
 & $python -m srf http inventory .\capture.har --case-id demo
+# Optional: explicitly choose a HAR input budget (default 32 MiB, maximum 64 MiB)
+& $python -m srf http inventory .\capture.har --case-id demo --max-har-mib 64
 & $python -m pytest
 & $python -m ruff check .
 ```

@@ -8,7 +8,7 @@ from pathlib import Path
 from srf.analyzers.http_inventory import analyze_http_inventory
 from srf.core.validation import ResearchCase
 from srf.integrations.http.har import import_artifact
-from srf.integrations.http.models import ImportOptions
+from srf.integrations.http.models import DEFAULT_HAR_MIB, MAX_HAR_MIB, ImportOptions
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -27,6 +27,17 @@ def _parser() -> argparse.ArgumentParser:
     inventory.add_argument("har_path", type=Path, help="Local HAR 1.2 file")
     inventory.add_argument(
         "--case-id", default="local-import", help="Research case identifier"
+    )
+    inventory.add_argument(
+        "--max-har-mib",
+        type=int,
+        choices=range(1, MAX_HAR_MIB + 1),
+        metavar=f"1..{MAX_HAR_MIB}",
+        default=DEFAULT_HAR_MIB,
+        help=(
+            f"HAR byte budget in MiB (default {DEFAULT_HAR_MIB}, "
+            f"hard ceiling {MAX_HAR_MIB})"
+        ),
     )
     return parser
 
@@ -79,7 +90,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             imported = import_artifact(
                 ResearchCase(case=args.case_id),
                 stream,
-                ImportOptions(source="local HAR"),
+                ImportOptions(source="local HAR", max_bytes=args.max_har_mib << 20),
             )
     except OSError:
         return _input_failure("input_read_failed")

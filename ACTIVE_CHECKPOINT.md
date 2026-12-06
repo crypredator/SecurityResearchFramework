@@ -1,0 +1,198 @@
+# SRF — Active Project Checkpoint
+
+**Checkpoint date:** 2026-12-05
+**Repository:** `crypredator/SecurityResearchFramework`
+**Purpose:** authoritative starting point for the next SRF development session.
+
+## 1. Accepted repository baseline
+
+- GitHub `main`, local `main`, local `HEAD`, `origin/main` and `origin/HEAD` resolve to `772bb320d8ef7a14563edc8d2b2fd4339026c37b`.
+- Latest published commit: `feat(analyzers): add idempotency analysis (phase 14.3.3)`.
+- Repository visibility: public. The only remote branch is `main`; no open Pull Requests were found.
+- The checked-out local branch is still named `phase-14-2-workflow-correlation`; it points to the same SHA as `main`. This is a naming discrepancy, not a code divergence.
+- Before this checkpoint preparation, `git status` was clean: no staged, modified, or untracked project files.
+- Git inspection required the one-shot `-c safe.directory=...` option because of Windows ownership metadata. No Git configuration was changed.
+- No reset, clean, rebase, force push, commit, or push was performed during recovery.
+
+## 2. Local environment and repeated checks
+
+- Worktree: `C:\PROGI\Bug Hunting\Analiz trafika`.
+- Python: `3.12.6`; use the project venv at `C:\PROGI\Bug Hunting\instrumenti\venvs\srf\Scripts\python.exe`.
+- Repeated full regression run: `python -m pytest -q -p no:cacheprovider` — **1191 passed in 10.16 s**.
+- Repeated `ruff check .` — **PASS**.
+- Repeated scoped `ruff format --check` for the 10 PHASE 14.3.3 Python paths — **PASS**.
+- Repeated `python -m compileall -q src tests scripts` — **PASS**.
+- Repeated `python -m pip check` — **PASS** (`No broken requirements found`).
+- Repeated `git diff --check` on the clean baseline — **PASS**.
+- The published PHASE 14.3.3 report additionally records 142 targeted tests and seven synthetic benchmark workloads passing. Those targeted tests and benchmarks were not rerun during this recovery.
+
+## 3. Last accepted implementation
+
+**PHASE 14.3.3 — Idempotency** is the latest completed and published stage.
+
+- Public API: `srf.analyzers.analyze_idempotency`.
+- Implemented: typed profiles, semantic identity, request equivalence, TTL/window validation, final-effect detection, group counterevidence, privacy-safe evidence, stable candidate identity and bounded atomic output.
+- Full suite: 1191 tests; the previous 1049 tests were retained. PHASE 14.3.3 added 142 targeted tests.
+- Commit: `772bb320d8ef7a14563edc8d2b2fd4339026c37b`.
+- Report: [docs/reports/PHASE_14_3_3_IDEMPOTENCY.md](docs/reports/PHASE_14_3_3_IDEMPOTENCY.md).
+
+Earlier accepted stages include PHASE 13.1 Source Coverage & Privacy Policy, PHASE 14.3.1 Analysis Foundation, and PHASE 14.3.2 Business Invariants. PHASE 14.1 Stateful Observation and PHASE 14.2 Workflow Correlation are also published.
+
+## 4. Codex and review state
+
+- No active Codex implementation task or active Commander terminal session was found during recovery. A running Codex app-server process alone is not evidence of an active task.
+- PHASE 14.3.3 was implemented without Codex. PHASE 14.3.2 history includes recovery of an interrupted Codex contribution; its final state is already included in the published baseline.
+- No code changes are awaiting merge or review in the local worktree; no open PR exists.
+- The latest PHASE 14.3.3 checkpoint in `PROJECT_STATUS.md` and `HANDOFF.md` supersedes their older historical phase notes. Those older entries have been retained as history.
+
+## 5. Outstanding validation and limitations
+
+- No separate author-independent review of the PHASE 14.3.3 implementation is claimed.
+- Real browser HAR exports from Burp Suite have not yet been used for end-to-end validation.
+- No GitHub Actions CI workflow/run is configured for this repository.
+- False-positive/false-negative rates and production detection accuracy have not been measured.
+- Profiles, supported locators, routes, tenant joins and evidence semantics are deliberately narrow. Large or incomplete inputs may produce `partial`/`indeterminate` rather than candidates.
+- The repository is public. Never publish real HAR/PCAP, cookies, JWTs, API keys, PII, customer evidence or other research artifacts.
+
+## 6. Next stage
+
+**PHASE 14.3.4 — Concurrency** is the next separate implementation stage. It is not implemented and is not yet authorized for coding.
+
+Prepare and review `docs/PHASE_14_3_4_CONCURRENCY_IMPLEMENTATION_SCOPE.md` first. The scope must preserve master contract §7, §14, §15, §16 and §17 and cover:
+
+1. Potential Race Condition.
+2. Potential TOCTOU.
+3. Stale State.
+4. Conflicting State Transition.
+
+Important design gate: `NormalizedExchange` currently exposes `started` and `duration_ms` but no explicit clock-domain identifier. A single HAR/blob must not automatically be treated as proof that all entries share one clock. If a defensible source-level clock-domain basis cannot be established, temporal relations and time-dependent candidates must remain `unknown`.
+
+## 7. Recovery procedure for a new session
+
+1. Read `AGENTS.md`, this file, `docs/PROJECT_STATUS.md`, `docs/HANDOFF.md`, `docs/PHASE_14_3_ADVANCED_STATEFUL_SECURITY_CANDIDATES_CONTRACT.md`, the PHASE 14.3.3 report and the Stage D scope.
+2. Verify `git status --short --branch`, `git rev-parse HEAD`, `git rev-parse main` and `git rev-parse origin/main` before any edit.
+3. Preserve the published baseline and all user changes. Do not restart PHASE 14.3.1–14.3.3.
+4. Resolve the Stage D open design gates and obtain explicit approval of the scope before touching source code.
+5. Do not commit or push without separate user authorization. Never use force push.
+6. Keep testing offline with synthetic fixtures. Do not send captures, credentials or customer data to external services.
+
+**Checkpoint status:** recovery completed; local checkpoint and Stage D scope are documentation-only drafts pending user review. No implementation changes are authorized by these documents.
+
+## 8. Latest PHASE 14.3.4 architecture review
+
+- Review performed against master contract §§7, 9–11, 14–17 and the accepted Stage A–C source at baseline `772bb320d8ef7a14563edc8d2b2fd4339026c37b`.
+- Review findings are appended to `docs/PHASE_14_3_4_CONCURRENCY_IMPLEMENTATION_SCOPE.md` under §14.
+- Critical blocker G0: the current HAR importer copies `startedDateTime` and `entry.time` but does not establish a common exporter clock domain. `NormalizedExchange`, `ImportRun` and Core `Timing` contain no verifiable clock-domain binding. Same blob/receipt or a single HAR file is not proof.
+- Under the approved master contract, temporal relations must remain `unknown` without clock-domain evidence. Race Condition, TOCTOU and Stale State cannot safely emit candidates from the current public HAR path.
+- G1/G3/G4/G5 have conservative implementable resolutions; G2 is limited to explicit profile-labelled check/use using a validated parent-child operation link; G6 includes a separate API compatibility decision against master §9.
+- Only Conflicting State Transition can potentially be implemented without G0, and that would be a partial Stage D, not PHASE 14.3.4 completion.
+- No source code, tests, public API, GitHub content, commit or push was changed during this review. The only local edits are the checkpoint and Stage D scope/review documentation.
+- Next action requires the user's decision: approve a separate verifiable clock-domain provenance prerequisite for full Stage D, or choose a partial Stage D limited to non-temporal conflicting transitions. Recommended: resolve G0 first without weakening the master contract.
+
+## 9. PHASE 14.3.4a — Clock Domain Provenance design review
+
+- User approved preparing a separate provenance design before Stage D implementation.
+- New design scope: `docs/PHASE_14_3_4A_CLOCK_DOMAIN_PROVENANCE_SCOPE.md` (2026-12-05).
+- Current result: **NO SUFFICIENT STANDARD HAR PROVENANCE**. Ordinary HAR 1.2 has timestamps and durations but no clock-domain ID, capture-session ID, monotonic source or source attestation. The linked W3C HAR draft is abandoned and explicitly marked “DO NOT USE”; it is a de-facto format description, not a current W3C-published standard.
+- Local source review confirms the importer hashes/registers exact raw bytes before JSON decoding, preserves original entry indexes, and copies startedDateTime/time without creating a clock identity. ImportResult/NormalizedExchange have no verified clock attestation.
+- Burp Montoya API is a promising prototype source. Proxy history objects expose a history-local ID, finalRequest, originalResponse, edited/hasResponse and TimingData with request-sent time and response durations. Proxy.history() returns all history items, so a producer must establish a capture window or selected-item set. The API docs still do not explicitly guarantee a common monotonic clock across TimingData objects.
+- HttpHandler covers all Burp tools and correlates request/response message IDs, but callbacks are “about to be sent” / “has been received”; callback-envelope overlap alone cannot prove robust request overlap.
+- Recommended direction: signed sidecar + narrow Burp Montoya source profile, initially Proxy HTTP history only; ordinary HAR remains supported but temporal relations stay unknown. Use a pre-pinned local producer key; no trust-on-first-use by default.
+- Master §7 currently requires original HAR timestamps/duration. Do not silently substitute sidecar monotonic times; that requires a separate master-contract amendment.
+- No source code, models, API, tests, dependencies, Burp extension, GitHub content, commit or push changed. Only design/checkpoint documentation changed.
+- Next gate: user decisions in §20 of the new scope, then a separately approved producer prototype and controlled timing/clock-domain validation. If it cannot prove both clock identity and actual event-boundary semantics, keep G0 blocked.
+
+## 10. PHASE 14.3.4a — prototype implementation status (2026-12-05)
+
+**Status: implementation prototype built; Burp runtime validation and Stage D integration remain pending. Do not mark PHASE 14.3.4a accepted yet.**
+
+User approved the narrow scope: Burp Proxy only, detached Ed25519 sidecar, separately pinned public key, no trust-on-first-use, strict-order-only capability, no overlap/Race claims, and no master §7 amendment.
+
+### Implemented
+
+- Python verifier: `src/srf/integrations/http/clock_provenance.py`; exported through `src/srf/integrations/http/__init__.py`.
+- Optional dependency: `cryptography>=44,<50`, extra `clock-attestation`.
+- Synthetic verifier tests: `tests/test_clock_provenance.py`.
+- Separate Java Montoya extension project: `extensions/burp-clock-capture`.
+- Producer uses Proxy request-to-be-sent and response-received callbacks, messageId correlation and per-session `System.nanoTime()` clock domain.
+- Export files: HAR 1.2, signed `.clock.json`, public DER key. Private key remains in memory only.
+- Profile ID: `srf.burp.proxy-callback-envelope.v1`; capability `strict_order_only`; overlap `not_provable`.
+- Default profile allowlist is empty. The exported public key must be pinned out-of-band in a separate local trust store; do not trust the key from the HAR export directory.
+- Resource caps are documented in the phase scope and extension README.
+- Build and usage instructions: `extensions/burp-clock-capture/README.md`.
+
+### Verified results
+
+- Full pytest: **1207 passed**.
+- Ruff check: PASS.
+- Ruff format check for changed Python files and extension README: PASS. Full-repository format check still flags two untouched pre-existing files: `src/srf/integrations/http/har.py` and `tests/test_har_import.py`.
+- Python compileall: PASS.
+- pip check: PASS.
+- Java extension build: PASS, target bytecode Java 21, Montoya API 2026.7 with pinned SHA-256.
+- Java canonical JSON / Ed25519 self-tests: PASS.
+- Java-generated synthetic sidecar verified by Python: PASS.
+- Synthetic HAR with Base64 request/response bodies imported by existing HTTP adapter: PASS.
+- CLI `python -m srf http inventory` on synthetic HAR: complete, 1 exchange, 1 endpoint, 1 operation, 2 messages.
+- Secret-pattern and whitespace scan: PASS; git diff --check: PASS.
+- Generated JAR, Montoya API JAR, synthetic HAR/sidecar/public-key fixtures are under ignored `.deps/` and `build/`; no real capture data is in Git.
+
+### Not yet verified / blockers
+
+- Burp Suite is not installed/registered or running in the standard local locations checked. Therefore the extension has **not** been loaded or exercised inside Burp.
+- No real or live target traffic was used.
+- Third-party extension handler ordering/content mutation has not been validated; the extension attests callback timing envelope and the exact callback-observed snapshot, not unconditional final wire bytes.
+- The verifier is standalone and is not attached to `ImportResult` or Stage D.
+- No Stage D concurrency candidate is enabled by this work.
+- Master PHASE 14.3 §7, Core models and existing HAR import behavior remain unchanged.
+- No commit or push was made. Local current branch remains `phase-14-2-workflow-correlation`; HEAD, `main` and `origin/main` remain baseline `772bb320d8ef7a14563edc8d2b2fd4339026c37b`.
+
+### Current SRF launch command
+
+SRF is currently a Python CLI/library, not a desktop GUI. Use:
+
+```powershell
+Set-Location 'C:\PROGI\Bug Hunting\Analiz trafika'
+& 'C:\PROGI\Bug Hunting\instrumenti\venvs\srf\Scripts\python.exe' -m srf --help
+& 'C:\PROGI\Bug Hunting\instrumenti\venvs\srf\Scripts\python.exe' -m srf http inventory 'C:\path\to\authorized-capture.har' --case-id 'local-case-001'
+```
+
+The current CLI exposes HTTP inventory. The new clock verifier is a Python API and is not yet a user-facing CLI command.
+
+### Next required step
+
+Install or locate an official supported Burp Suite installation, load `extensions/burp-clock-capture/build/srf-burp-clock-capture-0.1.0.jar`, and run a controlled authorized Proxy capture. Verify messageId pairing, sidecar integrity, partial-capture behavior and content-handler limitations. Only after runtime validation should Stage D integration be scoped and implemented. Keep ordinary HAR temporal relations unknown.
+
+## 11. Runtime hardening ? 2026-12-06
+
+Initial Burp 0.1.0 runtime test: actual load and Proxy callbacks confirmed; signed export and exact HAR binding verified; normalized import complete with explicit 32 MiB budget. Capture was partial and wall mapping unstable. Do not treat this as temporal eligibility.
+
+Revision 0.1.1 now built and tested. Stop freezes session state and clock sample; late callbacks ignored. Counters and drift/tolerance displayed in upper panel. Retained raw budget 32 MiB, exact serialized HAR cap 64 MiB, sidecar cap 2 MiB. CLI --max-har-mib 1..64 added (default 8). Full pytest 1212 passed; Ruff, changed-file formatting, compileall, pip check, Java build, Stop/clock regression self-tests and interop PASS. Earlier local HAR via revised CLI: complete, 408 exchanges, 816 messages, zero skipped. No raw evidence copied.
+
+Next gate: reload extensions/burp-clock-capture/build/srf-burp-clock-capture-0.1.1.jar in Burp; controlled short local/authorized capture, wait for pending=0 before Stop, compare counters and drift after delay, export outside repository, verify against freshly displayed key fingerprint. If drift remains unstable, investigate rather than relax threshold. Original unstable cause not established. No automatic splitting; no Stage D integration or overlap claim. Production allowlist empty. No commit/push. See docs/reports/PHASE_14_3_4A_CLOCK_DOMAIN_PROVENANCE.md for details; this checkpoint supersedes earlier version/budget/count values.
+
+## 12. Default HAR import budget ? 2026-12-06
+
+User approved raising the default raw HAR input budget from 8 to 32 MiB. The CLI and HTTP ImportLimits/ImportOptions share the same default and 64 MiB ceiling constants. Explicit budgets remain supported (CLI 1..64 MiB). All other importer, verifier, capture and analyzer limits remain unchanged. Historical parity fixtures retain their explicit 8 MiB settings.
+
+Regression tests: default accepts a synthetic 9 MiB input, explicit 8 MiB rejects it, exact 32 MiB succeeds, one byte over 32 MiB fails by default and succeeds with explicit 64 MiB; model rejects values above 64 MiB. Full pytest: 1214 passed (18.51 s). Ruff, changed Python formatting, compileall, pip check and git diff --check PASS. Existing local runtime HAR (16,732,491 bytes) imports without --max-har-mib: complete, 408 exchanges, 816 messages, zero skipped. Only aggregate counts inspected.
+
+No commit/push. No change to producer 0.1.1 JAR, temporal capability, Stage D or master contract. Remaining gate: export the second capture outside the repository and verify it locally; then perform a controlled small isolated runtime test with no pending, orphan or skipped observations. Earlier default-8 references in historical reports are superseded by this checkpoint.
+
+## 13. Stage D MVP — offline conflicting transition, pending Commander review
+
+Public analyze_concurrency takes an ImportResult, exact coverage requests, workflow profile, privacy policy and one ConflictProfile. One Foundation run checks response-side resource and tenant identities, origin, integer epoch/base version, a finite pair of exclusive enum outcomes and a boolean authoritative projection guard. Each candidate carries twelve role-linked operand proofs. Refuted or unavailable projection in a grouped observation prevents publication for that group. Candidate identity is receipt-independent. Temporal relation remains unknown. Partial scope or coverage limits the observations examined. This rule makes no backend commit, chronological or race claim.
+
+Changes: src/srf/analyzers/concurrency.py, package exports, tests/test_concurrency.py and this checkpoint. Targeted tests: 12 passed. Ruff check scoped to these three Python files. Full acceptance, integration tests and performance measurements are deferred to Commander.
+
+
+## 14. Stage D MVP independent acceptance review - 2026-12-06
+
+Supersedes earlier runtime-next-step and pending Stage D review notes. User chose MVP-first direction, retaining Clock Provenance as experimental: actual Burp 0.1.1 second export verified and imported 538 exchanges; controlled third export matched six exchanges, zero pending/orphan/resource skips and all 15 disjoint callback pairs. Wall mapping unstable on the controlled export; G0 not closed, production profile allowlist empty, temporal capability unknown. Do not adjust clock tolerance or resume open-ended clock investigation for MVP.
+
+Independent Commander review corrected the Codex subset's unknown-group-membership and aggregate-reservation issues, restricted incomplete publication, and added 13 regression tests. Final full suite: 1239 passed (16.23 s), including 25 Concurrency tests. Ruff, scoped formatting, compileall, pip check, git diff --check pass. Synthetic small/mixed/dense smoke benchmarks passed deterministic repeat checks; dense exhaustion and limited comparison budget abstain. See docs/reports/PHASE_14_3_4_CONCURRENCY.md.
+
+Only conflicting_transition is enabled, with temporal_relation=unknown, limited confidence and source-linked evidence. Full PHASE 14.3.4 and PHASE 14.3.4a are not accepted as complete. No new Core/HAR/earlier analyzer modifications in this correction. User authorized publication of the bounded MVP subset; verify the commit containing this record against remote main. Next development scope: Unified Analysis Pipeline, not additional clock research.
+
+## 15. Publication authorized - 2026-12-06
+
+User accepted publication of the bounded Concurrency MVP subset, experimental Clock Provenance source and HAR budget change. Full temporal Stage D and G0 remain unaccepted. Final verification 1239 tests. The Git commit containing this checkpoint is the intended new main baseline, subject to remote verification after push. Next: scope Unified Analysis Pipeline. Earlier pending release and runtime directions are historical. See docs/HANDOFF.md and docs/PROJECT_STATUS.md.

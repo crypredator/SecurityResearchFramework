@@ -5,11 +5,14 @@ from pydantic import AwareDatetime, Field
 from srf.core.models import ArtifactReceipt, DomainModel, ProtocolMessage, Text
 from srf.core.validation import ResearchCase
 
+DEFAULT_HAR_MIB = 32
+MAX_HAR_MIB = 64
+
 
 class ImportLimits(DomainModel):
     """max_entries caps normalized records; discovered provenance has a hard ceiling."""
 
-    max_bytes: Annotated[int, Field(gt=0, le=64 << 20)] = 8 << 20
+    max_bytes: Annotated[int, Field(gt=0, le=MAX_HAR_MIB << 20)] = DEFAULT_HAR_MIB << 20
     max_entries: Annotated[int, Field(gt=0, le=100000)] = 10000
     max_body: Annotated[int, Field(gt=0, le=16 << 20)] = 1 << 20
     max_encoded_body: Annotated[int, Field(gt=0, le=32 << 20)] = 2 << 20

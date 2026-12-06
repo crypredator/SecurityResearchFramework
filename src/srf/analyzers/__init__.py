@@ -32,6 +32,7 @@ from .business_logic import (
     LifecycleProfile,
     analyze_business_logic,
 )
+from .concurrency import ConcurrencyAnalysis, ConflictProfile, analyze_concurrency
 from .http_inventory import (
     HttpInventory,
     InventoryOptions,
@@ -97,6 +98,9 @@ from .workflow_correlation import (
 )
 
 __all__ = [
+    "ConcurrencyAnalysis",
+    "ConflictProfile",
+    "analyze_concurrency",
     "IdempotencyAnalysis",
     "IdempotencyCandidate",
     "IdempotencyEvaluation",
