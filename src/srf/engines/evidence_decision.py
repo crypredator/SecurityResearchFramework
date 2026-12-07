@@ -1,4 +1,4 @@
-"""Offline decision for one explicitly attested synthetic owner-only GET."""
+"""Offline decisions for explicitly attested synthetic protected reads."""
 
 import hashlib
 import json
@@ -6,6 +6,12 @@ from urllib.parse import urlsplit
 
 from srf.analyzers._coverage_sources import SourceError, SourceResolver
 from srf.analyzers.pipeline import PipelineOptions, _preflight
+from srf.analyzers.sensitive_data import (
+    SensitiveDataAnalysis,
+    SensitiveDataEvidence,
+    SensitiveOptions,
+    analyze_sensitive_data,
+)
 from srf.analyzers.source_coverage import (
     CoverageContext,
     CoverageLimits,
@@ -31,7 +37,43 @@ from ._decision_models import (
     AssessmentInput,
     DecisionResult,
     OwnerDocument,
+    RoleReadDocument,
+    SecretReadDocument,
 )
+
+_OWNER = "I01.owner-only-read.v1"
+_OPERATION = "I02.privileged-read.v1"
+_FIELD = "I03.protected-field-read.v1"
+_SECRET = "D01.restricted-credential-read.v1"
+_ROLE_POLICIES = {
+    _OPERATION: "role_only_operation_read",
+    _FIELD: "role_only_field_read",
+}
+_NAMESPACES = {
+    _OWNER: "owner-read",
+    _OPERATION: "privileged-read",
+    _FIELD: "protected-field-read",
+    _SECRET: "restricted-credential-read",
+}
+_CLAIMS = {
+    _OWNER: (
+        "Captured protected state delivery violates the owner-only policy "
+        "conditional on the accepted owner context"
+    ),
+    _OPERATION: (
+        "Captured protected read violates the operation role policy "
+        "conditional on the accepted role context"
+    ),
+    _FIELD: (
+        "Captured protected field delivery violates the field role policy "
+        "conditional on the accepted role context"
+    ),
+    _SECRET: (
+        "Captured credential-pattern delivery violates the declared audience policy; "
+        "actual restricted credential classification is conditional "
+        "on the accepted context"
+    ),
+}
 
 
 class _Stop(ValueError):
@@ -52,7 +94,7 @@ def _unique(pairs):
     return obj
 
 
-def _document(raw, acceptance, case):
+def _document(raw, acceptance, case, rule):
     _require(type(raw) is bytes and 0 < len(raw) <= 16384, "invalid_input")
     digest = hashlib.sha256(raw).hexdigest()
     _require(type(acceptance) is AcceptedContext, "context_unaccepted")
@@ -61,9 +103,17 @@ def _document(raw, acceptance, case):
         (accepted.case, accepted.document_digest) == (case, digest),
         "context_unaccepted",
     )
-    doc = OwnerDocument.model_validate(
+    model = {
+        _OWNER: OwnerDocument,
+        _OPERATION: RoleReadDocument,
+        _FIELD: RoleReadDocument,
+        _SECRET: SecretReadDocument,
+    }[rule]
+    doc = model.model_validate(
         json.loads(raw.decode("utf-8"), object_pairs_hook=_unique)
     )
+    if rule in _ROLE_POLICIES:
+        _require(doc.policy == _ROLE_POLICIES[rule], "invalid_config")
     _require(doc.case == case, "scope_mismatch")
     return doc, digest
 
@@ -95,6 +145,8 @@ def _pair(source, doc):
         origin.scheme in ("https", "http")
         and origin.hostname
         and origin.username is None
+        and origin.password is None
+        and (origin.port is None or 1 <= origin.port <= 65535)
         and doc.origin == f"{origin.scheme}://{origin.netloc}"
         and doc.path.startswith("/")
         and not doc.path.startswith("//")
@@ -107,24 +159,27 @@ def _pair(source, doc):
     _require(response.status == 200, "delivery_unproven")
 
 
-def _operands(source, doc, requests, policy):
-    _require(type(requests) in (tuple, list) and len(requests) == 2, "invalid_config")
+def _operands(source, doc, requests, policy, rule):
+    count = 1 if rule == _SECRET else 2
+    _require(
+        type(requests) in (tuple, list) and len(requests) == count, "invalid_config"
+    )
     try:
         policy = _validated_policy(policy)
         requests = tuple(_validated_request(r) for r in requests)
     except (ValueError, TypeError, AttributeError):
         raise _Stop("invalid_config") from None
-    limits = CoverageLimits(max_requests=2, max_records=2, max_exchanges=1000)
-    expected = (
-        ("resource_identity_comparison", doc.resource_field, doc.resource_id),
-        ("state_comparison", doc.protected_field, doc.protected_value),
-    )
+    limits = CoverageLimits(max_requests=count, max_records=count, max_exchanges=1000)
+    expected = (("resource_identity_comparison", doc.resource_field, doc.resource_id),)
+    if rule != _SECRET:
+        expected += (("state_comparison", doc.protected_field, doc.protected_value),)
     _require(doc.resource_field != doc.protected_field, "invalid_config")
     context = CoverageContext(source, requests, policy=policy, limits=limits)
     try:
         batch = context.batch
         _require(
-            batch.status == "complete" and len(batch.records) == 2, "coverage_missing"
+            batch.status == "complete" and len(batch.records) == count,
+            "coverage_missing",
         )
         budget = _Budget(limits)
         resolver = SourceResolver(source, limits, budget.charge)
@@ -159,6 +214,76 @@ def _operands(source, doc, requests, policy):
         context.close()
 
 
+def _secret_proof(source, doc):
+    # The only secret-facing operation is the already accepted redacting
+    # detector. Do not request a secret operand or extract/compare its value.
+    native = analyze_sensitive_data(
+        source,
+        options=SensitiveOptions(
+            max_exchanges=1000, max_total_evidence=2048, max_diagnostics=64
+        ),
+    )
+    _require(
+        type(native) is SensitiveDataAnalysis
+        and native.status == native.import_status == "complete"
+        and native.analyzer == "sensitive-data-analysis"
+        and native.analyzer_version == doc.detector_version
+        and native.ruleset_version == doc.ruleset_version
+        and native.case == source.case.case
+        and native.source_blob_id == source.receipt.blob_id
+        and native.source_receipt_id == source.receipt.id
+        and not native.diagnostics
+        and type(native.evidence) is tuple
+        and native.summary.discovered_exchanges
+        == native.summary.processed_exchanges
+        == len(source.exchanges)
+        and native.summary.skipped_exchanges == 0
+        and len(native.evidence) == native.summary.evidence_count <= 2048,
+        "sensitive_evidence_unproven",
+    )
+    row = next(r for r in source.exchanges if r.occurrence_id == doc.occurrence_id)
+    matches = [
+        e
+        for e in native.evidence
+        if type(e) is SensitiveDataEvidence
+        and e.occurrence_id == doc.occurrence_id
+        and e.message_id == doc.response_id
+        and e.direction == "response"
+        and e.source_field == "body"
+        and e.field_name == doc.protected_field
+        and e.json_pointer == "/" + doc.protected_field
+        and e.detector_code == "bearer_credential"
+    ]
+    _require(len(matches) == 1, "sensitive_evidence_unproven")
+    proof = matches[0]
+    _require(
+        proof.id == doc.sensitive_evidence_id
+        and proof.id
+        == identity(
+            "sensitive-data-evidence",
+            native.analyzer_version,
+            proof.occurrence_id,
+            proof.message_id,
+            "body",
+            doc.protected_field,
+            proof.ordinal,
+            "/" + doc.protected_field,
+            "bearer_credential",
+            version=1,
+        )
+        and proof.ordinal == doc.sensitive_ordinal
+        and proof.selector == f"/log/entries/{row.position}/response"
+        and proof.data_class == "credential"
+        and proof.sensitive_kind == "bearer_token"
+        and proof.confidence == "high"
+        and proof.redaction == "[REDACTED]"
+        and proof.start_offset is None
+        and proof.end_offset is None,
+        "sensitive_evidence_unproven",
+    )
+    return proof
+
+
 def _extend(case, **collections):
     data = dict(case)
     for name, additions in collections.items():
@@ -170,32 +295,57 @@ def _extend(case, **collections):
     return ResearchCase(**data)
 
 
-def _materialize(source, doc, raw, digest, ordinals):
-    case, receipt = source.case.register(
-        raw, "synthetic owner context", "owner-context.v1/" + digest
+def _materialize(source, doc, raw, digest, ordinals, rule, secret_proof=None):
+    namespace = _NAMESPACES[rule]
+    context_type = (
+        "owner" if rule == _OWNER else "credential" if rule == _SECRET else "role"
     )
-    case, occurrence = case.record_occurrence(receipt.id, "owner-document.v1", 0)
+    document_profile = context_type + "-document.v1"
+    case, receipt = source.case.register(
+        raw, f"synthetic {context_type} context", context_type + "-context.v1/" + digest
+    )
+    case, occurrence = case.record_occurrence(receipt.id, document_profile, 0)
+    parts = (*ordinals, secret_proof.id) if secret_proof is not None else ordinals
     anchor = identity(
-        "owner-read.v1", doc.receipt_id, doc.occurrence_id, occurrence.id, *ordinals
+        namespace + ".v1", doc.receipt_id, doc.occurrence_id, occurrence.id, *parts
+    )
+    protected_selector = (
+        f"response[1].json.pointer[/authorization].sensitive[{secret_proof.ordinal}]"
+        if secret_proof is not None
+        else f"response[1].json.member[{ordinals[1]}]"
     )
     evidence = []
     for position, (row, selector) in enumerate(
         (
             (doc.occurrence_id, "request[0].method+url"),
             (doc.occurrence_id, f"response[1].json.member[{ordinals[0]}]"),
-            (doc.occurrence_id, f"response[1].json.member[{ordinals[1]}]"),
-            (occurrence.id, "owner-document.v1"),
+            (doc.occurrence_id, protected_selector),
+            (occurrence.id, document_profile),
         )
     ):
         evidence.append(
             Evidence(
-                id=identity("owner-read.evidence.v1", anchor, position),
+                id=identity(namespace + ".evidence.v1", anchor, position),
                 occurrence_id=row,
                 selector=selector,
-                representation="raw" if position == 3 else "normalized",
-                transformations=()
-                if position == 3
-                else ("HAR normalized representation",),
+                representation=(
+                    "raw"
+                    if position == 3
+                    else "redacted"
+                    if position == 2 and secret_proof is not None
+                    else "normalized"
+                ),
+                transformations=(
+                    ()
+                    if position == 3
+                    else (
+                        "HAR normalized representation",
+                        "SensitiveData.v1 redacted bearer credential match",
+                        "detector evidence " + secret_proof.id,
+                    )
+                    if position == 2 and secret_proof is not None
+                    else ("HAR normalized representation",)
+                ),
             )
         )
     ids = tuple(e.id for e in evidence)
@@ -204,8 +354,10 @@ def _materialize(source, doc, raw, digest, ordinals):
     # directly observed facts about the backend or the document's authority.
     observations = tuple(
         Observation(
-            id=identity("owner-read.observation.v1", anchor, pos),
-            subject="selected exchange" if pos < 3 else "accepted owner document",
+            id=identity(namespace + ".observation.v1", anchor, pos),
+            subject="selected exchange"
+            if pos < 3
+            else f"accepted {context_type} document",
             aspect=aspect,
             datum=Datum(
                 knowledge=Knowledge.OBSERVED,
@@ -224,18 +376,17 @@ def _materialize(source, doc, raw, digest, ordinals):
             (
                 "captured GET operation",
                 "captured resource identity member",
-                "captured protected state member",
-                "owner context document present",
+                "captured redacted credential-pattern match"
+                if rule == _SECRET
+                else "captured protected state member",
+                f"{context_type} context document present",
             )
         )
     )
     claim = Claim(
-        id=identity("owner-read.claim.v1", anchor),
+        id=identity(namespace + ".claim.v1", anchor),
         subject="selected exchange",
-        statement=(
-            "Captured protected state delivery violates the owner-only policy "
-            "conditional on the accepted owner context"
-        ),
+        statement=_CLAIMS[rule],
         result=Datum(
             knowledge=Knowledge.INFERRED, availability=Availability.PRESENT, value=True
         ),
@@ -243,13 +394,18 @@ def _materialize(source, doc, raw, digest, ordinals):
         evidence_ids=ids,
     )
     finding = Finding(
-        id=identity("owner-read.potential.v1", anchor),
+        id=identity(namespace + ".potential.v1", anchor),
         claim_ids=(claim.id,),
         status="Potential Finding",
     )
     return DecisionResult(
+        rule=rule,
         status="evidence_satisfied",
-        diagnostic="protected_state_disclosed",
+        diagnostic=(
+            "restricted_credential_disclosed"
+            if rule == _SECRET
+            else "protected_state_disclosed"
+        ),
         claim_id=claim.id,
         case=_extend(
             case,
@@ -261,19 +417,26 @@ def _materialize(source, doc, raw, digest, ordinals):
     )
 
 
-def _unknown(code):
-    return DecisionResult(status="inconclusive", diagnostic=code)
+def _unknown(code, rule):
+    return DecisionResult(rule=rule, status="inconclusive", diagnostic=code)
 
 
-def evaluate_owner_only_read(
-    import_result, *, context_bytes, accepted_context, requests, policy, options=None
+def _evaluate_read(
+    import_result,
+    *,
+    rule,
+    context_bytes,
+    accepted_context,
+    requests,
+    policy,
+    options=None,
 ):
-    """Evaluate two exact response members under a bound owner attestation."""
+    """Evaluate exact source evidence under an explicitly accepted policy context."""
     try:
         _require(options is None, "invalid_config")
         error = _preflight(import_result, PipelineOptions())
         if error in ("input_limit", "exchange_limit"):
-            return _unknown("limit_reached")
+            return _unknown("limit_reached", rule)
         _require(error is None, "invalid_input")
         _require(import_result.status == "complete", "incomplete_capture")
         # This first slice owns a fresh, single-capture case. The baseline
@@ -311,18 +474,32 @@ def evaluate_owner_only_read(
             "incomplete_capture",
         )
         doc, digest = _document(
-            context_bytes, accepted_context, import_result.case.case
+            context_bytes, accepted_context, import_result.case.case, rule
         )
         _pair(import_result, doc)
-        ordinals = _operands(import_result, doc, requests, policy)
+        ordinals = _operands(import_result, doc, requests, policy, rule)
+        proof = _secret_proof(import_result, doc) if rule == _SECRET else None
         import_result.case.validate_links()
-        if doc.effective_subject == doc.owner:
-            return DecisionResult(status="refuted", diagnostic="owner_authorized")
-        return _materialize(import_result, doc, context_bytes, digest, ordinals)
+        authorized = (
+            doc.effective_subject == doc.owner
+            if rule in (_OWNER, _SECRET)
+            else doc.effective_role == doc.allowed_role
+        )
+        if authorized:
+            return DecisionResult(
+                rule=rule,
+                status="refuted",
+                diagnostic="owner_authorized"
+                if rule in (_OWNER, _SECRET)
+                else "role_authorized",
+            )
+        return _materialize(
+            import_result, doc, context_bytes, digest, ordinals, rule, proof
+        )
     except _Stop as exc:
-        return _unknown(exc.args[0])
+        return _unknown(exc.args[0], rule)
     except SourceError:
-        return _unknown("coverage_missing")
+        return _unknown("coverage_missing", rule)
     except (
         ValueError,
         TypeError,
@@ -332,12 +509,13 @@ def evaluate_owner_only_read(
         RecursionError,
         OverflowError,
     ):
-        return _unknown("invalid_input")
+        return _unknown("invalid_input", rule)
 
 
-def assess_owner_only_read(
+def _assess_read(
     import_result,
     *,
+    rule,
     assessment,
     context_bytes,
     accepted_context,
@@ -346,8 +524,9 @@ def assess_owner_only_read(
     options=None,
 ):
     """Re-evaluate before accepting an evidence-bound analyst action."""
-    decision = evaluate_owner_only_read(
+    decision = _evaluate_read(
         import_result,
+        rule=rule,
         context_bytes=context_bytes,
         accepted_context=accepted_context,
         requests=requests,
@@ -361,15 +540,23 @@ def assess_owner_only_read(
         action = AssessmentInput(**dict(assessment))
         case = decision.case
         claim = next(c for c in case.claims if c.id == decision.claim_id)
-        doc, _ = _document(context_bytes, accepted_context, case.case)
+        doc, _ = _document(context_bytes, accepted_context, case.case, rule)
         _require(
             action.claim_id == claim.id
             and action.evidence_ids == claim.evidence_ids
-            and action.policy_version == doc.policy_version,
+            and action.policy_version == doc.policy_version
+            and action.verified_impact
+            == (
+                "disclosure_of_attested_restricted_credential"
+                if rule == _SECRET
+                else "disclosure_of_bound_protected_state"
+            ),
             "assessment_mismatch",
         )
         review = AnalystAssessment(
-            id=identity("owner-read.review.v1", claim.id, action.at.isoformat()),
+            id=identity(
+                _NAMESPACES[rule] + ".review.v1", claim.id, action.at.isoformat()
+            ),
             analyst=action.analyst,
             at=action.at,
             claim_ids=(claim.id,),
@@ -390,10 +577,163 @@ def assess_owner_only_read(
         fields = dict(_extend(case, assessments=(review,)))
         fields["findings"] = (finding,)
         return DecisionResult(
+            rule=rule,
             status="evidence_satisfied",
             diagnostic="analyst_confirmed",
             claim_id=claim.id,
             case=ResearchCase(**fields),
         )
     except (ValueError, TypeError, OverflowError, AttributeError):
-        return _unknown("assessment_mismatch")
+        return _unknown("assessment_mismatch", rule)
+
+
+def evaluate_owner_only_read(
+    import_result, *, context_bytes, accepted_context, requests, policy, options=None
+):
+    """Evaluate the selected captured read against accepted fixture context."""
+    return _evaluate_read(
+        import_result,
+        rule=_OWNER,
+        context_bytes=context_bytes,
+        accepted_context=accepted_context,
+        requests=requests,
+        policy=policy,
+        options=options,
+    )
+
+
+def assess_owner_only_read(
+    import_result,
+    *,
+    assessment,
+    context_bytes,
+    accepted_context,
+    requests,
+    policy,
+    options=None,
+):
+    """Require an explicit assessment bound to a freshly evaluated finding."""
+    return _assess_read(
+        import_result,
+        rule=_OWNER,
+        assessment=assessment,
+        context_bytes=context_bytes,
+        accepted_context=accepted_context,
+        requests=requests,
+        policy=policy,
+        options=options,
+    )
+
+
+def evaluate_privileged_read(
+    import_result, *, context_bytes, accepted_context, requests, policy, options=None
+):
+    """Evaluate the selected captured read against accepted fixture context."""
+    return _evaluate_read(
+        import_result,
+        rule=_OPERATION,
+        context_bytes=context_bytes,
+        accepted_context=accepted_context,
+        requests=requests,
+        policy=policy,
+        options=options,
+    )
+
+
+def assess_privileged_read(
+    import_result,
+    *,
+    assessment,
+    context_bytes,
+    accepted_context,
+    requests,
+    policy,
+    options=None,
+):
+    """Require an explicit assessment bound to a freshly evaluated finding."""
+    return _assess_read(
+        import_result,
+        rule=_OPERATION,
+        assessment=assessment,
+        context_bytes=context_bytes,
+        accepted_context=accepted_context,
+        requests=requests,
+        policy=policy,
+        options=options,
+    )
+
+
+def evaluate_protected_field_read(
+    import_result, *, context_bytes, accepted_context, requests, policy, options=None
+):
+    """Evaluate the selected captured read against accepted fixture context."""
+    return _evaluate_read(
+        import_result,
+        rule=_FIELD,
+        context_bytes=context_bytes,
+        accepted_context=accepted_context,
+        requests=requests,
+        policy=policy,
+        options=options,
+    )
+
+
+def assess_protected_field_read(
+    import_result,
+    *,
+    assessment,
+    context_bytes,
+    accepted_context,
+    requests,
+    policy,
+    options=None,
+):
+    """Require an explicit assessment bound to a freshly evaluated finding."""
+    return _assess_read(
+        import_result,
+        rule=_FIELD,
+        assessment=assessment,
+        context_bytes=context_bytes,
+        accepted_context=accepted_context,
+        requests=requests,
+        policy=policy,
+        options=options,
+    )
+
+
+def evaluate_restricted_credential_read(
+    import_result, *, context_bytes, accepted_context, requests, policy, options=None
+):
+    """Evaluate one owner-attested redacted response match; no secret operand."""
+    return _evaluate_read(
+        import_result,
+        rule=_SECRET,
+        context_bytes=context_bytes,
+        accepted_context=accepted_context,
+        requests=requests,
+        policy=policy,
+        options=options,
+    )
+
+
+def assess_restricted_credential_read(
+    import_result,
+    *,
+    assessment,
+    context_bytes,
+    accepted_context,
+    requests,
+    policy,
+    options=None,
+):
+    """Re-evaluate and require the credential-specific analyst assessment."""
+    return _assess_read(
+        import_result,
+        rule=_SECRET,
+        assessment=assessment,
+        context_bytes=context_bytes,
+        accepted_context=accepted_context,
+        requests=requests,
+        policy=policy,
+        options=options,
+    )

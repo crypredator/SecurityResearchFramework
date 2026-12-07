@@ -264,3 +264,14 @@ See [PHASE 16.1 report](docs/reports/PHASE_16_1_DESKTOP_GUI.md). Earlier GUI-not
 ## 2026-12-07 - PHASE 16.2 Evidence Decision release
 
 User authorized publication on 2026-12-07. Published parent a033dba497263e5b29e710b1304211bfecec6e7d. Final technical verification: 1349 pytest passed (17.88 s), including 46 new tests; Ruff, scoped format, compileall, pip check and diff check passed. The first synthetic I01 owner-only GET slice supports conditional evidence_satisfied, refuted and inconclusive decisions, and explicit analyst confirmation with one stable finding identity. Separate owner document provenance and four observed facts support an inferred claim. Complete fresh single-capture cases only; HTTP 200, exact locators and positive privacy coverage required. No arbitrary HAR vulnerability verdicts, real-world precision/recall, active requests or GUI integration. See docs/reports/PHASE_16_2_EVIDENCE_DECISION.md. Next: PHASE 16.3 authorization/data exposure, incrementally scoped, with reusable context and class-specific evidence gates. Prior pending statements are historical. The commit containing this record is intended for main, subject to remote verification.
+
+## 2026-12-07 - PHASE 16.3 release
+
+User authorized publication on 2026-12-07. Parent published main: 68ddb2480ec6d3d45f0e4b764227f313ba384899. The commit containing this record is intended for main, subject to remote verification.
+
+- Final recovered-worktree verification: 1452 pytest passed in 18.52 s (103 new, all 1349 previous retained); Ruff, scoped format, compileall, pip check and diff check passed.
+- I02 privileged GET, I03 protected-field GET and D01 restricted credential GET are narrow offline synthetic policy decision slices. I01 compatibility retained. Existing Core, HAR, analyzer, pipeline and GUI contracts unchanged. Explicit accepted context, positive captured evidence and separate analyst assessment required. D01 uses fresh redacted detector evidence, not credential verification.
+- Twelve labelled synthetic decision controls agreed with expected results; no representative accuracy or real vulnerability discovery claim. Implementation and review by ChatGPT, not independently reviewed by another author. No automatic policy inference, active requests or GUI integration.
+- Next: PHASE 16.4 Business Logic Findings, then guided verification and usable findings workflow. Preserve privacy and evidence requirements; do not promote stateful candidates without established policy and impact.
+
+See docs/PHASE_16_3_AUTHORIZATION_DATA_EXPOSURE_SCOPE.md and docs/reports/PHASE_16_3_AUTHORIZATION_DATA_EXPOSURE.md. Older pending markers are historical.
