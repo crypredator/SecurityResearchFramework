@@ -260,3 +260,7 @@ User authorized publication after technical acceptance on 2026-12-07. Parent pub
 - Next: PHASE 16.2 local result and evidence views, then explicit advanced profile workflow. No automatic profile inference or temporal rule expansion. Manual visual/accessibility review, field accuracy and packaging remain pending.
 
 See [PHASE 16.1 report](docs/reports/PHASE_16_1_DESKTOP_GUI.md). Earlier GUI-not-implemented statements are historical.
+
+## 2026-12-07 - PHASE 16.2 Evidence Decision release
+
+User authorized publication on 2026-12-07. Published parent a033dba497263e5b29e710b1304211bfecec6e7d. Final technical verification: 1349 pytest passed (17.88 s), including 46 new tests; Ruff, scoped format, compileall, pip check and diff check passed. The first synthetic I01 owner-only GET slice supports conditional evidence_satisfied, refuted and inconclusive decisions, and explicit analyst confirmation with one stable finding identity. Separate owner document provenance and four observed facts support an inferred claim. Complete fresh single-capture cases only; HTTP 200, exact locators and positive privacy coverage required. No arbitrary HAR vulnerability verdicts, real-world precision/recall, active requests or GUI integration. See docs/reports/PHASE_16_2_EVIDENCE_DECISION.md. Next: PHASE 16.3 authorization/data exposure, incrementally scoped, with reusable context and class-specific evidence gates. Prior pending statements are historical. The commit containing this record is intended for main, subject to remote verification.

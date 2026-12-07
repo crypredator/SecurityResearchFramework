@@ -1,0 +1,23 @@
+# PHASE 16.2 - Evidence Correlation and Security Decision Foundation
+
+Date: 2026-12-07. Published parent baseline: a033dba497263e5b29e710b1304211bfecec6e7d. Local technical acceptance passed; publication authorized. This review is not author-independent for the reviewer-authored corrections.
+
+## Implementation and review
+
+Codex added the typed AcceptedContext, OwnerDocument, AssessmentInput and DecisionResult, and public evaluate_owner_only_read / assess_owner_only_read APIs. It did not run tests or verification. The first I01 slice is offline, one declared owner-only GET in a controlled synthetic application, exact origin/path without query, one tenant and two distinct top-level response JSON members. Authority is explicitly accepted and digest-bound to the context document; digest proves integrity/identity, not authenticity. The positive decision is conditional on that accepted context. No automatic inference of identity, policy, ownership or authorization from JWT, headers or IDs.
+
+Initial runtime smoke verified evidence_satisfied and separate analyst assessment. Review corrected three semantic/architectural issues: the combined equality assertion had been recorded as Observed rather than derived, the confirmed decision appended a second finding for the same allegation, and the baseline preflight did not meter pre-existing derived semantic collections. The corrected engine records four separate direct observations and an inferred conditional claim, preserves a single stable finding identity across potential and confirmed immutable cases, and restricts this initial implementation to a fresh single-blob/single-receipt case with no prior semantic entities. It requires HTTP 200 specifically (not other 2xx), positive complete privacy coverage, exact typed resource and protected state comparisons and an explicitly accepted fixture context. The source ImportResult is unchanged.
+
+## Verification
+
+46 new targeted tests passed in 0.57 s; final full regression 1349 passed in 17.88 s (all 1303 baseline tests retained). Ruff check, scoped format, compileall, pip check and git diff check passed. The previous full-format exceptions in unrelated HAR files were not rechecked. The CRLF normalization warnings are not failures.
+
+The positive fixture materializes four evidence records, four direct observations, one inferred claim, one potential finding and a separate owner document receipt/blob. Explicit assessment re-evaluates the source, checks claim and evidence IDs, and creates one confirmed finding and one assessment with the same finding identity. Both derived cases pass Core validation. Repeat evaluation and reimport with the same registration identity are stable. The authorized-owner control is refuted only for its selected allegation. Missing/mismatched policy evidence, subject/tenant/origin/resource/message/receipt binding, unknown or present delegation, wrong/missing body, malformed or duplicate JSON, HTTP 403/206, privacy-blocked field, over-limit input, previous semantic entities, invalid configuration and forged/mismatched assessment abstain. Network sockets and DNS are forbidden in the positive test. Safe serialization excludes the native case, identifiers and values.
+
+One intermediate privacy test failed before entering the engine because the existing lifecycle fixture rejects unsafe vocabulary. The reviewer replaced that fixture with an actual synthetic HAR import and a direct coverage mapping; the test then verified coverage_missing. No weakening of existing privacy contracts.
+
+## Limitations and product implications
+
+This is a narrow synthetic policy-verification slice, not autonomous bug discovery on arbitrary HARs. It does not retrieve hidden data, infer policy/ownership, verify credentials, handle arbitrary protected field types or perform network requests. PrivacyPolicy allow is not authorization. A fresh complete capture and explicitly accepted owner document are required. The scope does not support prior derived entities, multi-capture decisions, or partial input. No actual application vulnerability was discovered in this phase; no representative precision/recall, false positive rate or time-saving measurement is established. Tests cover labelled cases and repeated controls, not a population benchmark. GUI and CLI integration are not implemented. No new dependencies, Core, HAR, analyzer, pipeline or GUI changes. No active verification, temporal promotion or scanning.
+
+Next: scope additional authorization/data-exposure decision rules (I02/I03/D01) and guided local context handling. Avoid proliferating disconnected rules without a usable evidence workflow and practical labelled benchmark.
