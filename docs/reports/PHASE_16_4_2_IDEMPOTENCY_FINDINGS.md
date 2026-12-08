@@ -1,0 +1,39 @@
+# PHASE 16.4.2 - Idempotency Findings
+
+Date: 2026-12-08. Published parent: 6b7932c3d5e32d156eafc8018ba59d4918468c02. Includes the preceding uncommitted, locally accepted PHASE 16.4.1. Local technical acceptance passed. Implementation and review by ChatGPT through Commander, without Codex; not author-independent.
+
+## Implemented subset
+
+New srf.engines.idempotency_decision module and public AttestedRecord, IdempotencyDocument, IdempotencyAssessment, IdempotencyDecision, idempotency_fixture_profile_id, evaluate_idempotency_records and assess_idempotency_records APIs. The original Core, HTTP importer, stateful analyzers, pipelines and previous decision APIs remain unchanged. No new dependencies.
+
+A deliberately closed synthetic schema supports exactly two complete captured PATCH/HTTP 200 exchanges in a fresh single-blob/single-receipt case, with exact tenant_item orders route, origin, tenant and resource. The two records are capture order, not a claim about chronological order. The policy requires one effect per key/window and declared complete retry fields. A fixed versioned native profile uses the quantity request field, explicit attempt/echo, relative server window and clock fields, 1000 ms TTL, zero declared uncertainty, terminal completed status, authoritative/canonical true, reversed false, and complete matching effect counts of 1 or 2. Exact fixed top-level member and header ordinals are required. No arbitrary schema, user-supplied native profile, result, candidate or proof is accepted.
+
+An independent fixture final-record registry document must be explicitly accepted and digest-bound to the case, capture receipt/blob, profile semantic identity, both canonical request/response/occurrence identities, policy version, scope, window, clock, quantity, admission ticks and both attempt/effect records. Acceptance attests independent authority and semantics, not authenticated origin or actual backend truth. The key is checked only by the existing native analyzer; the new layer does not resolve or emit its value. Registry values are compared to 16 non-key operands per member through a separate bounded resolver after fresh positive native coverage. Both complete-count guards must be true and both counts must equal the attested number of distinct records.
+
+## Fresh native proof and partial exception
+
+Re-run analyze_idempotency once per evaluation with one closed validated profile and 34 exact requests. Require the exact profile, manifest and source bindings, one evaluation, one group, one two-member window proof, 34 positive coverage records, 108 native evidence references, no exhaustion, suppression, skipped profile or unresolved result. Verify all 34 role bindings, selectors, coverage flags, evidence identities and ordered window/candidate identities. Require the native same-canonical-effect consistency or different-final-effects candidate, as appropriate; no contradictory references.
+
+The existing native Stage C membership gate admits the isolated legacy business unknown_interval and dependent workflow partial case before publishing a proof. Its public result reports upstream_partial, not the detailed dependency diagnostic. This wrapper accepts only the exact corresponding manifest/status/diagnostic shape with complete import/sensitive/coverage, all operands resolved and the full positive proof; it relies on the fresh native membership gate to establish that narrow exception. It does not accept a generic partial result or grant G0 clock-domain provenance. All other partial/failed or incomplete proof shapes abstain. No changes to native analyzer semantics, temporal gate or budgets. The extra bounded resolver work is separate from the native reservation; no global CPU/RSS bound is claimed.
+
+## Core materialization
+
+Positive evaluation yields 41 source-bound Evidence records (34 operand references, six method/route/status references and one independent context occurrence), 41 separate direct Observations, one inferred conditional Claim and one Potential Finding in a new immutable ResearchCase. Separate explicit AnalystAssessment must re-evaluate the current owned input and bind the exact claim, all 41 evidence IDs, policy version and rule-specific impact; it returns one Confirmed Vulnerability with the same stable identity. Original import and potential case remain unchanged. Safe result serialization includes only fixed rule/status/diagnostic; native case and claim ID stay local. Refutation applies only to the selected attested allegation.
+
+## Technical verification
+
+93 targeted tests passed in 5.67 s. Full regression: 1602 passed in 25.45 s, all 1509 preceding tests retained. Ruff check, scoped Ruff format (7 files), compileall, pip check and git diff check passed. Repository-wide format was not rechecked due to previously recorded unrelated formatting drift.
+
+Initial smoke: two distinct attested records produced evidence_satisfied with 41 evidence/observation records and one potential finding; one repeated record produced refuted. Two initial targeted cases failed before reaching product code because the test helper reused the count argument; the helper was corrected. Two additional tests verified that a fresh native candidate may still exist with a larger complete count or incomplete count guards, but the new decision layer returns record_context_mismatch/inconclusive. No previous analyzer contract was weakened.
+
+Tests include offline socket/DNS denial, no key resolution in the new layer, exact independent scope/record/context/profile binding, changed retry fields/key/window/clock, incomplete or contradictory effect guards, invalid source/authority/digest, over-limit/partial/multi-exchange inputs outside this subset, native proof tampering and suppressed evidence, malformed/duplicate request or response JSON, explicit assessment binding, stable reimport, immutable case and safe serialization. All traffic and context are synthetic. Offline socket/DNS test is not a system-wide network isolation proof.
+
+## Limits and next step
+
+No active requests or automatic discovery. This is a fixed fixture-specific offline decision under explicitly accepted authority, not proof of actual backend execution, a duplicate charge, financial loss, or a real-world vulnerability. No general idempotency coverage, broader capture groups, arbitrary TTLs or schemas, GUI/CLI integration, cross-case finding aggregation, or representative precision/recall. No Race/TOCTOU/Stale State promotion; existing G0 gate unchanged.
+
+Next: PHASE 16.4.3 non-temporal Conflicting State Transition Findings, subject to independently established projection/effect semantics. Then guided evidence/context workflow, not indefinite proliferation of disconnected fixture rules. PHASE 16.4.1 and 16.4.2 remain local and uncommitted; publication pending user approval of an accepted changeset.
+
+## 2026-12-08 - PHASE 16.4.1 and 16.4.2 release
+
+User authorized publication of the two locally accepted slices. Parent main 6b7932c3d5e32d156eafc8018ba59d4918468c02 verified before staging. Final combined verification: 1602 pytest passed in 25.45 s (150 new tests across the two slices), Ruff/scoped format, compileall, pip check and diff check passed. RequiredRelationship and Idempotency Findings now provide narrowly scoped synthetic offline policy decisions, exact source binding and explicit analyst assessment. No backend execution, financial loss, real-world accuracy, general schema coverage or active verification claim. No new dependencies or changes to existing analyzer semantics. Implementation and review not author-independent. The commit containing this record is intended for main, subject to remote verification. Earlier pending-publication statements are historical. Next: PHASE 16.4.3 non-temporal Conflicting State Transition Findings; preserve the G0 clock provenance gate.

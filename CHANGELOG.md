@@ -275,3 +275,7 @@ User authorized publication on 2026-12-07. Parent published main: 68ddb2480ec6d3
 - Next: PHASE 16.4 Business Logic Findings, then guided verification and usable findings workflow. Preserve privacy and evidence requirements; do not promote stateful candidates without established policy and impact.
 
 See docs/PHASE_16_3_AUTHORIZATION_DATA_EXPOSURE_SCOPE.md and docs/reports/PHASE_16_3_AUTHORIZATION_DATA_EXPOSURE.md. Older pending markers are historical.
+
+## 2026-12-08 - PHASE 16.4.1 and 16.4.2 release
+
+User authorized publication of the two locally accepted slices. Parent main 6b7932c3d5e32d156eafc8018ba59d4918468c02 verified before staging. Final combined verification: 1602 pytest passed in 25.45 s (150 new tests across the two slices), Ruff/scoped format, compileall, pip check and diff check passed. RequiredRelationship and Idempotency Findings now provide narrowly scoped synthetic offline policy decisions, exact source binding and explicit analyst assessment. No backend execution, financial loss, real-world accuracy, general schema coverage or active verification claim. No new dependencies or changes to existing analyzer semantics. Implementation and review not author-independent. The commit containing this record is intended for main, subject to remote verification. Earlier pending-publication statements are historical. Next: PHASE 16.4.3 non-temporal Conflicting State Transition Findings; preserve the G0 clock provenance gate.
