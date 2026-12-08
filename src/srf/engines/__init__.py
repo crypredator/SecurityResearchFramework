@@ -8,6 +8,15 @@ from ._decision_models import (
     RoleReadDocument,
     SecretReadDocument,
 )
+from .conflict_decision import (
+    AttestedProjection,
+    ConflictAssessment,
+    ConflictDecision,
+    ConflictDocument,
+    assess_conflicting_projections,
+    conflict_fixture_profile_id,
+    evaluate_conflicting_projections,
+)
 from .evidence_decision import (
     assess_owner_only_read,
     assess_privileged_read,
@@ -17,6 +26,16 @@ from .evidence_decision import (
     evaluate_privileged_read,
     evaluate_protected_field_read,
     evaluate_restricted_credential_read,
+)
+from .guided_verification import (
+    GuidedCatalog,
+    GuidedResult,
+    RuleOption,
+    VerificationPlan,
+    assess_guided,
+    evaluate_guided,
+    list_verification_options,
+    prepare_verification,
 )
 from .idempotency_decision import (
     AttestedRecord,
@@ -36,6 +55,21 @@ from .invariant_decision import (
 )
 
 __all__ = [
+    "GuidedCatalog",
+    "GuidedResult",
+    "RuleOption",
+    "VerificationPlan",
+    "assess_guided",
+    "evaluate_guided",
+    "list_verification_options",
+    "prepare_verification",
+    "AttestedProjection",
+    "ConflictAssessment",
+    "ConflictDecision",
+    "ConflictDocument",
+    "assess_conflicting_projections",
+    "conflict_fixture_profile_id",
+    "evaluate_conflicting_projections",
     "AttestedRecord",
     "IdempotencyAssessment",
     "IdempotencyDecision",
