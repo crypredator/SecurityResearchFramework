@@ -162,7 +162,8 @@ def test_application_window_and_dashboard_smoke():
         app.show("Endpoints")
         root.update_idletasks()
         assert any(
-            isinstance(widget, ttk.Label) and widget.cget("text") == "Not implemented"
+            isinstance(widget, ttk.Label)
+            and widget.cget("text") == "Import local HAR first."
             for widget in app.body.winfo_children()
         )
         app.path = str(HAR.resolve())

@@ -1,0 +1,19 @@
+# PHASE 16.6.1 - Guided Findings Workspace
+
+Date: 2026-12-08. Published parent 8a9fdaf5b17cb8b9a8ab88be1456ce5db1bdb4bb. PHASE 16.4.3 and 16.5 published and remote main verified. Local first GUI slice accepted; overall PHASE 16.6 not complete. Implementation and review by ChatGPT through Commander, not author-independent. Codex not used.
+
+## Implementation
+
+Added src/srf/gui/verification_controller.py and verification_workspace.py, connected Findings navigation to the existing app. Single imported session, seven rule dispatches through Guided Verification, shape-only suggestions, safe exchange list (position/method/status), incomplete local context draft, bounded local JSON load and editor, explicit SHA-256 acceptance, fixed diagnostics, current claim and evidence selector view, explicit typed analyst assessment and rule-specific impact. The original Core, analyzer, importer, pipeline and decision APIs were unchanged. No new dependencies.
+
+A background job runs one catalog/plan/evaluation/assessment; main thread polls. Duplicate jobs and overlapping import/navigation blocked. Current workspace retained across same-session navigation; new import/close invalidates it. Context changes, selection changes and replacement document reset the current assessment/verdict; old confirmations are not copied. The editor keeps user-supplied context private to the local workspace; it is not sanitized. The evidence view contains selectors and local source identities, not raw request/response values. Loaded UTF-8 bytes retained if unchanged; edited text becomes a new document requiring acceptance. Local files limited to 16 KiB, reuse the existing path gate. File selection and bounded local context read remain on the main thread.
+
+## Verification
+
+22 new tests passed in 2.10 s. Final full regression 1770 passed in 26.86 s, all 1748 prior tests retained. Ruff check, scoped Ruff format (9 files), compileall, pip check and git diff check passed. Repository-wide format not rechecked due to previously recorded unrelated drift. CRLF warnings are normalization notices. Initial formatting/import issues corrected. Three initial fixture failures were due to double-escaped byte literals (NUL, invalid UTF-8 and CRLF); corrected tests and the analogous NUL check in the context controller. Final tests passed.
+
+Tests exercise all seven rules through the controller, explicit accept/assess, invalidation of context/selection, duplicate job/late result discard, safe errors, file size and UTF-8/NUL controls, original file-byte preservation, UNC rejection before path inspection, actual Tk workspace from draft through confirmation, navigation retention, editing invalidation, new import reset, visible 960x640 window with accessible editor/evidence/confirmation controls, and actual local synthetic HAR import through the desktop app to a potential finding. The seven-rule tests deny socket/DNS calls. This is not a system-wide isolation guarantee. No real target traffic used.
+
+## Limits
+
+First GUI slice only: one current finding rather than an accumulated multi-finding dashboard, no filters or persisted history, no raw HTTP viewer, no automatic policy discovery, no generalized business schema, no multi-HAR merge, no automatic evidence collection and no network executor. Explicit accepted independent synthetic context and declared member ordinals remain required. No manual visual screenshot review or representative real-world detection accuracy/effort measurements. Native context and source IDs are local, not safe to export. Background work cannot be forcibly cancelled; close discards results. Next: 16.6.2 in-memory finding collection, exact context/source binding, filters, deduplication and stale lifecycle, then reporting and benchmark. No commit/push for 16.6.1 in this turn.

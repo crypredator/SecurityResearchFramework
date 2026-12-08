@@ -2,6 +2,7 @@ import argparse
 import json
 import os
 from collections.abc import Sequence
+from datetime import datetime, timedelta, timezone
 from importlib.metadata import version
 from pathlib import Path
 
@@ -28,6 +29,19 @@ def _parser() -> argparse.ArgumentParser:
     analyze = http_commands.add_parser("analyze", help="Run offline baseline analysis")
     for command in (inventory, analyze):
         _har_arguments(command)
+    knowledge = commands.add_parser("knowledge", help="Offline public KEV catalog")
+    sub = knowledge.add_subparsers(dest="knowledge_command")
+    for action in ("create", "import", "status", "lookup"):
+        item = sub.add_parser(action)
+        item.add_argument("database", type=Path, help="Trusted local SQLite path")
+        if action == "import":
+            item.add_argument("feed", type=Path, help="Local public CISA KEV JSON")
+            item.add_argument("--expected-digest")
+        elif action == "status":
+            item.add_argument("--max-age-days", type=int, required=True)
+        elif action == "lookup":
+            item.add_argument("cve")
+            item.add_argument("--digest")
     return parser
 
 
@@ -79,12 +93,59 @@ def _input_failure(code: str) -> int:
     return 2
 
 
+def _knowledge(args) -> int:
+    from srf.knowledge import CatalogError, PersistentAdvisoryCatalog, kev
+
+    action = args.knowledge_command
+    if _is_network_path(args.database) or (
+        action == "import" and _is_network_path(args.feed)
+    ):
+        return _input_failure("network_path_not_allowed")
+    if action == "status" and not 0 <= args.max_age_days <= 36500:
+        return _input_failure("invalid_freshness_policy")
+    try:
+        with PersistentAdvisoryCatalog(
+            args.database, create=action == "create"
+        ) as catalog:
+            if action == "import":
+                snap = catalog.import_file(
+                    args.feed, expected_digest=args.expected_digest
+                )
+                result = {"snapshot": snap.model_dump(mode="json")}
+            elif action == "lookup":
+                item = catalog.lookup(args.cve, digest=args.digest)
+                result = {
+                    "entry": item.model_dump(mode="json") if item else None,
+                    "applicability": "not_assessed",
+                }
+            else:
+                history = catalog.snapshots()
+                result = {
+                    "snapshots": [s.model_dump(mode="json") for s in history],
+                    "remaining_slots": kev.MAX_SNAPSHOTS - len(history),
+                }
+                if action == "status":
+                    result["freshness"] = catalog.freshness(
+                        now=datetime.now(timezone.utc),
+                        max_age=timedelta(days=args.max_age_days),
+                    )
+            print(json.dumps({"status": "complete", **result}, indent=2))
+    except CatalogError as exc:
+        return _input_failure(str(exc))
+    return 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = _parser()
     args = parser.parse_args(argv)
     if args.command is None:
         parser.print_help()
         return 0
+    if args.command == "knowledge":
+        if args.knowledge_command is None:
+            parser.print_help()
+            return 0
+        return _knowledge(args)
     if args.command == "http" and args.http_command is None:
         parser.print_help()
         return 0

@@ -5,6 +5,9 @@ from tkinter import filedialog, ttk
 from srf.integrations.http.models import DEFAULT_HAR_MIB, MAX_HAR_MIB
 
 from .controller import AnalysisController
+from .research_views import SECTIONS as RESEARCH_SECTIONS
+from .research_views import research_view
+from .verification_workspace import VerificationWorkspace
 from .views import dashboard
 
 SECTIONS = (
@@ -17,6 +20,7 @@ SECTIONS = (
     "Business Logic",
     "Workflows",
     "Candidates",
+    "Findings",
     "Profiles",
 )
 
@@ -31,6 +35,36 @@ def _theme(root):
     style.map("TButton", background=[("active", "#344859")])
     style.configure("TEntry", fieldbackground=surface, foreground=ink)
     style.configure("TSpinbox", fieldbackground=surface, foreground=ink)
+    style.configure(
+        "Treeview",
+        background=surface,
+        fieldbackground=surface,
+        foreground=ink,
+        rowheight=24,
+    )
+    style.map(
+        "Treeview",
+        background=[("selected", "#476681")],
+        foreground=[("selected", "#ffffff")],
+    )
+    style.configure("Treeview.Heading", background=bg, foreground=ink)
+    style.configure("TNotebook", background=bg)
+    style.configure("TNotebook.Tab", background=surface, foreground=ink)
+    style.map(
+        "TNotebook.Tab",
+        background=[("selected", "#344859")],
+        foreground=[("selected", "#ffffff")],
+    )
+    style.configure("TCombobox", fieldbackground=surface, foreground=ink)
+    style.map(
+        "TCombobox",
+        fieldbackground=[("readonly", surface)],
+        foreground=[("readonly", ink)],
+        selectbackground=[("readonly", surface)],
+        selectforeground=[("readonly", ink)],
+    )
+    root.option_add("*TCombobox*Listbox.background", surface)
+    root.option_add("*TCombobox*Listbox.foreground", ink)
     style.configure("Title.TLabel", font=("Segoe UI", 19, "bold"))
     style.configure("Value.TLabel", foreground=accent)
     style.configure("Horizontal.TProgressbar", background=accent, troughcolor=surface)
@@ -41,6 +75,7 @@ class Application:
         self.root = root
         self.controller = AnalysisController()
         self.callback = None
+        self.workspace = None
         self.path = ""
         self.filename = tk.StringVar(value="No file selected")
         self.case = tk.StringVar(value="local-import")
@@ -71,9 +106,14 @@ class Application:
         self.show("Dashboard")
 
     def show(self, section):
+        if self.workspace is not None and self.workspace.busy:
+            return
         self.section = section
         for child in self.body.winfo_children():
-            child.destroy()
+            if child is self.workspace:
+                child.pack_forget()
+            else:
+                child.destroy()
         ttk.Label(self.body, text=section, style="Title.TLabel").pack(
             anchor="w", pady=(0, 12)
         )
@@ -81,8 +121,27 @@ class Application:
             dashboard(self.body, self.controller.session)
         elif section == "Import HAR":
             self.import_form()
+        elif section == "Findings":
+            if self.controller.session is None or self.controller.busy:
+                ttk.Label(
+                    self.body, text="Import a complete local capture first."
+                ).pack(anchor="w")
+            else:
+                if self.workspace is None:
+                    self.workspace = VerificationWorkspace(
+                        self.body, self.controller.session.imported
+                    )
+                self.workspace.pack(fill="both", expand=True)
+        elif section in RESEARCH_SECTIONS:
+            research_view(self.body, self.controller.session, section, self.open_guided)
         else:
             ttk.Label(self.body, text="Not implemented").pack(anchor="w")
+
+    def open_guided(self, positions):
+        self.show("Findings")
+        if self.workspace is not None:
+            self.workspace.positions.set(",".join(map(str, positions)))
+            self.workspace.tabs.select(self.workspace.context_tab)
 
     def import_form(self):
         state = "disabled" if self.controller.busy else "normal"
@@ -121,7 +180,13 @@ class Application:
             self.filename.set(Path(path).name)
 
     def start(self):
+        if self.workspace is not None and self.workspace.busy:
+            return
         if self.controller.start(self.path, self.case.get(), self.budget.get()):
+            if self.workspace is not None:
+                self.workspace.close()
+                self.workspace.destroy()
+                self.workspace = None
             self.status.set("Importing")
             self.progress.pack(side="right")
             self.progress.start()
@@ -148,6 +213,8 @@ class Application:
             self.show("Import HAR")
 
     def close(self):
+        if self.workspace is not None:
+            self.workspace.close()
         self.controller.close()
         if self.callback is not None:
             self.root.after_cancel(self.callback)
