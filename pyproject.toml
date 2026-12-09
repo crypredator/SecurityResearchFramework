@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Local Security Research Framework"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
-dependencies = ["httpx", "pydantic", "PyYAML", "rich"]
+dependencies = ["httpx", "pydantic", "PyYAML", "rich", "packaging>=24.2,<27"]
 
 [project.optional-dependencies]
 dev = ["pytest", "pytest-cov", "ruff", "cryptography>=44,<50"]
