@@ -20,6 +20,13 @@ from .cpe_tree_engine import Inventory as CpeInventory
 from .cpe_tree_engine import Scheme as CpeVersionScheme
 from .kev import AdvisoryCatalog, CatalogError, KevEntry, Snapshot
 from .persistent import PersistentAdvisoryCatalog
+from .rule_registry import (
+    RuleDescriptor,
+    RuleRecord,
+    RuleRegistry,
+    RuleRegistryError,
+    descriptor_digest,
+)
 from .structured import (
     Advisory,
     AdvisoryError,
@@ -51,11 +58,16 @@ __all__ = [
     "Outcome",
     "PersistentAdvisoryCatalog",
     "Reason",
+    "RuleDescriptor",
+    "RuleRecord",
+    "RuleRegistry",
+    "RuleRegistryError",
     "Snapshot",
     "SoftwareIdentity",
     "SourceIssue",
     "SourceKind",
     "compare_cpe_names",
+    "descriptor_digest",
     "evaluate",
     "evaluate_advisory_cpe",
     "parse_cpe_name",
