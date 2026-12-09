@@ -123,8 +123,12 @@ Synthetic tests must cover:
 
 ## Acceptance and release
 
-- Codex supplies implementation and focused synthetic tests; ChatGPT independently reviews the diff and adds adversarial tests.
+- Codex supplies only the assigned algorithm implementation. ChatGPT writes and runs all synthetic tests, independently reviews the algorithm, integrates source parsers/models and owns release acceptance.
 - Require at least 95% line coverage for the new CPE evaluator module, full Ruff/format/compileall/pip check and full pytest.
 - Test against public CVE/NVD examples as source-compatibility fixtures only; do not call the result a target finding.
 - Update the Phase 16.7.3 parser so supported `cpeApplicability` trees are normalized, not silently discarded. Unsupported `configurations` fields remain restricted until explicitly parsed.
 - Record all unsupported cases and source limitations. Commit/push only after exact allowlist and secret scan; no HAR, DB, raw advisories or credentials in Git.
+
+## Implementation sequence
+
+16.7.4A: isolated CPE formatted-string parser and NIST attribute/name relation algorithm in cpe_names.py; ChatGPT tests and reviews it before integration. 16.7.4B: version-range and three-valued tree evaluation algorithms, then source normalization and Advisory integration by ChatGPT. The first slice alone is not a complete CPE Applicability Engine. Keep existing product-only abstention until the second slice is verified.
