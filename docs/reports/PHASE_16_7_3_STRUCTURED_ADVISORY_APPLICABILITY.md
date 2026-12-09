@@ -1,7 +1,7 @@
 # PHASE 16.7.3 — Structured advisory parsing and applicability
 
 Date: 2026-12-09
-Status: local technical acceptance; publication pending.
+Status: published to GitHub main; local and remote SHA verified.
 
 ## Implementation
 

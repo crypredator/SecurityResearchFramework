@@ -1,6 +1,6 @@
 # PHASE 16.7.3 — Structured advisory records and conservative package applicability
 
-Status: local technical acceptance; publication pending.
+Status: published to GitHub main; local and remote SHA verified.
 Date: 2026-12-09.
 
 ## Objective and ownership
