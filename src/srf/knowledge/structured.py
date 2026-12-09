@@ -15,6 +15,8 @@ from pydantic import Field, StringConstraints
 
 from srf.core.models import Digest, DomainModel
 
+from .cpe_sources import CpeSourceSet, normalize_cve_sources
+
 MAX_BYTES = 8 << 20
 MAX_ENTRIES = MAX_RULES = 256
 MAX_CWES = 128
@@ -106,6 +108,7 @@ class Reason(StrEnum):
     VERSION_RULE = "VERSION_RULE"
     DEFAULT_STATUS = "DEFAULT_STATUS"
     OUTSIDE_RANGE = "OUTSIDE_RANGE"
+    CPE_CONTEXT_REQUIRED = "CPE_CONTEXT_REQUIRED"
 
 
 class SoftwareIdentity(DomainModel):
@@ -174,6 +177,7 @@ class Advisory(DomainModel):
     source_authenticated: Literal[False] = False
     cwes: Annotated[tuple[Token, ...], Field(max_length=128)]
     products: Annotated[tuple[Product, ...], Field(max_length=256)]
+    cpe_sources: CpeSourceSet | None = None
 
 
 class Applicability(DomainModel):
@@ -470,6 +474,7 @@ def _cve(obj, digest):
                 _check(len(cwes) <= MAX_CWES, "input_limit")
     entries = _array(cna.get("affected", []), MAX_ENTRIES)
     _check(state != "published" or entries)
+    cpe_sources = normalize_cve_sources(obj, digest)
     return Advisory(
         source="cve",
         record_id=cve,
@@ -479,6 +484,7 @@ def _cve(obj, digest):
         updated_at=_optional(meta, "dateUpdated", _timestamp),
         digest=digest,
         cwes=tuple(sorted(set(cwes))),
+        cpe_sources=cpe_sources if cpe_sources.sources else None,
         products=tuple(
             product.model_copy(update={"restricted": True})
             if has_external_applicability
@@ -797,6 +803,8 @@ def evaluate(
     eligible = "published" if advisory.source == "cve" else "reviewed"
     if advisory.state != eligible:
         return answer(Outcome.UNKNOWN, Reason.SOURCE_STATE)
+    if advisory.cpe_sources is not None and advisory.cpe_sources.sources:
+        return answer(Outcome.UNKNOWN, Reason.CPE_CONTEXT_REQUIRED)
     if not isinstance(identity, SoftwareIdentity):
         return answer(Outcome.UNKNOWN, Reason.INSUFFICIENT_IDENTITY)
     if identity.cpe is not None:

@@ -132,3 +132,8 @@ Synthetic tests must cover:
 ## Implementation sequence
 
 16.7.4A: isolated CPE formatted-string parser and NIST attribute/name relation algorithm in cpe_names.py; ChatGPT tests and reviews it before integration. 16.7.4B: version-range and three-valued tree evaluation algorithms, then source normalization and Advisory integration by ChatGPT. The first slice alone is not a complete CPE Applicability Engine. Keep existing product-only abstention until the second slice is verified.
+
+
+## 16.7.4B implementation clarification
+
+The equivalent implementation is split into cpe_tree_engine.py (Codex algorithm) and cpe_sources.py (ChatGPT integration). The public source-aware evaluation wrapper is evaluate_advisory_cpe; the tree evaluator remains evaluate_cpe_source. A ranged leaf without a non-disjoint candidate cannot establish its comparator, so it remains UNKNOWN even in a complete inventory. This intentional conservative restriction prevents negation of unvalidated ranges from becoming positive evidence. Inventory must describe one coherent environment, not unrelated hosts. NVD API responses containing unimplemented additional affected data abstain rather than merge that field with configurations. Positive real NVD compatibility is an outstanding acceptance gate; synthetic NVD and public CVE example compatibility are verified.

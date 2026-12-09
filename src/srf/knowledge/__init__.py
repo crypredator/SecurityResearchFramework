@@ -4,6 +4,20 @@ from .cpe_names import CpeNameError
 from .cpe_names import Relation as CpeRelation
 from .cpe_names import compare_names as compare_cpe_names
 from .cpe_names import parse_name as parse_cpe_name
+from .cpe_sources import (
+    CpeEvaluation,
+    CpeSource,
+    CpeSourceSet,
+    SourceIssue,
+    SourceKind,
+    evaluate_advisory_cpe,
+    parse_cve_cpe_sources,
+    parse_nvd_cpe_sources,
+)
+from .cpe_tree_engine import Applicability as CpeApplicability
+from .cpe_tree_engine import Asset as CpeAsset
+from .cpe_tree_engine import Inventory as CpeInventory
+from .cpe_tree_engine import Scheme as CpeVersionScheme
 from .kev import AdvisoryCatalog, CatalogError, KevEntry, Snapshot
 from .persistent import PersistentAdvisoryCatalog
 from .structured import (
@@ -24,7 +38,14 @@ __all__ = [
     "AdvisoryError",
     "Applicability",
     "CatalogError",
+    "CpeApplicability",
+    "CpeAsset",
+    "CpeEvaluation",
+    "CpeInventory",
     "CpeNameError",
+    "CpeSource",
+    "CpeSourceSet",
+    "CpeVersionScheme",
     "CpeRelation",
     "KevEntry",
     "Outcome",
@@ -32,9 +53,14 @@ __all__ = [
     "Reason",
     "Snapshot",
     "SoftwareIdentity",
+    "SourceIssue",
+    "SourceKind",
     "compare_cpe_names",
     "evaluate",
+    "evaluate_advisory_cpe",
     "parse_cpe_name",
     "parse_cve",
+    "parse_cve_cpe_sources",
+    "parse_nvd_cpe_sources",
     "parse_ghsa",
 ]
