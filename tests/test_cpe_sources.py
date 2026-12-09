@@ -331,3 +331,72 @@ def test_normalization_and_evaluation_do_not_need_files_or_network(monkeypatch):
     advisory = parse_cve(payload)
     result = evaluate_advisory_cpe(advisory.cpe_sources.sources[0], INVENTORY)
     assert result.status is CpeApplicability.APPLICABLE
+
+
+@pytest.mark.parametrize("affected_status", ["affected", "unaffected", "unknown"])
+def test_nvd_additional_affected_data_preserves_only_cpe_statement_proof(
+    affected_status,
+):
+    obj = nvd(configurations=tree(leaf(versionEndExcluding="2.0.0")))
+    obj["vulnerabilities"][0]["cve"]["affected"] = [
+        {
+            "source": "synthetic@example.invalid",
+            "affectedData": [
+                {
+                    "vendor": "example",
+                    "product": "widget",
+                    "versions": [{"version": "1.5.0", "status": affected_status}],
+                }
+            ],
+        }
+    ]
+    source = parse_nvd_cpe_sources(raw(obj), CVE).sources[0]
+    assert source.issue is None
+    assert source.additional_affected_present
+    result = evaluate_advisory_cpe(source, INVENTORY)
+    assert result.status is CpeApplicability.UNKNOWN
+    assert result.proof.status is CpeApplicability.APPLICABLE
+    assert result.proof.vulnerable_assets == (0,)
+    assert result.proof_scope == "CPE_STATEMENT_ONLY"
+    assert result.additional_affected_present
+    assert result.reasons[0] == "NVD_AFFECTED_NOT_EVALUATED"
+    assert "synthetic@example.invalid" not in source.model_dump_json()
+    assert "affectedData" not in source.model_dump_json()
+
+
+def test_nvd_affected_presence_does_not_override_source_state_or_unknown_fields():
+    obj = nvd(configurations=tree(leaf()), status="Modified")
+    cve = obj["vulnerabilities"][0]["cve"]
+    cve["affected"] = []
+    result = evaluate_advisory_cpe(
+        parse_nvd_cpe_sources(raw(obj), CVE).sources[0], INVENTORY
+    )
+    assert result.status is CpeApplicability.UNKNOWN
+    assert result.proof is None
+    assert "SOURCE_STATE" in result.reasons
+    cve["vulnStatus"] = "Analyzed"
+    cve["futureConstraint"] = True
+    result = evaluate_advisory_cpe(
+        parse_nvd_cpe_sources(raw(obj), CVE).sources[0], INVENTORY
+    )
+    assert result.proof is None
+    assert "UNKNOWN_SOURCE_FIELDS" in result.reasons
+
+
+@pytest.mark.parametrize(
+    "affected", [None, {}, [None], [{}], [{"source": "x", "affectedData": {}}]]
+)
+def test_malformed_nvd_affected_envelope_is_rejected(affected):
+    obj = nvd(configurations=tree(leaf()))
+    obj["vulnerabilities"][0]["cve"]["affected"] = affected
+    with pytest.raises(AdvisoryError):
+        parse_nvd_cpe_sources(raw(obj), CVE)
+
+
+def test_nvd_additional_affected_never_claims_definitive_absence():
+    obj = nvd(configurations=tree(leaf()))
+    obj["vulnerabilities"][0]["cve"]["affected"] = []
+    source = parse_nvd_cpe_sources(raw(obj), CVE).sources[0]
+    result = evaluate_advisory_cpe(source, CpeInventory((), True))
+    assert result.status is CpeApplicability.UNKNOWN
+    assert result.proof.status is CpeApplicability.NOT_APPLICABLE

@@ -39,6 +39,7 @@ class SourceIssue(StrEnum):
     NO_CONFIGURATION = "NO_CONFIGURATION"
     INVALID_TREE = "INVALID_SOURCE_TREE"
     UNKNOWN_FIELDS = "UNKNOWN_SOURCE_FIELDS"
+    AFFECTED_NOT_EVALUATED = "NVD_AFFECTED_NOT_EVALUATED"
 
 
 class CpeSource(DomainModel):
@@ -48,6 +49,7 @@ class CpeSource(DomainModel):
     source_index: Annotated[int, Field(ge=0, le=255)] = 0
     provider_org_id: UuidText | None = None
     issue: SourceIssue | None = None
+    additional_affected_present: bool = False
     configurations: Annotated[tuple[Configuration, ...], Field(max_length=64)] = ()
     source_authenticated: Literal[False] = False
 
@@ -68,6 +70,8 @@ class CpeEvaluation(DomainModel):
     status: Applicability
     reasons: tuple[str, ...]
     proof: Evaluation | None = None
+    additional_affected_present: bool = False
+    proof_scope: Literal["CPE_STATEMENT_ONLY"] = "CPE_STATEMENT_ONLY"
     advisory_match_only: Literal[True] = True
     source_authenticated: Literal[False] = False
 
@@ -303,6 +307,7 @@ def parse_nvd_cpe_sources(
             "metrics",
             "weaknesses",
             "configurations",
+            "affected",
             "vendorComments",
             "cveTags",
             "cisaExploitAdd",
@@ -310,6 +315,15 @@ def parse_nvd_cpe_sources(
             "cisaRequiredAction",
             "cisaVulnerabilityName",
         }
+        # The NVD API documents affected as separate provider product data.
+        # Do not interpret it as part of the CPE Boolean expression.
+        affected_present = "affected" in selected[0]
+        if affected_present:
+            entries = s._array(selected[0]["affected"], MAX_RECORDS)
+            for entry in entries:
+                s._check(type(entry) is dict)
+                s._check(type(entry.get("source")) is str)
+                s._array(entry.get("affectedData"), MAX_RECORDS)
         source = _source(
             SourceKind.NVD,
             cve_id,
@@ -319,6 +333,11 @@ def parse_nvd_cpe_sources(
             "configurations",
             eligible=selected[0].get("vulnStatus") == "Analyzed",
             unknown=bool(set(obj) - known_root or set(selected[0]) - known_record),
+        )
+        source = source.model_copy(
+            update={
+                "additional_affected_present": affected_present,
+            }
         )
         return CpeSourceSet(cve_id=cve_id, digest=digest, sources=(source,))
 
@@ -337,6 +356,10 @@ def evaluate_advisory_cpe(source: CpeSource, inventory: Inventory) -> CpeEvaluat
         )
         status = proof.status
         reasons = tuple(reason.value for reason in proof.reasons)
+    if source.additional_affected_present:
+        # Retain a diagnostic CPE-only proof, not an overall applicability claim.
+        status = Applicability.UNKNOWN
+        reasons = (SourceIssue.AFFECTED_NOT_EVALUATED.value, *reasons)
     return CpeEvaluation(
         kind=source.kind,
         cve_id=source.cve_id,
@@ -346,4 +369,5 @@ def evaluate_advisory_cpe(source: CpeSource, inventory: Inventory) -> CpeEvaluat
         status=status,
         reasons=reasons,
         proof=proof,
+        additional_affected_present=source.additional_affected_present,
     )
