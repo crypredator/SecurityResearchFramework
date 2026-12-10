@@ -1,23 +1,27 @@
 """In-memory session and single background job. No Tk dependencies."""
 
 import os
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from queue import Empty, SimpleQueue
 from stat import FILE_ATTRIBUTE_REPARSE_POINT
 from threading import Thread
 
 from srf.analyzers.advanced_pipeline import ResearchAnalysis, analyze_research
+from srf.analyzers.review_queue import ReviewQueue, build_review_queue
 from srf.cli import _is_network_path
 from srf.core.validation import ResearchCase
 from srf.integrations.http.har import import_artifact
 from srf.integrations.http.models import MAX_HAR_MIB, ImportOptions, ImportResult
+from srf.knowledge.scope_import import accept_import_scope
+from srf.knowledge.scope_models import ScopeManifest
 
 
 @dataclass(frozen=True, repr=False)
 class Session:
     imported: ImportResult
     research: ResearchAnalysis
+    review_queue: ReviewQueue | None = None
 
 
 @dataclass(frozen=True)
@@ -67,6 +71,20 @@ def _run(events, raw, case_id, budget):
     events.put(Event("Finished", session))
 
 
+def _run_review(events, session, manifest):
+    try:
+        acceptance = accept_import_scope(
+            manifest, session.imported, analyst_accepted=True
+        )
+        queue = build_review_queue(
+            session.imported, manifest=manifest, acceptance=acceptance
+        )
+    except Exception:
+        events.put(Event("Review failed. Check scope and import.", session))
+        return
+    events.put(Event("Review finished", replace(session, review_queue=queue)))
+
+
 class AnalysisController:
     def __init__(self):
         self.session = None
@@ -89,6 +107,28 @@ class AnalysisController:
             ).start()
         except RuntimeError:
             events.put(Event("Unable to start analysis."))
+        return True
+
+    def start_review(self, manifest, *, analyst_accepted):
+        if (
+            self.busy
+            or self._closed
+            or self.session is None
+            or type(manifest) is not ScopeManifest
+            or analyst_accepted is not True
+            or self.session.imported.status == "failed"
+        ):
+            return False
+        # A replacement attempt invalidates the previous queue, even on failure.
+        self.session = replace(self.session, review_queue=None)
+        events = SimpleQueue()
+        self._events = events
+        try:
+            Thread(
+                target=_run_review, args=(events, self.session, manifest), daemon=True
+            ).start()
+        except RuntimeError:
+            events.put(Event("Review failed. Unable to start.", self.session))
         return True
 
     def poll(self):

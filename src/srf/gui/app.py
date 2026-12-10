@@ -7,6 +7,7 @@ from srf.integrations.http.models import DEFAULT_HAR_MIB, MAX_HAR_MIB
 from .controller import AnalysisController
 from .research_views import SECTIONS as RESEARCH_SECTIONS
 from .research_views import research_view
+from .review_workspace import review_workspace
 from .verification_workspace import VerificationWorkspace
 from .views import dashboard
 
@@ -20,6 +21,7 @@ SECTIONS = (
     "Business Logic",
     "Workflows",
     "Candidates",
+    "Review Queue",
     "Findings",
     "Profiles",
 )
@@ -75,6 +77,7 @@ class Application:
         self.root = root
         self.controller = AnalysisController()
         self.callback = None
+        self.review_job = False
         self.workspace = None
         self.path = ""
         self.filename = tk.StringVar(value="No file selected")
@@ -121,6 +124,13 @@ class Application:
             dashboard(self.body, self.controller.session)
         elif section == "Import HAR":
             self.import_form()
+        elif section == "Review Queue":
+            review_workspace(
+                self.body,
+                self.controller.session,
+                self.controller.busy,
+                self.start_review,
+            )
         elif section == "Findings":
             if self.controller.session is None or self.controller.busy:
                 ttk.Label(
@@ -193,6 +203,17 @@ class Application:
             self.show("Import HAR")
             self.callback = self.root.after(70, self.poll)
 
+    def start_review(self, manifest):
+        if self.workspace is not None and self.workspace.busy:
+            return
+        if self.controller.start_review(manifest, analyst_accepted=True):
+            self.review_job = True
+            self.status.set("Preparing local review queue")
+            self.progress.pack(side="right")
+            self.progress.start()
+            self.show("Review Queue")
+            self.callback = self.root.after(70, self.poll)
+
     def poll(self):
         self.callback = None
         event = self.controller.poll()
@@ -203,6 +224,10 @@ class Application:
             return
         self.progress.stop()
         self.progress.pack_forget()
+        if self.review_job:
+            self.review_job = False
+            self.show("Review Queue")
+            return
         if self.controller.session:
             summary = self.controller.session.research.baseline.summary
             self.status.set(

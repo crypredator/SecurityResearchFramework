@@ -575,3 +575,22 @@ Next 16.9D.2 explicit local scope acceptance and session/controller/GUI
 integration; existing semantic provenance and source isolation limitations
 remain. See docs/specs/PHASE_16_9D1_REVIEW_QUEUE.md and
 docs/reports/PHASE_16_9D1_REVIEW_QUEUE_ACCEPTANCE.md.
+
+
+## 2026-12-10 - PHASE 16.9D.2 review workspace accepted locally
+
+ChatGPT implemented explicit ScopeManifest JSON submission, exact-text
+confirmation, current-import acceptance, single-worker review queue job,
+session reset and dedicated Review Queue GUI without Codex. Findings remain
+separate. Last completed scope digest and completeness/omissions visible.
+20 focused passed, 99/108 lines (92%); full regression 2696 passed,
+0 failed/skipped in 31.30 s. Tk smoke tests ran. Ruff, scoped format,
+compileall, pip check passed. No manual visual inspection, external reviewer,
+real HAR, target traffic, dependencies or detection benchmark.
+Manual manifest paste; no persistence or automatic authorization.
+Scope remains output filtering, not source isolation or semantic proof.
+Initial remote preflight failed DNS resolution of github.com; local changes
+accepted, publication must be verified before closing release. Next
+PHASE 16.10 Security Reasoning Engine after remote SHA verification.
+See docs/specs/PHASE_16_9D2_REVIEW_WORKSPACE.md and
+docs/reports/PHASE_16_9D2_REVIEW_WORKSPACE_ACCEPTANCE.md.
