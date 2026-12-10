@@ -371,3 +371,24 @@ finding promotion or GUI/pipeline enforcement. No real captures or target
 traffic. Next 16.9 passive hypothesis discovery; explicit semantic evidence
 adapter and GUI/pipeline enforcement remain separate open integration tasks.
 See docs/reports/PHASE_16_8F_PROVENANCE_ACCEPTANCE.md.
+
+
+## 2026-12-10 - PHASE 16.9A passive native signal catalog accepted
+
+ChatGPT implemented passive_catalog.py and public analyzer exports without
+Codex. Explicit accepted manifest/import scope is recomputed; existing native
+semantic, identity, sensitive, business and workflow outputs are projected as
+REVIEW_ONLY rows with native IDs and occurrence references. Missing/unresolved,
+out-of-manifest, truncated or over-limit reference sets are excluded with
+counts. Maximum 2000 rows, 256 projected references per row; omission visible.
+Stage status retained without full-capture metrics. 18 focused tests passed,
+101/101 lines covered; full regression 2568 passed, 0 failed, 0 skipped in
+29.78 s. Ruff, scoped format, compileall, pip check passed. No new dependencies
+or actual target traffic. Output filtering only; baseline still analyzes
+whole supplied capture locally. source_scope_isolated=false, no semantic
+evidence proof, authorization, finding, dispatch, new detection or ranking.
+GUI and semantic provenance integration remain open. Next PHASE 16.9B:
+hypothesis contract with reviewed rule applicability and missing/contradictory
+evidence; ChatGPT implements auxiliary components, Codex only the complex main
+algorithm if needed. See docs/specs/PHASE_16_9A_PASSIVE_SIGNAL_CATALOG.md and
+docs/reports/PHASE_16_9A_PASSIVE_CATALOG_ACCEPTANCE.md.

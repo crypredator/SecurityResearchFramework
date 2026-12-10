@@ -62,6 +62,7 @@ from .identity_authorization import (
     IdentityOptions,
     analyze_identity_authorization,
 )
+from .passive_catalog import PassiveCatalog, PassiveSignal, collect_passive_signals
 from .pipeline import (
     PipelineAnalysis,
     PipelineOptions,
@@ -122,6 +123,9 @@ __all__ = [
     "PipelineOptions",
     "PipelineSummary",
     "analyze_pipeline",
+    "PassiveCatalog",
+    "PassiveSignal",
+    "collect_passive_signals",
     "ConcurrencyAnalysis",
     "ConflictProfile",
     "analyze_concurrency",
