@@ -246,3 +246,22 @@ algorithm module absent, algorithm tests not run, do not merge to main
 until accepted. Codex High only review_discovery.py. ChatGPT owns all
 review, testing, integration and release. No detection benchmark or active
 target requests. See docs/reports/PHASE_16_9C2_DISCOVERY_PREPARATION.md.
+
+
+## 2026-12-10 - PHASE 16.9C.2 bounded passive review discovery accepted
+
+At the user's explicit request ChatGPT implemented the main bounded
+review_discovery.py algorithm directly without Codex. Exact nested model
+validation, signal identity verification, direct occurrence grouping,
+three review lead families, bounded anchors/related/leads and visible
+incompleteness. No transitive causation, rule applicability, semantic
+proof or findings. Added 17 independent test cases and public exports;
+optimized oversized pair anchor handling. Initial 33 focused tests passed;
+final 50 passed, 118/118 executable lines covered (100%). Full regression
+2668 passed, 0 failed, 0 skipped in 30.96 seconds. Ruff, scoped format,
+compileall, pip check and diff check passed. No target traffic, real
+captures, dependencies or Codex. No external reviewer, detection benchmark
+or GUI/pipeline integration. Next PHASE 16.9D prioritization and integration;
+retain semantic provenance and scope isolation limitations. See
+docs/specs/PHASE_16_9C2_REVIEW_DISCOVERY.md and
+docs/reports/PHASE_16_9C2_DISCOVERY_ACCEPTANCE.md.

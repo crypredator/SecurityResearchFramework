@@ -4,7 +4,6 @@ import socket
 import subprocess
 
 import pytest
-from srf.analyzers.review_discovery import discover_review_leads
 from test_discovery_context import prepare
 from test_semantic_response import entry, imported
 
@@ -15,6 +14,7 @@ from srf.analyzers.discovery_context import (
 )
 from srf.analyzers.hypothesis_models import HypothesisError
 from srf.analyzers.passive_catalog import PassiveCatalog, PassiveSignal
+from srf.analyzers.review_discovery import discover_review_leads
 from srf.analyzers.review_lead_models import questions_for, review_lead_id
 from srf.core.models import identity
 
@@ -297,3 +297,135 @@ def test_no_io_no_mutation(monkeypatch):
     monkeypatch.setattr("builtins.open", forbidden)
     assert discover_review_leads(ctx).leads
     assert ctx.model_dump() == before
+
+
+@pytest.mark.parametrize(
+    "kind",
+    [
+        "wrong_type",
+        "extra",
+        "list",
+        "long_label",
+        "object",
+        "scope_flag",
+        "acceptance_int",
+        "invalid_ref",
+        "count",
+        "stage",
+        "missing_fields",
+        "stage_limit",
+        "bool_counter",
+    ],
+)
+def test_nested_validation_boundary(kind):
+    ctx = fixture([("response_conflict", "not_available", (A,))])
+    cat = ctx.catalog
+    item = cat.items[0]
+    if kind == "wrong_type":
+        ctx = dict(ctx)
+    elif kind == "extra":
+        ctx = ctx.model_copy(update={"unexpected": "private-marker"})
+    elif kind == "list":
+        ctx = ctx.model_copy(update={"details": list(ctx.details)})
+    elif kind == "long_label":
+        ctx = ctx.model_copy(update={"schema_version": "x" * 65})
+    elif kind == "object":
+        ctx = ctx.model_copy(update={"schema_version": object()})
+    elif kind == "scope_flag":
+        ctx = ctx.model_copy(
+            update={"catalog": cat.model_copy(update={"dispatch_enabled": 0})}
+        )
+    elif kind == "acceptance_int":
+        ctx = ctx.model_copy(
+            update={
+                "catalog": cat.model_copy(
+                    update={
+                        "acceptance": cat.acceptance.model_copy(
+                            update={"analyst_accepted": 1}
+                        )
+                    }
+                )
+            }
+        )
+    elif kind == "invalid_ref":
+        ctx = ctx.model_copy(
+            update={
+                "catalog": cat.model_copy(
+                    update={
+                        "items": (item.model_copy(update={"occurrence_ids": ("bad",)}),)
+                    }
+                )
+            }
+        )
+    elif kind == "count":
+        ctx = ctx.model_copy(
+            update={"catalog": cat.model_copy(update={"scoped_exchanges": 0})}
+        )
+    elif kind == "stage":
+        bad = cat.stages[0].model_copy(update={"metrics": (object(),)})
+        ctx = ctx.model_copy(
+            update={"catalog": cat.model_copy(update={"stages": (bad,)})}
+        )
+    elif kind == "missing_fields":
+        ctx = DiscoveryContext.model_construct()
+    elif kind == "stage_limit":
+        ctx = ctx.model_copy(
+            update={"catalog": cat.model_copy(update={"stages": cat.stages * 2})}
+        )
+    else:
+        ctx = ctx.model_copy(
+            update={"catalog": cat.model_copy(update={"omitted_signals": True})}
+        )
+    with pytest.raises(HypothesisError, match="^invalid_discovery_context$") as exc:
+        discover_review_leads(ctx)
+    assert exc.value.__context__ is exc.value.__cause__ is None
+
+
+def test_overlarge_pair_does_not_consume_lead_cap(monkeypatch):
+    from srf.analyzers import review_discovery as rd
+
+    ctx = fixture(
+        [
+            ("response_conflict", "not_available", (A,)),
+            ("response_conflict", "not_available", (B,)),
+            ("state_transition_hint", "exporter_interval_ordering_candidate", (A, B)),
+        ]
+    )
+    monkeypatch.setattr(rd, "MAX_ANCHORS", 2)
+    monkeypatch.setattr(rd, "MAX_LEADS", 2)
+    result = discover_review_leads(ctx)
+    assert result.oversized_groups == 1
+    assert result.omitted_leads == 0
+    assert len(result.leads) == 2
+
+
+def test_missing_detail_marks_input_incomplete():
+    ctx = fixture([("identity_relation", "not_available", (A,))])
+    result = discover_review_leads(ctx)
+    assert result.input_incomplete and result.incomplete and not result.leads
+
+
+def test_two_conflicting_members_and_exact_related():
+    ctx = fixture(
+        [
+            ("response_conflict", "not_available", (A,)),
+            ("response_conflict", "not_available", (B,)),
+            ("state_transition_hint", "exporter_interval_ordering_candidate", (A, B)),
+            ("workflow_candidate", "not_available", (A, B)),
+            ("async_operation_candidate", "not_available", (B, C)),
+        ]
+    )
+    result = discover_review_leads(ctx)
+    (pair,) = (x for x in result.leads if x.kind == "state_response_review")
+    assert set(pair.anchor_signal_ids) == {x.id for x in ctx.catalog.items[:3]}
+    assert pair.related_signal_ids == (ctx.catalog.items[3].id,)
+
+
+def test_public_api():
+    from srf.analyzers import ReviewDiscoveryReport, ReviewLead
+    from srf.analyzers import discover_review_leads as public
+
+    result = public(fixture([("response_conflict", "not_available", (A,))]))
+    assert public is discover_review_leads
+    assert isinstance(result, ReviewDiscoveryReport)
+    assert isinstance(result.leads[0], ReviewLead)

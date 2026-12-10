@@ -1,6 +1,6 @@
 # PHASE 16.9C.2 - Bounded passive review hypothesis discovery
 
-Status: preparation; algorithm pending independent acceptance.
+Status: implemented and accepted as a bounded offline review correlation core.
 
 ## Ownership and scope
 
@@ -104,3 +104,37 @@ local import before filtering; transitive dependencies and semantic
 provenance are not established. A subsequent integration may let an analyst
 select a compiled rule using 16.9B; never infer rule applicability from method
 or count alone. Benchmark only labelled review leads, not confirmed CVEs.
+
+
+## Independent implementation and acceptance (2026-12-10)
+
+At the user's explicit instruction, ChatGPT implemented this narrowly bounded
+algorithm directly instead of involving Codex. The original implementation
+target was review_discovery.py; subsequent acceptance added independent tests
+and public exports. The existing contract, model and baseline analyzer
+semantics were preserved. Input validation reconstructs exact bounded nested
+models from actual fields, rejects non-boolean authority flags, verifies
+signal identities, and requires the occurrence union not to exceed the
+reported scoped exchange count. Stage summaries are bounded to six stages
+and 23 metrics per stage. The report remains a local projection, not a signed
+attestation. Direct grouping uses exact occurrence tuples and singleton
+conflicts; oversized pair anchors are counted before constructing repeated
+large unions. Related signal caps and omitted groups remain visible.
+
+Initial focused suite: 33 passed, 104/112 lines covered (93% rounded).
+After 17 additional adversarial/integration cases and bounded pair-union
+optimization: 50 passed in 2.63 seconds, 118/118 executable lines covered.
+Full regression: 2668 passed, 0 failed, 0 skipped in 30.96 seconds.
+Ruff, scoped format, compileall and pip check passed. Additional tests
+exercise malformed nested models, field and collection bounds, false
+authority flags, exact references, missing details, oversized pair groups,
+both-member conflicts, nontransitive context and public exports. No external
+targets, real captures, new dependencies or Codex execution.
+
+The accepted core creates only review leads, with no rule applicability,
+semantic proof, actual authorization, temporal proof or Findings. A 100%
+line coverage result is not a detection-accuracy benchmark. Existing
+output-only scope filtering and semantic provenance limitations remain.
+Next 16.9D: prioritization and integration with existing research workflow,
+followed by Security Reasoning and False Positive Reduction. Do not equate
+review lead prioritization with vulnerability confidence.

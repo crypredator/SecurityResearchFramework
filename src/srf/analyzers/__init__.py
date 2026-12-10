@@ -77,6 +77,8 @@ from .pipeline import (
     PipelineSummary,
     analyze_pipeline,
 )
+from .review_discovery import discover_review_leads
+from .review_lead_models import ReviewDiscoveryReport, ReviewLead
 from .semantic_response import (
     ResponseAssessment,
     SemanticOptions,
@@ -139,6 +141,9 @@ __all__ = [
     "HypothesisSeed",
     "HypothesisSelection",
     "prepare_hypothesis_seed",
+    "discover_review_leads",
+    "ReviewDiscoveryReport",
+    "ReviewLead",
     "PassiveCatalog",
     "PassiveSignal",
     "collect_passive_signals",
