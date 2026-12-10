@@ -40,6 +40,13 @@ from .rule_registry import (
     RuleRegistryError,
     descriptor_digest,
 )
+from .scope_import import (
+    AcceptedScope,
+    ExchangeScope,
+    ImportScopeReport,
+    accept_import_scope,
+    classify_import_scope,
+)
 from .scope_matcher import match_scope, scope_manifest_digest
 from .scope_models import ScopeError, ScopeManifest, ScopeMatch, ScopeRule
 from .structured import (
@@ -86,6 +93,11 @@ __all__ = [
     "RuleRecord",
     "RuleRegistry",
     "RuleRegistryError",
+    "AcceptedScope",
+    "ExchangeScope",
+    "ImportScopeReport",
+    "accept_import_scope",
+    "classify_import_scope",
     "ScopeError",
     "ScopeManifest",
     "ScopeMatch",
