@@ -426,3 +426,23 @@ Codex authored the original matcher. Independent review originally found 42 pass
 ## 2026-12-10 - PHASE 16.8E bounded offline scope/import adapter accepted
 
 ChatGPT implemented scope_import.py and public exports, leaving existing Codex matcher and HAR importer unchanged. Explicit local analyst acceptance binds manifest, case-label digest, receipt/blob identity and ordered scope-relevant import snapshot/counters. Classifies observed requests separately; redirects are separate UNKNOWN/MISSING_METHOD markers, never inherit request scope. Rejects mismatched acceptance and relevant invalid graph links; partial imports are not complete. Bounds 2048 exchanges and 32768 exchange/rule pairs. 30 focused tests passed (94% line coverage); full regression 2444 passed, zero failures/skips in 28.26 s. Ruff, scoped format, compileall, pip check and import passed. No Codex run for routine integration. Local declaration is not authenticated authorization, raw-source integrity or generic evidence provenance; flags remain false. Standalone API, not automatic pipeline/GUI enforcement. No actual target traffic or real HAR. See docs/specs/PHASE_16_8E_SCOPE_IMPORT_BINDING.md and docs/reports/PHASE_16_8E_SCOPE_IMPORT_ACCEPTANCE.md. Next 16.8F exact evidence membership/receipt/occurrence/blob provenance contract and isolated Codex algorithm as needed.
+
+
+## 2026-12-10 - PHASE 16.8F preparation (Codex pending)
+
+Recovered clean main baseline 3315b096089ae496f01160f68431289fc787e83e.
+ChatGPT prepared bounded provenance models, independent model and resolver tests,
+and exact source provenance contract in docs/specs/PHASE_16_8F_EVIDENCE_PROVENANCE.md.
+Existing graph validator and native proof engines remain unchanged. Resolver
+must verify selected receipt membership and raw byte size/SHA-256, then resolve
+only anchored raw HAR JSON Pointers. Derived/unsupported selectors and non-HAR
+profiles remain source-bound only, not semantically verified. Scope and
+accepted context/authorization remain independent. Models hardened for consistent
+status/diagnostic, link presence, explicit boolean integrity and sorted unique
+items. Final preparation regression excluding pending resolver test module:
+2458 passed, 1 skipped (existing Tk desktop unavailable), 0 failed, 29.18 s.
+15 new model tests passed in the full existing-suite run; Ruff, scoped format,
+compileall, pip check passed. Resolver tests not run because implementation
+is absent. WIP branch phase-16-8f-evidence-provenance; do not merge unaccepted
+work to main. Next Codex Very High, only evidence_provenance.py. ChatGPT owns
+independent acceptance and integration. See docs/reports/PHASE_16_8F_PROVENANCE_PREPARATION.md.
