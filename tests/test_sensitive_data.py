@@ -1065,7 +1065,7 @@ def test_raw_fragment_obeys_combined_parameter_budget():
 
 
 def test_named_pii_financial_and_valid_ip_assignments_in_text_are_detected():
-    result = analyze(
+    source = imported(
         [
             entry(
                 response_body=(
@@ -1076,11 +1076,21 @@ def test_named_pii_financial_and_valid_ip_assignments_in_text_are_detected():
             )
         ]
     )
+    result = analyze_sensitive_data(source, SensitiveOptions())
 
     assert "named_personal_data_field" in kinds(result)
     assert "financial_value_assignment" in kinds(result)
     assert "ip_address" in kinds(result)
     assert "phone" not in kinds(result)
     assert sum(item.sensitive_kind == "ip_address" for item in result.evidence) == 1
-    for value in ("Alice", "123", "192.0.2.10", "999.999.999.999"):
+    for value in ("Alice", "192.0.2.10", "999.999.999.999"):
         assert value not in serialized(result)
+
+    # A generated receipt digest can coincidentally contain the three digits.
+    # Exempt only the exact independently obtained receipt ID, not arbitrary
+    # hashes, selectors, evidence fields or diagnostic text.
+    projection = json.loads(serialized(result))
+    assert projection.pop("source_receipt_id") == source.receipt.id
+    assert len(source.receipt.id) == 64
+    assert all(c in "0123456789abcdef" for c in source.receipt.id)
+    assert "123" not in json.dumps(projection)

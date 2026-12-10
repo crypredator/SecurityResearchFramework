@@ -1,0 +1,992 @@
+{
+  "schema": "srf-effect-v5",
+  "authorship": "ChatGPT-authored synthetic diagnostic, not blind or external",
+  "traces": [
+    {
+      "id": "normal-transition",
+      "host": "normal-transition-v5.invalid",
+      "entries": [
+        {
+          "id": "e0",
+          "method": "GET",
+          "path": "/api/order",
+          "second": 1,
+          "body": {
+            "state": "draft"
+          },
+          "status": 200
+        },
+        {
+          "id": "e1",
+          "method": "PATCH",
+          "path": "/api/order",
+          "second": 2,
+          "body": {
+            "success": true
+          },
+          "status": 200
+        },
+        {
+          "id": "e2",
+          "method": "GET",
+          "path": "/api/order",
+          "second": 3,
+          "body": {
+            "state": "approved"
+          },
+          "status": 200
+        }
+      ],
+      "expected": [
+        {
+          "operation": "e1",
+          "outcome": "different_snapshot_values",
+          "reason": "ordered_adjacent_snapshots",
+          "before": "e0",
+          "after": "e2"
+        }
+      ],
+      "policy": "benign"
+    },
+    {
+      "id": "same-observed-transition",
+      "host": "same-observed-transition-v5.invalid",
+      "entries": [
+        {
+          "id": "e0",
+          "method": "GET",
+          "path": "/api/order",
+          "second": 1,
+          "body": {
+            "state": "draft"
+          },
+          "status": 200
+        },
+        {
+          "id": "e1",
+          "method": "PATCH",
+          "path": "/api/order",
+          "second": 2,
+          "body": {
+            "success": true
+          },
+          "status": 200
+        },
+        {
+          "id": "e2",
+          "method": "GET",
+          "path": "/api/order",
+          "second": 3,
+          "body": {
+            "state": "approved"
+          },
+          "status": 200
+        }
+      ],
+      "expected": [
+        {
+          "operation": "e1",
+          "outcome": "different_snapshot_values",
+          "reason": "ordered_adjacent_snapshots",
+          "before": "e0",
+          "after": "e2"
+        }
+      ],
+      "policy": "violation"
+    },
+    {
+      "id": "unverified-transition",
+      "host": "unverified-transition-v5.invalid",
+      "entries": [
+        {
+          "id": "e0",
+          "method": "GET",
+          "path": "/api/order",
+          "second": 1,
+          "body": {
+            "state": "draft"
+          },
+          "status": 200
+        },
+        {
+          "id": "e1",
+          "method": "PATCH",
+          "path": "/api/order",
+          "second": 2,
+          "body": {
+            "success": true
+          },
+          "status": 200
+        },
+        {
+          "id": "e2",
+          "method": "GET",
+          "path": "/api/order",
+          "second": 3,
+          "body": {
+            "state": "approved"
+          },
+          "status": 200
+        }
+      ],
+      "expected": [
+        {
+          "operation": "e1",
+          "outcome": "different_snapshot_values",
+          "reason": "ordered_adjacent_snapshots",
+          "before": "e0",
+          "after": "e2"
+        }
+      ],
+      "policy": "unknown"
+    },
+    {
+      "id": "unchanged",
+      "host": "unchanged-v5.invalid",
+      "entries": [
+        {
+          "id": "e0",
+          "method": "GET",
+          "path": "/api/order",
+          "second": 1,
+          "body": {
+            "state": "draft"
+          },
+          "status": 200
+        },
+        {
+          "id": "e1",
+          "method": "PATCH",
+          "path": "/api/order",
+          "second": 2,
+          "body": {
+            "success": true
+          },
+          "status": 200
+        },
+        {
+          "id": "e2",
+          "method": "GET",
+          "path": "/api/order",
+          "second": 3,
+          "body": {
+            "state": "draft"
+          },
+          "status": 200
+        }
+      ],
+      "expected": [
+        {
+          "operation": "e1",
+          "outcome": "equal_snapshot_values",
+          "reason": "ordered_adjacent_snapshots",
+          "before": "e0",
+          "after": "e2"
+        }
+      ],
+      "policy": "benign"
+    },
+    {
+      "id": "unchanged-hidden-effect",
+      "host": "unchanged-hidden-effect-v5.invalid",
+      "entries": [
+        {
+          "id": "e0",
+          "method": "GET",
+          "path": "/api/order",
+          "second": 1,
+          "body": {
+            "state": "draft"
+          },
+          "status": 200
+        },
+        {
+          "id": "e1",
+          "method": "PATCH",
+          "path": "/api/order",
+          "second": 2,
+          "body": {
+            "success": true
+          },
+          "status": 200
+        },
+        {
+          "id": "e2",
+          "method": "GET",
+          "path": "/api/order",
+          "second": 3,
+          "body": {
+            "state": "draft"
+          },
+          "status": 200
+        }
+      ],
+      "expected": [
+        {
+          "operation": "e1",
+          "outcome": "equal_snapshot_values",
+          "reason": "ordered_adjacent_snapshots",
+          "before": "e0",
+          "after": "e2"
+        }
+      ],
+      "policy": "violation"
+    },
+    {
+      "id": "reordered",
+      "host": "reordered-v5.invalid",
+      "entries": [
+        {
+          "id": "e0",
+          "method": "GET",
+          "path": "/api/order",
+          "second": 3,
+          "body": {
+            "state": "done"
+          },
+          "status": 200
+        },
+        {
+          "id": "e1",
+          "method": "PATCH",
+          "path": "/api/order",
+          "second": 2,
+          "body": {
+            "success": true
+          },
+          "status": 200
+        },
+        {
+          "id": "e2",
+          "method": "GET",
+          "path": "/api/order",
+          "second": 1,
+          "body": {
+            "state": "new"
+          },
+          "status": 200
+        }
+      ],
+      "expected": [
+        {
+          "operation": "e1",
+          "outcome": "different_snapshot_values",
+          "reason": "ordered_adjacent_snapshots",
+          "before": "e2",
+          "after": "e0"
+        }
+      ],
+      "policy": "unknown"
+    },
+    {
+      "id": "query-split",
+      "host": "query-split-v5.invalid",
+      "entries": [
+        {
+          "id": "e0",
+          "method": "GET",
+          "path": "/api/order?v=a",
+          "second": 1,
+          "body": {
+            "state": "draft"
+          },
+          "status": 200
+        },
+        {
+          "id": "e1",
+          "method": "PATCH",
+          "path": "/api/order?v=a",
+          "second": 2,
+          "body": {
+            "success": true
+          },
+          "status": 200
+        },
+        {
+          "id": "e2",
+          "method": "GET",
+          "path": "/api/order?v=b",
+          "second": 3,
+          "body": {
+            "state": "done"
+          },
+          "status": 200
+        }
+      ],
+      "expected": [
+        {
+          "operation": "e1",
+          "outcome": "abstained",
+          "reason": "missing_neighbor",
+          "before": null,
+          "after": null
+        }
+      ],
+      "policy": "unknown"
+    },
+    {
+      "id": "missing-state",
+      "host": "missing-state-v5.invalid",
+      "entries": [
+        {
+          "id": "e0",
+          "method": "GET",
+          "path": "/api/order",
+          "second": 1,
+          "body": {
+            "state": "draft"
+          },
+          "status": 200
+        },
+        {
+          "id": "e1",
+          "method": "PATCH",
+          "path": "/api/order",
+          "second": 2,
+          "body": {
+            "success": true
+          },
+          "status": 200
+        },
+        {
+          "id": "e2",
+          "method": "GET",
+          "path": "/api/order",
+          "second": 3,
+          "body": {
+            "status": "done"
+          },
+          "status": 200
+        }
+      ],
+      "expected": [
+        {
+          "operation": "e1",
+          "outcome": "abstained",
+          "reason": "unavailable_snapshot",
+          "before": null,
+          "after": null
+        }
+      ],
+      "policy": "unknown"
+    },
+    {
+      "id": "missing-body",
+      "host": "missing-body-v5.invalid",
+      "entries": [
+        {
+          "id": "e0",
+          "method": "GET",
+          "path": "/api/order",
+          "second": 1,
+          "body": {
+            "state": "draft"
+          },
+          "status": 200
+        },
+        {
+          "id": "e1",
+          "method": "PATCH",
+          "path": "/api/order",
+          "second": 2,
+          "body": {
+            "success": true
+          },
+          "status": 200
+        },
+        {
+          "id": "e2",
+          "method": "GET",
+          "path": "/api/order",
+          "second": 3,
+          "body": null,
+          "status": 200
+        }
+      ],
+      "expected": [
+        {
+          "operation": "e1",
+          "outcome": "abstained",
+          "reason": "unavailable_snapshot",
+          "before": null,
+          "after": null
+        }
+      ],
+      "policy": "unknown"
+    },
+    {
+      "id": "concurrent",
+      "host": "concurrent-v5.invalid",
+      "entries": [
+        {
+          "id": "e0",
+          "method": "GET",
+          "path": "/api/order",
+          "second": 1,
+          "body": {
+            "state": "draft"
+          },
+          "status": 200
+        },
+        {
+          "id": "e1",
+          "method": "PATCH",
+          "path": "/api/order",
+          "second": 2,
+          "body": {
+            "success": true
+          },
+          "status": 200
+        },
+        {
+          "id": "e2",
+          "method": "GET",
+          "path": "/api/order",
+          "second": 2,
+          "body": {
+            "state": "done"
+          },
+          "status": 200
+        }
+      ],
+      "expected": [
+        {
+          "operation": "e1",
+          "outcome": "abstained",
+          "reason": "overlapping_intervals",
+          "before": null,
+          "after": null
+        }
+      ],
+      "policy": "unknown"
+    },
+    {
+      "id": "unknown-clock",
+      "host": "unknown-clock-v5.invalid",
+      "entries": [
+        {
+          "id": "e0",
+          "method": "GET",
+          "path": "/api/order",
+          "second": 1,
+          "body": {
+            "state": "draft"
+          },
+          "status": 200
+        },
+        {
+          "id": "e1",
+          "method": "PATCH",
+          "path": "/api/order",
+          "second": 2,
+          "body": {
+            "success": true
+          },
+          "status": 200
+        },
+        {
+          "id": "e2",
+          "method": "GET",
+          "path": "/api/order",
+          "second": 3,
+          "body": {
+            "state": "done"
+          },
+          "status": 200,
+          "untimed": true
+        }
+      ],
+      "expected": [
+        {
+          "operation": "e1",
+          "outcome": "abstained",
+          "reason": "unknown_order",
+          "before": null,
+          "after": null
+        }
+      ],
+      "policy": "unknown"
+    },
+    {
+      "id": "barrier",
+      "host": "barrier-v5.invalid",
+      "entries": [
+        {
+          "id": "e0",
+          "method": "GET",
+          "path": "/api/order",
+          "second": 1,
+          "body": {
+            "state": "draft"
+          },
+          "status": 200
+        },
+        {
+          "id": "e1",
+          "method": "PATCH",
+          "path": "/api/order",
+          "second": 2,
+          "body": {
+            "success": true
+          },
+          "status": 200
+        },
+        {
+          "id": "e2",
+          "method": "GET",
+          "path": "/api/order",
+          "second": 3,
+          "body": {
+            "error": "denied"
+          },
+          "status": 403
+        },
+        {
+          "id": "e3",
+          "method": "GET",
+          "path": "/api/order",
+          "second": 4,
+          "body": {
+            "state": "done"
+          },
+          "status": 200
+        }
+      ],
+      "expected": [
+        {
+          "operation": "e1",
+          "outcome": "abstained",
+          "reason": "barrier_neighbor",
+          "before": null,
+          "after": null
+        }
+      ],
+      "policy": "unknown"
+    },
+    {
+      "id": "two-mutations",
+      "host": "two-mutations-v5.invalid",
+      "entries": [
+        {
+          "id": "e0",
+          "method": "GET",
+          "path": "/api/order",
+          "second": 1,
+          "body": {
+            "state": "draft"
+          },
+          "status": 200
+        },
+        {
+          "id": "e1",
+          "method": "PATCH",
+          "path": "/api/order",
+          "second": 2,
+          "body": {
+            "success": true
+          },
+          "status": 200
+        },
+        {
+          "id": "e2",
+          "method": "PATCH",
+          "path": "/api/order",
+          "second": 3,
+          "body": {
+            "success": true
+          },
+          "status": 200
+        },
+        {
+          "id": "e3",
+          "method": "GET",
+          "path": "/api/order",
+          "second": 4,
+          "body": {
+            "state": "done"
+          },
+          "status": 200
+        }
+      ],
+      "expected": [
+        {
+          "operation": "e1",
+          "outcome": "abstained",
+          "reason": "barrier_neighbor",
+          "before": null,
+          "after": null
+        },
+        {
+          "operation": "e2",
+          "outcome": "abstained",
+          "reason": "barrier_neighbor",
+          "before": null,
+          "after": null
+        }
+      ],
+      "policy": "unknown"
+    },
+    {
+      "id": "async",
+      "host": "async-v5.invalid",
+      "entries": [
+        {
+          "id": "e0",
+          "method": "GET",
+          "path": "/api/order",
+          "second": 1,
+          "body": {
+            "state": "draft"
+          },
+          "status": 200
+        },
+        {
+          "id": "e1",
+          "method": "PATCH",
+          "path": "/api/order",
+          "second": 2,
+          "body": {
+            "success": true
+          },
+          "status": 202
+        },
+        {
+          "id": "e2",
+          "method": "GET",
+          "path": "/api/order",
+          "second": 3,
+          "body": {
+            "state": "done"
+          },
+          "status": 200
+        }
+      ],
+      "expected": [],
+      "policy": "unknown"
+    },
+    {
+      "id": "separate-action",
+      "host": "separate-action-v5.invalid",
+      "entries": [
+        {
+          "id": "e0",
+          "method": "GET",
+          "path": "/api/order",
+          "second": 1,
+          "body": {
+            "state": "draft"
+          },
+          "status": 200
+        },
+        {
+          "id": "e1",
+          "method": "PATCH",
+          "path": "/api/order/approve",
+          "second": 2,
+          "body": {
+            "success": true
+          },
+          "status": 200
+        },
+        {
+          "id": "e2",
+          "method": "GET",
+          "path": "/api/order",
+          "second": 3,
+          "body": {
+            "state": "done"
+          },
+          "status": 200
+        }
+      ],
+      "expected": [
+        {
+          "operation": "e1",
+          "outcome": "abstained",
+          "reason": "missing_neighbor",
+          "before": null,
+          "after": null
+        }
+      ],
+      "policy": "violation"
+    },
+    {
+      "id": "scope-gap",
+      "host": "scope-gap-v5.invalid",
+      "entries": [
+        {
+          "id": "e0",
+          "method": "GET",
+          "path": "/api/order",
+          "second": 1,
+          "body": {
+            "state": "draft"
+          },
+          "status": 200
+        },
+        {
+          "id": "e1",
+          "method": "PATCH",
+          "path": "/api/order",
+          "second": 2,
+          "body": {
+            "success": true
+          },
+          "status": 200
+        },
+        {
+          "id": "e2",
+          "method": "GET",
+          "path": "/api/order",
+          "second": 3,
+          "body": {
+            "state": "done"
+          },
+          "status": 200
+        },
+        {
+          "id": "e3",
+          "method": "GET",
+          "path": "/api/public",
+          "second": 4,
+          "body": {
+            "state": "open"
+          },
+          "status": 200,
+          "outside": true
+        }
+      ],
+      "expected": [
+        {
+          "operation": "e1",
+          "outcome": "abstained",
+          "reason": "capture_scope_gap",
+          "before": null,
+          "after": null
+        }
+      ],
+      "policy": "unknown"
+    },
+    {
+      "id": "partial-capture",
+      "host": "partial-capture-v5.invalid",
+      "entries": [
+        {
+          "id": "e0",
+          "method": "GET",
+          "path": "/api/order",
+          "second": 1,
+          "body": {
+            "state": "draft"
+          },
+          "status": 200
+        },
+        {
+          "id": "e1",
+          "method": "PATCH",
+          "path": "/api/order",
+          "second": 2,
+          "body": {
+            "success": true
+          },
+          "status": 200
+        },
+        {
+          "id": "e2",
+          "method": "GET",
+          "path": "/api/order",
+          "second": 3,
+          "body": {
+            "state": "done"
+          },
+          "status": 200
+        },
+        {
+          "id": "e3",
+          "method": "GET",
+          "path": "/api/public",
+          "second": 4,
+          "body": null,
+          "status": 200,
+          "missing_response": true
+        }
+      ],
+      "expected": [
+        {
+          "operation": "e1",
+          "outcome": "abstained",
+          "reason": "capture_scope_gap",
+          "before": null,
+          "after": null
+        }
+      ],
+      "policy": "unknown"
+    },
+    {
+      "id": "shared-snapshot",
+      "host": "shared-snapshot-v5.invalid",
+      "entries": [
+        {
+          "id": "e0",
+          "method": "GET",
+          "path": "/api/order",
+          "second": 1,
+          "body": {
+            "state": "draft"
+          },
+          "status": 200
+        },
+        {
+          "id": "e1",
+          "method": "PATCH",
+          "path": "/api/order",
+          "second": 2,
+          "body": {
+            "success": true
+          },
+          "status": 200
+        },
+        {
+          "id": "e2",
+          "method": "GET",
+          "path": "/api/order",
+          "second": 3,
+          "body": {
+            "state": "done"
+          },
+          "status": 200
+        },
+        {
+          "id": "e3",
+          "method": "PATCH",
+          "path": "/api/order",
+          "second": 4,
+          "body": {
+            "success": true
+          },
+          "status": 200
+        },
+        {
+          "id": "e4",
+          "method": "GET",
+          "path": "/api/order",
+          "second": 5,
+          "body": {
+            "state": "done"
+          },
+          "status": 200
+        }
+      ],
+      "expected": [
+        {
+          "operation": "e1",
+          "outcome": "different_snapshot_values",
+          "reason": "ordered_adjacent_snapshots",
+          "before": "e0",
+          "after": "e2"
+        },
+        {
+          "operation": "e3",
+          "outcome": "equal_snapshot_values",
+          "reason": "ordered_adjacent_snapshots",
+          "before": "e2",
+          "after": "e4"
+        }
+      ],
+      "policy": "benign"
+    },
+    {
+      "id": "other-unknown-clock",
+      "host": "other-unknown-clock-v5.invalid",
+      "entries": [
+        {
+          "id": "e0",
+          "method": "GET",
+          "path": "/api/order",
+          "second": 1,
+          "body": {
+            "state": "draft"
+          },
+          "status": 200
+        },
+        {
+          "id": "e1",
+          "method": "PATCH",
+          "path": "/api/order",
+          "second": 2,
+          "body": {
+            "success": true
+          },
+          "status": 200
+        },
+        {
+          "id": "e2",
+          "method": "GET",
+          "path": "/api/order",
+          "second": 3,
+          "body": {
+            "state": "done"
+          },
+          "status": 200
+        },
+        {
+          "id": "e3",
+          "method": "GET",
+          "path": "/api/other",
+          "second": 4,
+          "body": {
+            "state": "open"
+          },
+          "status": 200,
+          "untimed": true
+        }
+      ],
+      "expected": [
+        {
+          "operation": "e1",
+          "outcome": "different_snapshot_values",
+          "reason": "ordered_adjacent_snapshots",
+          "before": "e0",
+          "after": "e2"
+        }
+      ],
+      "policy": "unknown"
+    },
+    {
+      "id": "unsupported-verb",
+      "host": "unsupported-verb-v5.invalid",
+      "entries": [
+        {
+          "id": "e0",
+          "method": "GET",
+          "path": "/api/order",
+          "second": 1,
+          "body": {
+            "state": "draft"
+          },
+          "status": 200
+        },
+        {
+          "id": "e1",
+          "method": "HEAD",
+          "path": "/api/order",
+          "second": 2,
+          "body": {},
+          "status": 200
+        },
+        {
+          "id": "e2",
+          "method": "GET",
+          "path": "/api/order",
+          "second": 3,
+          "body": {
+            "state": "done"
+          },
+          "status": 200
+        }
+      ],
+      "expected": [],
+      "policy": "unknown"
+    }
+  ]
+}

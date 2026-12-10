@@ -94,5 +94,9 @@ def build_review_queue(
     context = prepare_discovery_context(
         source, manifest=manifest, acceptance=acceptance
     )
+    return _queue_from_context(context)
+
+
+def _queue_from_context(context):
     discovery = discover_review_leads(context)
     return ReviewQueue(discovery=discovery, tasks=_tasks(discovery))

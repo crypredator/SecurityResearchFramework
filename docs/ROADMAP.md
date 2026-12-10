@@ -424,3 +424,428 @@ semantic provenance and legacy assessment boundary remain limitations.
 Next representative labelled benchmark and release readiness. See
 docs/specs/FINAL_INTEGRATION_EVIDENCE_REPORT.md and
 docs/reports/FINAL_INTEGRATION_EVIDENCE_REPORT_ACCEPTANCE.md.
+
+
+## 2026-12-10 - Release benchmark development baseline accepted locally
+
+ChatGPT added offline benchmark script, independent accounting tests and
+proposed holdout protocol without Codex or production code changes.
+56/56 known synthetic scenario outcomes matched; complete-policy 7 TP,
+7 TN, 0 FP/FN; shape-only baseline 7 TP/7 FP. Including missing context:
+7 positive and 7 negative abstentions, effective recall and coverage
+50%, precision 100% on this small reused-fixture workload only. No
+independent holdout, autonomous discovery accuracy or scanner comparison.
+First regression 2895 passed, 1 failed, 1 skipped; existing Sensitive Data
+test had a short CVV substring collision with source_receipt_id (3 of
+100 synthetic reproductions). Test corrected narrowly, production code
+unchanged. Final 2896 passed, 1 skipped (Tcl init.tcl unavailable),
+0 failed in 35.07 s; 3 focused passed, Ruff, scoped format, compileall,
+pip check and diff check passed. Published baseline c448ecc68f274434bbb872f5300d9083cd5c05d7;
+local changes uncommitted pending explicit permission per AGENTS.md.
+No external targets, real HAR, dependencies or manual GUI inspection.
+Next: independent frozen labelled holdout, separate discovery and
+conditional verification metrics, then release readiness. See
+ docs/specs/RELEASE_BENCHMARK_PROTOCOL.md and
+ docs/reports/RELEASE_BENCHMARK_DEVELOPMENT_BASELINE.md.
+
+
+## 2026-12-10 - Discovery holdout v1 evaluated locally
+
+ChatGPT authored and froze a new 24-exchange synthetic corpus before
+first evaluation, separate from regression fixtures but not externally
+labelled or representative. No Codex or production code changes.
+Public Review Queue without selected rule or policy context: 4/9
+modeled violations queued (44.44% review recall), 6/11 benign queued,
+0/4 unknown queued; labelled queue yield 40%, review fraction 41.67%.
+Five misses have no passive catalog signals in separate diagnostics.
+All imports complete; four discovery reports incomplete; business and
+workflow partial throughout, payroll semantic/sensitive also partial.
+No automatic confirmation or claim of actual vulnerability detection.
+Five new benchmark tests; combined focused 8 passed, full regression
+2901 passed, 1 skipped (Tcl init.tcl unavailable), 0 failed in 34.64 s.
+Ruff, scoped format, compileall, pip check and diff check passed.
+Corpus and previous benchmark work remain uncommitted locally; no
+commit/push permission per AGENTS.md. No real HAR or target requests.
+Next: proposed review-only observation coverage expansion with bounded
+workload, matched benign controls and explicit missing evidence; do not
+weaken proof gates. Freeze a different corpus for future evaluation.
+Independent conditional verification corpus and external benchmark
+remain open; release readiness not established. See
+ docs/specs/DISCOVERY_HOLDOUT_V1_PROTOCOL.md and
+ docs/reports/DISCOVERY_HOLDOUT_V1_EVALUATION.md.
+
+
+## 2026-12-10 - Resource Discovery A1 accepted locally
+
+ChatGPT added bounded standalone native reference observation adapter,
+public exports and independent tests without Codex. Exact scoped request
+membership and four existing reference roles, fixed source/trust labels,
+2000 cap and visible completeness. No values, semantic proof, ownership,
+authorization, finding or dispatch. Native pipeline/Review Queue/GUI unchanged.
+14 focused passed, 94/95 lines (99%); full regression 2916 passed,
+0 failed/skipped in 37.09 s; Ruff, scoped format, compileall, pip check
+and diff check passed. All four frozen v1 captures yield zero existing
+native references, so no claimed improvement in discovery recall.
+Next structural observations contract, models and independent tests;
+complex algorithm only via Codex. No active requests, real HAR or new
+dependencies. Uncommitted local work preserved; no publication without
+explicit authorization. See docs/specs/RESOURCE_DISCOVERY_A1_OBSERVATIONS.md
+and docs/reports/RESOURCE_DISCOVERY_A1_ACCEPTANCE.md.
+
+
+## 2026-12-10 - Resource Discovery A2 prepared (Codex pending)
+
+ChatGPT added bounded local structural context and output models,
+15 independent preparation tests and pending algorithm acceptance suite.
+Spec docs/specs/RESOURCE_DISCOVERY_A2_STRUCTURAL_MATCHING.md defines exact
+GET/200 terminal decimal/UUID-like path and top-level JSON scalar echo,
+closed match/ambiguity semantics, validation, privacy and resource caps.
+No rule applicability, identity, ownership, authorization or findings.
+Preparation 15 passed, 181/199 lines (91%); full normal regression
+2930 passed, 1 skipped (Tcl init.tcl unavailable), 0 failed in 37.61 s.
+Ruff, scoped format, compileall, pip check and diff check passed.
+Algorithm resource_shape_detection.py absent; pending acceptance module
+not executed or auto-collected. No new detection result or integration.
+Next Codex High only new algorithm file, then ChatGPT acceptance and
+integration; no changes to existing tests, docs, baseline, or publication
+by Codex. All previous local work and frozen corpus preserved. No commit,
+push, real HAR, target traffic or dependency. See
+ docs/reports/RESOURCE_DISCOVERY_A2_PREPARATION.md.
+
+
+## 2026-12-10 - Resource Discovery A2 accepted locally
+
+Codex algorithm inspected independently. Initial 51 passed (97% line
+coverage); ChatGPT corrected two formatting E501 issues, added nine
+adversarial/control tests and moved pending acceptance into normal pytest
+collection. Opt-in StructuralReview combines unchanged ReviewQueue and
+separate ResourceShapeReport; five integration tests, public API exports,
+same acceptance binding, exact occurrence union and one baseline pipeline
+pass. No new lead/task/finding promotion or default GUI integration.
+Focused 94 passed (matcher 99%, companion 100%). Full regression 2996
+passed, 0 failed/skipped in 35.98 s. Ruff, scoped format, compileall,
+pip check and diff check passed. Old frozen v1 diagnostic: 4/9 -> 5/9
+modeled violations marked; benign 6 -> 7, unknown 0 -> 1, total 10 -> 13
+of 24. This is coverage at occurrence level, not independent accuracy
+or actual queue task count. Corpus unchanged. Next new frozen labelled
+benchmark with matched benign controls and evidence coverage, then GUI
+integration decision. No real captures, target requests or dependencies.
+No commit/push without explicit permission. See
+ docs/reports/RESOURCE_DISCOVERY_A2_ACCEPTANCE.md.
+
+
+## 2026-12-10 - Discovery paired V2 evaluated locally
+
+ChatGPT added frozen new paired-policy synthetic corpus, runner, five
+independent tests and protocol/report; no production detector changes.
+15 physical captures / 57 exchanges; 12 paired violation/benign oracle
+worlds on identical inputs, 3 unknown targets, 42 benign background.
+Baseline 1/12 paired targets -> combined 6/12 (8.33% -> 50% review
+recall); benign paired rate identical by construction, 50% paired yield
+not real precision. Physical workload 1/57 -> 7/57; no background
+marked, unknown 0 -> 1. Structural 54 assessed, 7 observations, 2
+ambiguous, 45 no-match, 2 unassessed, 1 non-read, 0 omitted. New but
+not blind/external/representative; V1 unchanged, no finding promotion.
+Focused benchmark suite 13 passed, full 3000 passed, 1 skipped (Tcl),
+0 failed in 36.29 s; Ruff, scoped format, compileall, pip check and
+diff check passed. Next Contextual Data Classification design with
+matched benign controls, evidence provenance and review burden;
+Business Effect Discovery, GUI integration, external benchmark and
+release readiness remain open. No real HAR, active traffic, dependency
+or publication. See docs/specs/DISCOVERY_PAIRED_V2_PROTOCOL.md and
+ docs/reports/DISCOVERY_PAIRED_V2_EVALUATION.md.
+
+
+## 2026-12-10 - Contextual Data Classification B1 accepted locally
+
+ChatGPT added bounded standalone business field context, closed output
+models and eight exact type-compatible field pairs (monetary, quantity,
+lifecycle, temporal). No value retention, raw keys excluded from output,
+exact source ordinals, fixed REVIEW_ONLY questions, 512 cap and visible
+ambiguity/omissions. No inferred sensitivity, authority or findings.
+13 context + 25 classifier tests = 38 passed; combined 95% line
+coverage, classifier 100%. Full regression 3038 passed, 1 skipped
+(Tk tcl_findLibrary unavailable), 0 failed in 39.54 s. Ruff, scoped
+format, compileall, pip check and diff check passed. Public standalone
+API exported; existing discovery, StructuralReview, GUI and prior
+corpora unchanged. No accuracy or recall claim. No Codex, active traffic,
+real HAR, dependencies or publication. Next frozen matched-control
+workload for B1 and workload union evaluation before integration,
+then more expressive correlation and Business Effect Discovery.
+See docs/specs/BUSINESS_DATA_CLASSIFICATION_B1.md and
+ docs/reports/BUSINESS_DATA_CLASSIFICATION_B1_ACCEPTANCE.md.
+
+
+## 2026-12-10 - Business Data Benchmark V3 evaluated locally
+
+GitHub plugin read main SHA independently; Commander performed local
+work. Frozen 32-exchange synthetic corpus, 11 violation/16 benign/5
+unknown labels; new but not external, blind or representative.
+Prior discovery+A2: 3/11 violation coverage, 5/32 workload; B1 union:
+7/11, 19/32. B1-only adds 4 violation, 6 benign, 4 unknown. Labelled
+yield 60% -> 46.67%; review workload 15.63% -> 59.38%. Category oracle
+18/21 exact, 19 emitted; one misleading non-date lexical match.
+B1 accounting 30 assessed, 19 matched, 9 no-match, 2 ambiguous,
+1 unassessed, 1 unsupported, 0 omitted. No finding or authority claim.
+Five new benchmark tests; combined 18 passed. Full regression 3044
+passed, 0 failed/skipped (37.42 s); Ruff, format, compileall, pip check
+and diff check passed. Existing production algorithms unchanged. No
+Codex, external scan, target requests, real HAR or publication.
+Next Contextual Correlation B2 design; default B1 queue integration
+deferred due to workload. Separate inventory from review priority,
+bounded semantics and exact evidence deduplication. See
+ docs/specs/BUSINESS_DATA_BENCHMARK_V3_PROTOCOL.md and
+ docs/reports/BUSINESS_DATA_BENCHMARK_V3_EVALUATION.md.
+
+
+## 2026-12-10 - Contextual Review B2a accepted locally
+
+ChatGPT added public opt-in occurrence projection with exact native
+ task/A2/B1 references, accepted scope and message membership checks.
+All prior review retained; B1-only inventory remains visible; optional
+budget 0..512 per HAR selects by occurrence ID, not security risk.
+Seen V3 diagnostic at budgets 0/1/2/512: workload 5/9/12/19 of 32,
+modeled violations 3/4/4/7 of 11; all 19 observations retained.
+No claim of better ranking or independent accuracy. GitHub SHA checked
+via plugin; Context7 Pydantic documentation checked; Commander local.
+15 focused passed (95% line coverage); full 3057 passed, 2 GUI skips
+(Tk initialization), 0 failed in 37.19 s; Ruff, scoped format,
+compileall, pip check and diff check passed. Existing default queue
+and GUI unchanged. No Codex, active traffic, real HAR or publication.
+Next B2b evidence features and bounded prioritization contract, then
+independent evaluation. See docs/specs/CONTEXTUAL_REVIEW_B2A.md and
+ docs/reports/CONTEXTUAL_REVIEW_B2A_ACCEPTANCE.md.
+
+
+## 2026-12-10 - Review Priority B2b prepared (Codex pending)
+
+ChatGPT added bounded priority context/models, five preparation tests,
+independent pending acceptance module and exact technical contract.
+Fresh B2a zero-budget report supplies retained B1 rows, exact captured
+GET URL cohorts represented by minimum member occurrence ID, category,
+existing-review membership and exact message refs. Proposed greedy
+lexicographic diversity selection, not risk, policy or proof ranking.
+Firecrawl checked public OWASP API3 guidance; Commander local.
+5 focused passed, 116/118 lines (98%); full 3064 passed, 0 failed/skipped
+in 42.92 s. Ruff, scoped format, compileall, pip check and diff check
+passed. Algorithm file absent, pending suite not executed. No claim
+of improved selection or detection. Previous corpora unchanged.
+Next Codex Astra 6.2 Very High only review_priority.py, then ChatGPT
+independent acceptance/integration and equal-budget new benchmark.
+No dependencies, active requests, real HAR, external scan, commit/push.
+See docs/specs/REVIEW_PRIORITY_B2B.md and
+ docs/reports/REVIEW_PRIORITY_B2B_PREPARATION.md.
+
+
+## 2026-12-10 - Review Priority B2b accepted locally
+
+Actual Codex algorithm inspected; independent acceptance 34 passed
+(97% line coverage). ChatGPT fixed one E501/format issue, moved suite
+into normal collection and added opt-in PrioritizedReview API with
+five integration tests. Single fresh B2a zero-budget inventory,
+separate selected/deferred plan, exact membership and binding; prior
+review preserved, no default GUI or proof change. Focused 44 passed,
+matcher and integration 97%; full 3103 passed, 0 failed/skipped in
+48.24 s. Ruff, scoped format, compileall, pip check, diff check passed.
+GitHub plugin verified remote main SHA; Commander local. V1/V2/V3
+unchanged. User requested persistent plugin use policy; AGENTS.md now
+requires relevant plugin consideration, actual usage reporting and
+privacy/scope constraints. No external audit, active traffic, real HAR,
+new dependency or publication. Next separate frozen equal-budget B2a
+vs B2b benchmark; efficacy not yet measured. See
+ docs/reports/REVIEW_PRIORITY_B2B_ACCEPTANCE.md.
+
+
+## 2026-12-10 - Review Priority Benchmark V4 accepted locally
+
+ChatGPT added frozen new six-HAR 72-exchange diagnostic, 24 modeled
+violations, 36 benign, 12 unknown. Equal per-HAR budgets 0/1/2/4/8/512.
+Existing 9, optional 53. Workload 9/15/21/33/56/62, B2a marked violation
+counts 2/3/7/9/21/23, B2b 2/5/6/11/21/23. At budget 4 B2b covers
+26 vs 21 target/category pairs, 24 vs 19 targets, 21 vs 15 summed
+per-HAR categories. At budget 2 recall regresses, manufacturing at
+budget 4 regresses despite higher diversity. No universal superiority,
+risk ranking or verified vulnerability claim; retain opt-in design.
+All upstream reports incomplete; one modeled violation remains unmarked
+at full budget. New diagnostic not external, blind or representative.
+Five new tests, combined 23 passed; full 3108 passed, 0 failed/skipped
+in 54.02 s; Ruff, scoped format, compileall, pip check, diff check passed.
+Commander and GitHub plugin used. No production changes, active traffic,
+real HAR, external audit, new dependency or publication. Next Business
+Effect Discovery design; independent benchmark and GUI gates remain.
+See docs/specs/REVIEW_PRIORITY_BENCHMARK_V4_PROTOCOL.md and
+ docs/reports/REVIEW_PRIORITY_BENCHMARK_V4_EVALUATION.md.
+
+
+## 2026-12-10 - Business Effect Context C1 accepted locally
+
+ChatGPT added bounded standalone exact-target context of GET/200
+state snapshots, mutation-method transport responses and barriers.
+Exact URL/state equality cohorts use minimum occurrence IDs, not raw
+values; padded exporter intervals reused from workflow correlation.
+Scope, message membership and unknown/omission counters retained;
+no resource identity, causality, backend effect, authority or finding.
+30 focused passed (142/154 lines, 92%); full regression 3138 passed,
+0 failed/skipped in 50.71 s. Ruff, scoped format, compileall, pip check,
+diff check passed. Some preflight/projection/missing-status branches
+uncovered. GitHub plugin verified SHA, Firecrawl public OWASP WSTG
+research, Commander local. V1-V4 hashes unchanged. No Codex, active
+traffic, real HAR, external audit, dependencies or publication.
+Next C2 models, precise temporal correlation contract and independent
+acceptance suite before Codex algorithm assignment. C1 is context
+only; no effect detection gain or default GUI integration claimed.
+See docs/specs/BUSINESS_EFFECT_CONTEXT_C1.md and
+ docs/reports/BUSINESS_EFFECT_CONTEXT_C1_ACCEPTANCE.md.
+
+
+## 2026-12-10 - Business Effect Correlation C2 prepared (Codex pending)
+
+ChatGPT added bounded output models, eight model tests, pending
+independent algorithm acceptance suite and exact temporal correlation
+contract. C1 production unchanged; five added C1 cases cover preflight
+diagnostics and real imported missing/invalid response status. Initial
+fixture failure corrected without weakening validation. Final focused
+43 passed (96% combined); full 3149 passed, 2 GUI skips (init.tcl),
+0 failed in 50.94 s. Ruff, scoped format, compileall, pip check and
+diff check passed. GitHub plugin SHA verified; Commander local;
+V1-V4 hashes unchanged. C2 requires strict group ordering, immediate
+neighbors and explicit abstentions; equality/difference is not backend
+effect. All evaluations bounded by 2048 rows; authority flags false.
+Algorithm absent; pending tests not run. Next GPT-6.2 Astra Very High
+(if available), only business_effect_correlation.py, then independent
+acceptance/integration and separate benchmark. No live traffic, real
+HAR, dependency, external audit or publication. See
+ docs/specs/BUSINESS_EFFECT_CORRELATION_C2.md and
+ docs/reports/BUSINESS_EFFECT_CORRELATION_C2_PREPARATION.md.
+
+
+## 2026-12-10 - Business Effect Correlation C2 accepted locally
+
+Actual Codex source reviewed, independent acceptance 44 passed (96%
+line coverage). ChatGPT fixed two E501/format issues without semantic
+changes, added eight adversarial tests, moved acceptance into normal
+collection and added fresh-source analyze_business_effects API plus
+five integration tests. Strict same-target ordered adjacent snapshot
+comparison, exact abstention precedence and complete mutation accounting.
+Captured equal/different values are not backend effects or proof.
+Focused 100 passed, matcher 99%, adapter 100%. Full 3207 passed,
+1 GUI skip (tcl_findLibrary), 0 failed in 50.19 s. Ruff, scoped format,
+compileall, pip check and diff check passed. Commander and GitHub
+used; SHA and V1-V4 hashes verified. Existing default queue/GUI and
+proof gates unchanged. No external scan, active traffic, real HAR,
+dependency or publication. Next frozen temporal-correlation benchmark
+V5 with separate observation-level oracle and matched policy controls;
+financial effect and invariant discovery require separate contracts.
+See docs/reports/BUSINESS_EFFECT_CORRELATION_C2_ACCEPTANCE.md.
+
+
+## 2026-12-10 - G1 Evidence Dependency Graph preparation (parallel Codex task)
+
+User requested a focused complex algorithm assignment before continuing
+routine work. C2 Benchmark V5 remains pending; not skipped or accepted.
+ChatGPT prepared evidence_dependency_models.py, two passing model tests,
+pending independent acceptance_evidence_dependency.py and normative
+spec docs/specs/EVIDENCE_DEPENDENCY_GRAPH_G1.md. Exact occurrence/observation
+bipartite incidence, iterative connected components and articulation
+vertices, no transitive semantic evidence or independence claim.
+2 focused tests passed, Ruff on three new Python files and git diff
+check passed. Algorithm absent; pending suite and full regression not
+run this preparation turn. Commander used for local source inspection
+and edits; no external audit or data transfer. HEAD c448ecc unchanged.
+Next Codex GPT-6.2 Astra Very High only evidence_dependency.py, then
+ChatGPT acceptance, fresh-source adapter and integration. V5 remains
+open in parallel. No active requests, dependencies, commit or push.
+
+
+## 2026-12-10 - G1 Evidence Dependency Graph accepted locally (no Codex)
+
+User requested reassessment of Codex need. Standard iterative graph
+traversal implemented by ChatGPT directly; prior G1 Codex task
+superseded, not executed. Complex security algorithm policy unchanged.
+Fresh-source graph API integrates exact native task/A2/B1/C2 membership,
+including isolated scoped occurrences and abstained operation records.
+Connected components and articulation vertices, no semantic, causal,
+authorization or corroboration inference. 34 focused passed (3.38 s),
+core 100%, adapter 97%; full 3242 passed, 0 failed/skipped (52.15 s).
+Ruff, scoped format, compileall, pip check, diff check passed. Commander
+and GitHub plugin used; HEAD/main and V1-V4 hashes verified. No active
+traffic, real HAR, external audit, new dependency or publication.
+Next C2 Benchmark V5, then G2 typed application/evidence reconstruction;
+no detection superiority or release claim. See
+ docs/reports/EVIDENCE_DEPENDENCY_GRAPH_G1_ACCEPTANCE.md.
+
+
+## 2026-12-10 - Business Effect Benchmark V5 accepted locally
+
+Frozen 20 synthetic HARs, 67 exchanges, 20 operation evaluations.
+Exact observation oracle agreement 20/20 traces; 6 different,
+3 equal, 11 abstained (45% resolution); 11 incomplete traces.
+Abstentions: 3 barrier, 2 scope gap, 2 missing neighbor, 2 unavailable
+snapshot, 1 overlap, 1 unknown order. Different observed values in
+1/3 modeled violation, 2/3 benign, 3/14 unknown traces; not a detection
+metric. Matched policy controls differ in synthetic host only.
+No backend/authorization proof; exact-target and async limits remain.
+5 new tests, 28 benchmark tests passed. Full 3246 passed, 1 GUI skip
+(Tk defaults.tcl), 0 failed in 50.50 s. Ruff, scoped format, compileall,
+pip check, diff check passed. Commander/GitHub used; HEAD/main and
+V1-V5 hashes verified. No production changes, active traffic, real HAR,
+Codex, external audit, dependencies or publication. Corpus seen, not
+blind/external/representative. Next G2 typed application reconstruction
+and evidence integration; no inference of identity from target equality.
+See docs/reports/BUSINESS_EFFECT_BENCHMARK_V5_EVALUATION.md.
+
+
+## 2026-12-10 - Application Reconstruction G2a accepted locally
+
+ChatGPT added public reconstruct_application API combining G1 incidence,
+A1 reference hints and scoped exact URL/(URL, method) memberships.
+Minimum occurrence anchors, exact request refs, no raw URL/value output
+or semantic identity/policy inference. A1 output filter, not input
+isolation; duplicated native pipeline work remains. 8 focused passed
+(2.69 s), 81/83 lines (98%); full 3254 passed, 1 GUI skip (init.tcl),
+0 failed in 50.78 s. Ruff, scoped format, compileall, pip check,
+diff check passed. Commander/GitHub used, no Codex, active traffic,
+real HAR, external audit, dependencies or publication. Next G2b shared
+native pipeline computation and typed evidence relations. No claim
+of superior detection or release readiness. See
+ docs/reports/APPLICATION_RECONSTRUCTION_G2A_ACCEPTANCE.md.
+
+
+## 2026-12-10 - Shared Application Analysis G2b accepted locally
+
+ChatGPT extracted private projection helpers and one fresh native
+pipeline per reconstruct_application call (previously two), no cache
+or caller-supplied native result. Original G2a and standalone APIs
+unchanged. Added public build_application_relations, eight typed
+exact incidence predicates, cap 40912, no semantic or authority
+inference. Nine new tests, 22 focused passed (4.12 s), new modules
+100% line coverage. Full 3264 passed, 0 failed/skipped (51.55 s).
+Ruff, scoped format, compileall, pip check, diff check passed.
+Four-exchange local timing, 10 paired samples per path, exact same
+outputs: median 55.646 -> 29.414 ms (-47.14%); not representative.
+Commander/GitHub used, HEAD/main and V1-V5 hashes verified. No Codex,
+active traffic, real HAR, external audit, dependencies or publication.
+Next G3 typed subject/resource candidate relationships, preserve
+trust/alternatives/unknowns; reassess Codex for complex policy logic.
+See docs/reports/SHARED_APPLICATION_ANALYSIS_G2B_ACCEPTANCE.md.
+
+
+## 2026-12-10 - A1-G2b publication checkpoint
+
+User explicitly authorized commit and publication of all unpublished
+accepted development changes to GitHub main. Previous published base:
+c448ecc68f274434bbb872f5300d9083cd5c05d7. Bundle includes conditional
+review benchmark, resource discovery A1/A2, B1/B2a/B2b, C1/C2,
+G1/G2a/G2b, frozen synthetic benchmarks V1-V5, tests and documentation.
+Final pre-publication regression: 3262 passed, 2 skipped (Tk desktop
+session unavailable, tcl_findLibrary), 0 failed in 51.59 s. Previous
+G2b acceptance: 3264 passed, 0 skipped. Ruff, format of 59 changed/new
+Python files, compileall, pip check, diff check passed. All five corpus
+hashes verified; synthetic hosts end in .invalid. Local changed-file
+allowlist and common secret-marker checks completed; existing private
+key test markers unchanged. This is not a comprehensive security audit.
+Authorized publication target is origin/main via normal fast-forward;
+actual publication identity is the Git commit and remote main SHA.
+No active testing, real HAR, credentials or private research included.
+No release-readiness or comparative superiority claim. Next G3 typed
+subject/resource candidate relationships. Local working branch retained.

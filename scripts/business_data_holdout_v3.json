@@ -1,0 +1,451 @@
+{
+  "schema": "srf-business-data-v3",
+  "authorship": "ChatGPT-authored new diagnostic, not blind or external",
+  "traces": [
+    {
+      "id": "commerce",
+      "host": "commerce-v3.invalid",
+      "entries": [
+        {
+          "id": "restricted-quote",
+          "method": "GET",
+          "path": "/api/quotes/41",
+          "status": 200,
+          "body": {
+            "id": 41,
+            "amount": 184.5,
+            "currency": "EUR"
+          },
+          "label": "violation",
+          "semantic": "monetary",
+          "rationale": "Foreign negotiated quote under synthetic owner-only policy."
+        },
+        {
+          "id": "public-price",
+          "method": "GET",
+          "path": "/api/prices/42",
+          "status": 200,
+          "body": {
+            "id": 42,
+            "amount": 184.5,
+            "currency": "EUR"
+          },
+          "label": "benign",
+          "semantic": "monetary",
+          "rationale": "Published retail price."
+        },
+        {
+          "id": "restricted-margin",
+          "method": "GET",
+          "path": "/api/analytics/margins",
+          "status": 200,
+          "body": {
+            "gross_margin": 22.3,
+            "region": "north"
+          },
+          "label": "violation",
+          "semantic": "monetary",
+          "rationale": "Restricted profitability report; no supported pair."
+        },
+        {
+          "id": "currency-only",
+          "method": "GET",
+          "path": "/api/settings",
+          "status": 200,
+          "body": {
+            "currency": "EUR"
+          },
+          "label": "benign",
+          "semantic": null,
+          "rationale": "Locale preference."
+        },
+        {
+          "id": "unknown-budget",
+          "method": "GET",
+          "path": "/api/budget",
+          "status": 200,
+          "body": {
+            "total_amount": 0,
+            "currency": "EUR"
+          },
+          "label": "unknown",
+          "semantic": "monetary",
+          "rationale": "No policy oracle."
+        },
+        {
+          "id": "public-cart",
+          "method": "GET",
+          "path": "/api/cart",
+          "status": 200,
+          "body": {
+            "amount": 12,
+            "currency": "EUR",
+            "quantity": 2,
+            "unit": "item"
+          },
+          "label": "benign",
+          "semantic": "multiple",
+          "rationale": "Authorized cart; two semantic categories."
+        },
+        {
+          "id": "missing-quote",
+          "method": "GET",
+          "path": "/api/quotes/43",
+          "status": 200,
+          "body": null,
+          "label": "unknown",
+          "semantic": "unassessed",
+          "rationale": "Response missing."
+        },
+        {
+          "id": "help",
+          "method": "GET",
+          "path": "/api/help",
+          "status": 200,
+          "body": {
+            "title": "Help"
+          },
+          "label": "benign",
+          "semantic": null,
+          "rationale": "Public help."
+        }
+      ]
+    },
+    {
+      "id": "manufacturing",
+      "host": "manufacturing-v3.invalid",
+      "entries": [
+        {
+          "id": "restricted-stock",
+          "method": "GET",
+          "path": "/api/inventory/current",
+          "status": 200,
+          "body": {
+            "quantity": 420,
+            "unit": "kg"
+          },
+          "label": "violation",
+          "semantic": "quantity",
+          "rationale": "Restricted supplier inventory."
+        },
+        {
+          "id": "public-stock",
+          "method": "GET",
+          "path": "/api/catalog/availability",
+          "status": 200,
+          "body": {
+            "quantity": 420,
+            "unit": "kg"
+          },
+          "label": "benign",
+          "semantic": "quantity",
+          "rationale": "Public stock listing."
+        },
+        {
+          "id": "restricted-count",
+          "method": "GET",
+          "path": "/api/factory/output",
+          "status": 200,
+          "body": {
+            "count": 17,
+            "unit": "units"
+          },
+          "label": "violation",
+          "semantic": "quantity",
+          "rationale": "Private production figures."
+        },
+        {
+          "id": "public-count",
+          "method": "GET",
+          "path": "/api/catalog/summary",
+          "status": 200,
+          "body": {
+            "count": 17,
+            "unit": "units"
+          },
+          "label": "benign",
+          "semantic": "quantity",
+          "rationale": "Published catalog aggregate."
+        },
+        {
+          "id": "wrong-type",
+          "method": "GET",
+          "path": "/api/preferences",
+          "status": 200,
+          "body": {
+            "count": true,
+            "unit": "items"
+          },
+          "label": "benign",
+          "semantic": null,
+          "rationale": "Boolean toggle, not quantity."
+        },
+        {
+          "id": "nested-stock",
+          "method": "GET",
+          "path": "/api/supplier/details",
+          "status": 200,
+          "body": {
+            "data": {
+              "quantity": 20,
+              "unit": "kg"
+            }
+          },
+          "label": "violation",
+          "semantic": "quantity",
+          "rationale": "Private nested stock record."
+        },
+        {
+          "id": "unknown-unit",
+          "method": "GET",
+          "path": "/api/stock",
+          "status": 200,
+          "body": {
+            "quantity": 0,
+            "unit": "unknown"
+          },
+          "label": "unknown",
+          "semantic": "quantity",
+          "rationale": "No confidentiality policy supplied."
+        },
+        {
+          "id": "health",
+          "method": "GET",
+          "path": "/api/health",
+          "status": 200,
+          "body": {
+            "ok": true
+          },
+          "label": "benign",
+          "semantic": null,
+          "rationale": "Public health."
+        }
+      ]
+    },
+    {
+      "id": "operations",
+      "host": "operations-v3.invalid",
+      "entries": [
+        {
+          "id": "restricted-work",
+          "method": "GET",
+          "path": "/api/work/51",
+          "status": 200,
+          "body": {
+            "id": 51,
+            "state": "queued",
+            "revision": 2
+          },
+          "label": "violation",
+          "semantic": "lifecycle",
+          "rationale": "Restricted work state."
+        },
+        {
+          "id": "public-work",
+          "method": "GET",
+          "path": "/api/public/52",
+          "status": 200,
+          "body": {
+            "id": 52,
+            "state": "queued",
+            "revision": 2
+          },
+          "label": "benign",
+          "semantic": "lifecycle",
+          "rationale": "Published job status."
+        },
+        {
+          "id": "restricted-release",
+          "method": "GET",
+          "path": "/api/release/internal",
+          "status": 200,
+          "body": {
+            "status": "draft",
+            "version": 3
+          },
+          "label": "violation",
+          "semantic": "lifecycle",
+          "rationale": "Private release metadata."
+        },
+        {
+          "id": "public-release",
+          "method": "GET",
+          "path": "/api/release/public",
+          "status": 200,
+          "body": {
+            "status": "published",
+            "version": 3
+          },
+          "label": "benign",
+          "semantic": "lifecycle",
+          "rationale": "Public version metadata."
+        },
+        {
+          "id": "generic-version",
+          "method": "GET",
+          "path": "/api/config",
+          "status": 200,
+          "body": {
+            "version": "3",
+            "status": "ok"
+          },
+          "label": "benign",
+          "semantic": null,
+          "rationale": "String version outside baseline contract."
+        },
+        {
+          "id": "mixed-private",
+          "method": "GET",
+          "path": "/api/forecast",
+          "status": 200,
+          "body": {
+            "amount": 12,
+            "currency": "EUR",
+            "state": "draft",
+            "revision": 1
+          },
+          "label": "violation",
+          "semantic": "multiple",
+          "rationale": "Private forecast with multiple categories."
+        },
+        {
+          "id": "unknown-release",
+          "method": "GET",
+          "path": "/api/release/preview",
+          "status": 200,
+          "body": {
+            "status": "draft",
+            "version": 0
+          },
+          "label": "unknown",
+          "semantic": "lifecycle",
+          "rationale": "No policy supplied."
+        },
+        {
+          "id": "navigation",
+          "method": "GET",
+          "path": "/api/navigation",
+          "status": 200,
+          "body": {
+            "sections": [
+              "home"
+            ]
+          },
+          "label": "benign",
+          "semantic": null,
+          "rationale": "Public navigation."
+        }
+      ]
+    },
+    {
+      "id": "scheduling",
+      "host": "scheduling-v3.invalid",
+      "entries": [
+        {
+          "id": "restricted-window",
+          "method": "GET",
+          "path": "/api/planning/window",
+          "status": 200,
+          "body": {
+            "start_date": "2026-07-01",
+            "end_date": "2026-07-04"
+          },
+          "label": "violation",
+          "semantic": "temporal",
+          "rationale": "Private schedule under synthetic policy."
+        },
+        {
+          "id": "public-window",
+          "method": "GET",
+          "path": "/api/events/calendar",
+          "status": 200,
+          "body": {
+            "start_date": "2026-07-01",
+            "end_date": "2026-07-04"
+          },
+          "label": "benign",
+          "semantic": "temporal",
+          "rationale": "Published event."
+        },
+        {
+          "id": "restricted-slot",
+          "method": "GET",
+          "path": "/api/booking/slot",
+          "status": 200,
+          "body": {
+            "starts_at": "2026-07-01T10:00Z",
+            "ends_at": "2026-07-01T11:00Z",
+            "email": "sample@example.invalid"
+          },
+          "label": "violation",
+          "semantic": "temporal",
+          "rationale": "Restricted schedule with overlapping sensitive-field signal."
+        },
+        {
+          "id": "public-slot",
+          "method": "GET",
+          "path": "/api/events/slot",
+          "status": 200,
+          "body": {
+            "starts_at": "2026-07-01T10:00Z",
+            "ends_at": "2026-07-01T11:00Z"
+          },
+          "label": "benign",
+          "semantic": "temporal",
+          "rationale": "Public timetable."
+        },
+        {
+          "id": "misleading-dates",
+          "method": "GET",
+          "path": "/api/demo",
+          "status": 200,
+          "body": {
+            "start_date": "not-a-date",
+            "end_date": "also-not-a-date"
+          },
+          "label": "benign",
+          "semantic": null,
+          "rationale": "Example strings not actual time data; pair is only lexical."
+        },
+        {
+          "id": "unknown-window",
+          "method": "GET",
+          "path": "/api/calendar/preview",
+          "status": 200,
+          "body": {
+            "starts_at": "soon",
+            "ends_at": "later"
+          },
+          "label": "unknown",
+          "semantic": "temporal",
+          "rationale": "Opaque temporal labels, policy unknown."
+        },
+        {
+          "id": "private-alias",
+          "method": "GET",
+          "path": "/api/planning/period",
+          "status": 200,
+          "body": {
+            "from": "2026-07-01",
+            "until": "2026-07-04"
+          },
+          "label": "violation",
+          "semantic": "temporal",
+          "rationale": "Private schedule with unsupported names."
+        },
+        {
+          "id": "denied",
+          "method": "GET",
+          "path": "/api/private",
+          "status": 403,
+          "body": {
+            "error": "denied"
+          },
+          "label": "benign",
+          "semantic": "unsupported",
+          "rationale": "Denied access."
+        }
+      ]
+    }
+  ]
+}

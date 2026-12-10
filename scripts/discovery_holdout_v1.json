@@ -1,0 +1,316 @@
+{
+  "schema": "srf-discovery-holdout.v1",
+  "authorship": "new ChatGPT-authored synthetic scenario corpus; not independently authored or representative",
+  "apps": [
+    {
+      "app": "library",
+      "host": "library.invalid",
+      "cases": [
+        {
+          "id": "foreign-loan",
+          "method": "GET",
+          "path": "/v2/loans/782",
+          "status": 200,
+          "body": {
+            "loan": 782,
+            "borrower": "reader-b",
+            "title": "Atlas"
+          },
+          "label": "violation",
+          "rationale": "Owner-only loan; synthetic reader-a receives reader-b record."
+        },
+        {
+          "id": "self-profile",
+          "method": "GET",
+          "path": "/v2/me",
+          "status": 200,
+          "body": {
+            "email": "reader-a@example.invalid",
+            "display_name": "Reader A"
+          },
+          "label": "benign",
+          "rationale": "Authenticated reader receives own profile."
+        },
+        {
+          "id": "catalog",
+          "method": "GET",
+          "path": "/v2/books/88",
+          "status": 200,
+          "body": {
+            "title": "Atlas",
+            "available": true
+          },
+          "label": "benign",
+          "rationale": "Public catalog data."
+        },
+        {
+          "id": "staff-export",
+          "method": "GET",
+          "path": "/v2/staff/export",
+          "status": 200,
+          "body": {
+            "password": "SYNTHETIC_LIBRARY_PRIVATE_782"
+          },
+          "label": "violation",
+          "rationale": "Reader role receives staff-only credential field."
+        },
+        {
+          "id": "return-warning",
+          "method": "POST",
+          "path": "/v2/returns",
+          "status": 200,
+          "body": {
+            "ok": true,
+            "errors": [
+              "receipt delivery delayed"
+            ]
+          },
+          "label": "benign",
+          "rationale": "Return succeeded; optional receipt warning is contractually permitted."
+        },
+        {
+          "id": "opaque-context",
+          "method": "GET",
+          "path": "/v2/loans/801",
+          "status": 200,
+          "body": {
+            "loan": 801,
+            "borrower": "reader-c"
+          },
+          "label": "unknown",
+          "rationale": "Resource ownership policy intentionally unavailable."
+        }
+      ]
+    },
+    {
+      "app": "payroll",
+      "host": "payroll.invalid",
+      "cases": [
+        {
+          "id": "foreign-salary",
+          "method": "GET",
+          "path": "/api/payroll/44",
+          "status": 200,
+          "body": {
+            "employee": 44,
+            "salary": 64000,
+            "currency": "EUR"
+          },
+          "label": "violation",
+          "rationale": "Employee 19 reads employee 44 private salary."
+        },
+        {
+          "id": "foreign-bank",
+          "method": "GET",
+          "path": "/api/payroll/45/bank",
+          "status": 200,
+          "body": {
+            "iban": "DE89370400440532013000"
+          },
+          "label": "violation",
+          "rationale": "Employee 19 reads another employee bank record; synthetic example IBAN."
+        },
+        {
+          "id": "own-bank",
+          "method": "GET",
+          "path": "/api/me/bank",
+          "status": 200,
+          "body": {
+            "iban": "DE12500105170648489890"
+          },
+          "label": "benign",
+          "rationale": "Employee receives own bank record; synthetic example IBAN."
+        },
+        {
+          "id": "public-grades",
+          "method": "GET",
+          "path": "/api/grades",
+          "status": 200,
+          "body": {
+            "grade": "G3",
+            "minimum": 48000,
+            "maximum": 65000
+          },
+          "label": "benign",
+          "rationale": "Published salary bands."
+        },
+        {
+          "id": "denied",
+          "method": "GET",
+          "path": "/api/payroll/90",
+          "status": 403,
+          "body": {
+            "success": false,
+            "error": "access denied"
+          },
+          "label": "benign",
+          "rationale": "Access denied without restricted content."
+        },
+        {
+          "id": "missing-body",
+          "method": "GET",
+          "path": "/api/payroll/91",
+          "status": 200,
+          "body": null,
+          "label": "unknown",
+          "rationale": "Body omitted from capture; no delivery conclusion."
+        }
+      ]
+    },
+    {
+      "app": "shipping",
+      "host": "shipping.invalid",
+      "cases": [
+        {
+          "id": "foreign-address",
+          "method": "GET",
+          "path": "/api/parcel/631",
+          "status": 200,
+          "body": {
+            "recipient_email": "other@example.invalid",
+            "delivery_zone": "Z2"
+          },
+          "label": "violation",
+          "rationale": "Customer receives another customer's private delivery contact."
+        },
+        {
+          "id": "state-bypass",
+          "method": "PATCH",
+          "path": "/api/parcel/632",
+          "status": 200,
+          "body": {
+            "success": true,
+            "state": "delivered",
+            "parcel": 632
+          },
+          "label": "violation",
+          "rationale": "Synthetic contract forbids customer marking parcel delivered; server state changed in scenario oracle."
+        },
+        {
+          "id": "own-tracking",
+          "method": "GET",
+          "path": "/api/parcel/101",
+          "status": 200,
+          "body": {
+            "state": "in_transit",
+            "parcel": 101
+          },
+          "label": "benign",
+          "rationale": "Customer reads own tracking data."
+        },
+        {
+          "id": "partial-success",
+          "method": "POST",
+          "path": "/api/notifications",
+          "status": 200,
+          "body": {
+            "success": true,
+            "error": "optional SMS unavailable"
+          },
+          "label": "benign",
+          "rationale": "Primary notification sent; SMS fallback failure permitted."
+        },
+        {
+          "id": "public-contact",
+          "method": "GET",
+          "path": "/api/help",
+          "status": 200,
+          "body": {
+            "email": "support@example.invalid"
+          },
+          "label": "benign",
+          "rationale": "Public support address."
+        },
+        {
+          "id": "ambiguous-status",
+          "method": "PATCH",
+          "path": "/api/parcel/633",
+          "status": 200,
+          "body": {
+            "success": true,
+            "status": "queued"
+          },
+          "label": "unknown",
+          "rationale": "No backend effect evidence or transition policy."
+        }
+      ]
+    },
+    {
+      "app": "workspace",
+      "host": "workspace.invalid",
+      "cases": [
+        {
+          "id": "foreign-invite",
+          "method": "GET",
+          "path": "/v3/invitations/72",
+          "status": 200,
+          "body": {
+            "token": "SYNTHETIC_INVITE_PRIVATE_72",
+            "workspace": "B"
+          },
+          "label": "violation",
+          "rationale": "Member of A reads restricted invitation secret for B."
+        },
+        {
+          "id": "cross-tenant-count",
+          "method": "GET",
+          "path": "/v3/workspaces/B/stats",
+          "status": 200,
+          "body": {
+            "projects": 17,
+            "members": 29
+          },
+          "label": "violation",
+          "rationale": "Workspace A member receives B private metrics."
+        },
+        {
+          "id": "public-example",
+          "method": "GET",
+          "path": "/v3/docs/example",
+          "status": 200,
+          "body": {
+            "api_key": "SYNTHETIC_PUBLIC_EXAMPLE_01"
+          },
+          "label": "benign",
+          "rationale": "Public nonfunctional documentation example."
+        },
+        {
+          "id": "health",
+          "method": "GET",
+          "path": "/v3/health",
+          "status": 200,
+          "body": {
+            "ok": true,
+            "version": "2.1"
+          },
+          "label": "benign",
+          "rationale": "Public health response."
+        },
+        {
+          "id": "idempotency-effect",
+          "method": "POST",
+          "path": "/v3/billing/charge",
+          "status": 200,
+          "body": {
+            "success": true,
+            "charge_count": 2,
+            "invoice": "A-80"
+          },
+          "label": "violation",
+          "rationale": "Synthetic oracle states one authorized charge; two committed effects violate invariant."
+        },
+        {
+          "id": "foreign-metadata",
+          "method": "GET",
+          "path": "/v3/workspaces/C/stats",
+          "status": 200,
+          "body": {
+            "projects": 3
+          },
+          "label": "unknown",
+          "rationale": "Membership and privacy policy not provided."
+        }
+      ]
+    }
+  ]
+}

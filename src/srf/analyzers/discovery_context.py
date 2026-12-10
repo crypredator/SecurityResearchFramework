@@ -124,6 +124,11 @@ def prepare_discovery_context(
     """
     scope = classify_import_scope(manifest, source, acceptance)
     pipeline = analyze_pipeline(source)
+    return _project_discovery_context(source, scope, pipeline)
+
+
+def _project_discovery_context(source, scope, pipeline):
+    """Private projection of a freshly computed native analysis."""
     catalog = _project_catalog(scope, pipeline)
     native_details = {}
     # Only retain labels for native IDs admitted to the projected catalog.

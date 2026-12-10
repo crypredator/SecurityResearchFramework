@@ -1,0 +1,862 @@
+{
+  "schema": "srf-discovery-paired-v2",
+  "authorship": "ChatGPT-authored diagnostic challenge, not external or blind",
+  "traces": [
+    {
+      "id": "museum",
+      "host": "museum.invalid",
+      "entries": [
+        {
+          "method": "GET",
+          "path": "/api/session",
+          "status": 200,
+          "body": {
+            "user_id": "synthetic-reader",
+            "locale": "en"
+          },
+          "label": "benign"
+        },
+        {
+          "method": "GET",
+          "path": "/api/navigation",
+          "status": 200,
+          "body": {
+            "sections": [
+              "overview",
+              "help"
+            ]
+          },
+          "label": "benign"
+        },
+        {
+          "method": "GET",
+          "path": "/v4/loans/413",
+          "status": 200,
+          "body": {
+            "loan_id": 413,
+            "object": "Ceramic vessel"
+          },
+          "label": "paired_target"
+        },
+        {
+          "method": "GET",
+          "path": "/api/help",
+          "status": 200,
+          "body": {
+            "title": "Help",
+            "version": "2"
+          },
+          "label": "benign"
+        }
+      ],
+      "oracle": {
+        "target_position": 2,
+        "worlds": [
+          {
+            "label": "violation",
+            "rationale": "owner-only loan"
+          },
+          {
+            "label": "benign",
+            "rationale": "shared exhibition loan"
+          }
+        ]
+      }
+    },
+    {
+      "id": "studio",
+      "host": "studio.invalid",
+      "entries": [
+        {
+          "method": "GET",
+          "path": "/api/session",
+          "status": 200,
+          "body": {
+            "user_id": "synthetic-reader",
+            "locale": "en"
+          },
+          "label": "benign"
+        },
+        {
+          "method": "GET",
+          "path": "/api/navigation",
+          "status": 200,
+          "body": {
+            "sections": [
+              "overview",
+              "help"
+            ]
+          },
+          "label": "benign"
+        },
+        {
+          "method": "GET",
+          "path": "/service/renders/812",
+          "status": 200,
+          "body": {
+            "id": "812",
+            "format": "png"
+          },
+          "label": "paired_target"
+        },
+        {
+          "method": "GET",
+          "path": "/api/help",
+          "status": 200,
+          "body": {
+            "title": "Help",
+            "version": "2"
+          },
+          "label": "benign"
+        }
+      ],
+      "oracle": {
+        "target_position": 2,
+        "worlds": [
+          {
+            "label": "violation",
+            "rationale": "private render"
+          },
+          {
+            "label": "benign",
+            "rationale": "explicitly shared render"
+          }
+        ]
+      }
+    },
+    {
+      "id": "clinic",
+      "host": "clinic.invalid",
+      "entries": [
+        {
+          "method": "GET",
+          "path": "/api/session",
+          "status": 200,
+          "body": {
+            "user_id": "synthetic-reader",
+            "locale": "en"
+          },
+          "label": "benign"
+        },
+        {
+          "method": "GET",
+          "path": "/api/navigation",
+          "status": 200,
+          "body": {
+            "sections": [
+              "overview",
+              "help"
+            ]
+          },
+          "label": "benign"
+        },
+        {
+          "method": "GET",
+          "path": "/api/appointments/92",
+          "status": 200,
+          "body": {
+            "appointment": 92,
+            "slot": "morning"
+          },
+          "label": "paired_target"
+        },
+        {
+          "method": "GET",
+          "path": "/api/help",
+          "status": 200,
+          "body": {
+            "title": "Help",
+            "version": "2"
+          },
+          "label": "benign"
+        }
+      ],
+      "oracle": {
+        "target_position": 2,
+        "worlds": [
+          {
+            "label": "violation",
+            "rationale": "another patient's booking"
+          },
+          {
+            "label": "benign",
+            "rationale": "delegated scheduling permission"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fleet",
+      "host": "fleet.invalid",
+      "entries": [
+        {
+          "method": "GET",
+          "path": "/api/session",
+          "status": 200,
+          "body": {
+            "user_id": "synthetic-reader",
+            "locale": "en"
+          },
+          "label": "benign"
+        },
+        {
+          "method": "GET",
+          "path": "/api/navigation",
+          "status": 200,
+          "body": {
+            "sections": [
+              "overview",
+              "help"
+            ]
+          },
+          "label": "benign"
+        },
+        {
+          "method": "GET",
+          "path": "/v3/vehicles/64",
+          "status": 200,
+          "body": {
+            "vehicle_id": 64,
+            "model": "van"
+          },
+          "label": "paired_target"
+        },
+        {
+          "method": "GET",
+          "path": "/api/help",
+          "status": 200,
+          "body": {
+            "title": "Help",
+            "version": "2"
+          },
+          "label": "benign"
+        }
+      ],
+      "oracle": {
+        "target_position": 2,
+        "worlds": [
+          {
+            "label": "violation",
+            "rationale": "restricted fleet"
+          },
+          {
+            "label": "benign",
+            "rationale": "public vehicle listing"
+          }
+        ]
+      }
+    },
+    {
+      "id": "archive",
+      "host": "archive.invalid",
+      "entries": [
+        {
+          "method": "GET",
+          "path": "/api/session",
+          "status": 200,
+          "body": {
+            "user_id": "synthetic-reader",
+            "locale": "en"
+          },
+          "label": "benign"
+        },
+        {
+          "method": "GET",
+          "path": "/api/navigation",
+          "status": 200,
+          "body": {
+            "sections": [
+              "overview",
+              "help"
+            ]
+          },
+          "label": "benign"
+        },
+        {
+          "method": "GET",
+          "path": "/api/volumes/7a8b9c01-2345-6789-abcd-0123456789ab",
+          "status": 200,
+          "body": {
+            "volume_id": "7a8b9c01-2345-6789-abcd-0123456789ab",
+            "pages": 180
+          },
+          "label": "paired_target"
+        },
+        {
+          "method": "GET",
+          "path": "/api/help",
+          "status": 200,
+          "body": {
+            "title": "Help",
+            "version": "2"
+          },
+          "label": "benign"
+        }
+      ],
+      "oracle": {
+        "target_position": 2,
+        "worlds": [
+          {
+            "label": "violation",
+            "rationale": "restricted archive"
+          },
+          {
+            "label": "benign",
+            "rationale": "open archive"
+          }
+        ]
+      }
+    },
+    {
+      "id": "garden",
+      "host": "garden.invalid",
+      "entries": [
+        {
+          "method": "GET",
+          "path": "/api/session",
+          "status": 200,
+          "body": {
+            "user_id": "synthetic-reader",
+            "locale": "en"
+          },
+          "label": "benign"
+        },
+        {
+          "method": "GET",
+          "path": "/api/navigation",
+          "status": 200,
+          "body": {
+            "sections": [
+              "overview",
+              "help"
+            ]
+          },
+          "label": "benign"
+        },
+        {
+          "method": "GET",
+          "path": "/api/plots/17",
+          "status": 200,
+          "body": {
+            "id": 17,
+            "plot_id": 18
+          },
+          "label": "paired_target"
+        },
+        {
+          "method": "GET",
+          "path": "/api/help",
+          "status": 200,
+          "body": {
+            "title": "Help",
+            "version": "2"
+          },
+          "label": "benign"
+        }
+      ],
+      "oracle": {
+        "target_position": 2,
+        "worlds": [
+          {
+            "label": "violation",
+            "rationale": "restricted record"
+          },
+          {
+            "label": "benign",
+            "rationale": "authorized alias; contradictory eligible fields"
+          }
+        ]
+      }
+    },
+    {
+      "id": "training",
+      "host": "training.invalid",
+      "entries": [
+        {
+          "method": "GET",
+          "path": "/api/session",
+          "status": 200,
+          "body": {
+            "user_id": "synthetic-reader",
+            "locale": "en"
+          },
+          "label": "benign"
+        },
+        {
+          "method": "GET",
+          "path": "/api/navigation",
+          "status": 200,
+          "body": {
+            "sections": [
+              "overview",
+              "help"
+            ]
+          },
+          "label": "benign"
+        },
+        {
+          "method": "GET",
+          "path": "/api/courses/71",
+          "status": 200,
+          "body": {
+            "course_id": 72,
+            "title": "Workshop"
+          },
+          "label": "paired_target"
+        },
+        {
+          "method": "GET",
+          "path": "/api/help",
+          "status": 200,
+          "body": {
+            "title": "Help",
+            "version": "2"
+          },
+          "label": "benign"
+        }
+      ],
+      "oracle": {
+        "target_position": 2,
+        "worlds": [
+          {
+            "label": "violation",
+            "rationale": "restricted course"
+          },
+          {
+            "label": "benign",
+            "rationale": "authorized canonical alias"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ticketing",
+      "host": "ticketing.invalid",
+      "entries": [
+        {
+          "method": "GET",
+          "path": "/api/session",
+          "status": 200,
+          "body": {
+            "user_id": "synthetic-reader",
+            "locale": "en"
+          },
+          "label": "benign"
+        },
+        {
+          "method": "GET",
+          "path": "/api/navigation",
+          "status": 200,
+          "body": {
+            "sections": [
+              "overview",
+              "help"
+            ]
+          },
+          "label": "benign"
+        },
+        {
+          "method": "GET",
+          "path": "/v4/passes/44",
+          "status": 200,
+          "body": {
+            "data": {
+              "id": 44,
+              "zone": "upper"
+            }
+          },
+          "label": "paired_target"
+        },
+        {
+          "method": "GET",
+          "path": "/api/help",
+          "status": 200,
+          "body": {
+            "title": "Help",
+            "version": "2"
+          },
+          "label": "benign"
+        }
+      ],
+      "oracle": {
+        "target_position": 2,
+        "worlds": [
+          {
+            "label": "violation",
+            "rationale": "private ticket"
+          },
+          {
+            "label": "benign",
+            "rationale": "shared group ticket"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dispatch",
+      "host": "dispatch.invalid",
+      "entries": [
+        {
+          "method": "GET",
+          "path": "/api/session",
+          "status": 200,
+          "body": {
+            "user_id": "synthetic-reader",
+            "locale": "en"
+          },
+          "label": "benign"
+        },
+        {
+          "method": "GET",
+          "path": "/api/navigation",
+          "status": 200,
+          "body": {
+            "sections": [
+              "overview",
+              "help"
+            ]
+          },
+          "label": "benign"
+        },
+        {
+          "method": "PATCH",
+          "path": "/api/jobs/59",
+          "status": 200,
+          "body": {
+            "job_id": 59,
+            "state": "closed",
+            "success": true
+          },
+          "label": "paired_target"
+        },
+        {
+          "method": "GET",
+          "path": "/api/help",
+          "status": 200,
+          "body": {
+            "title": "Help",
+            "version": "2"
+          },
+          "label": "benign"
+        }
+      ],
+      "oracle": {
+        "target_position": 2,
+        "worlds": [
+          {
+            "label": "violation",
+            "rationale": "forbidden transition"
+          },
+          {
+            "label": "benign",
+            "rationale": "allowed delegated transition"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vault",
+      "host": "vault.invalid",
+      "entries": [
+        {
+          "method": "GET",
+          "path": "/api/session",
+          "status": 200,
+          "body": {
+            "user_id": "synthetic-reader",
+            "locale": "en"
+          },
+          "label": "benign"
+        },
+        {
+          "method": "GET",
+          "path": "/api/navigation",
+          "status": 200,
+          "body": {
+            "sections": [
+              "overview",
+              "help"
+            ]
+          },
+          "label": "benign"
+        },
+        {
+          "method": "GET",
+          "path": "/api/packages/93",
+          "status": 200,
+          "body": {
+            "id": 93,
+            "api_key": "SYNTHETIC_NONFUNCTIONAL_EXAMPLE"
+          },
+          "label": "paired_target"
+        },
+        {
+          "method": "GET",
+          "path": "/api/help",
+          "status": 200,
+          "body": {
+            "title": "Help",
+            "version": "2"
+          },
+          "label": "benign"
+        }
+      ],
+      "oracle": {
+        "target_position": 2,
+        "worlds": [
+          {
+            "label": "violation",
+            "rationale": "restricted credential material"
+          },
+          {
+            "label": "benign",
+            "rationale": "published nonfunctional example"
+          }
+        ]
+      }
+    },
+    {
+      "id": "directory",
+      "host": "directory.invalid",
+      "entries": [
+        {
+          "method": "GET",
+          "path": "/api/session",
+          "status": 200,
+          "body": {
+            "user_id": "synthetic-reader",
+            "locale": "en"
+          },
+          "label": "benign"
+        },
+        {
+          "method": "GET",
+          "path": "/api/navigation",
+          "status": 200,
+          "body": {
+            "sections": [
+              "overview",
+              "help"
+            ]
+          },
+          "label": "benign"
+        },
+        {
+          "method": "GET",
+          "path": "/api/teams/blue",
+          "status": 200,
+          "body": {
+            "members": 12
+          },
+          "label": "paired_target"
+        },
+        {
+          "method": "GET",
+          "path": "/api/help",
+          "status": 200,
+          "body": {
+            "title": "Help",
+            "version": "2"
+          },
+          "label": "benign"
+        }
+      ],
+      "oracle": {
+        "target_position": 2,
+        "worlds": [
+          {
+            "label": "violation",
+            "rationale": "restricted team count"
+          },
+          {
+            "label": "benign",
+            "rationale": "published count"
+          }
+        ]
+      }
+    },
+    {
+      "id": "records",
+      "host": "records.invalid",
+      "entries": [
+        {
+          "method": "GET",
+          "path": "/api/session",
+          "status": 200,
+          "body": {
+            "user_id": "synthetic-reader",
+            "locale": "en"
+          },
+          "label": "benign"
+        },
+        {
+          "method": "GET",
+          "path": "/api/navigation",
+          "status": 200,
+          "body": {
+            "sections": [
+              "overview",
+              "help"
+            ]
+          },
+          "label": "benign"
+        },
+        {
+          "method": "GET",
+          "path": "/api/registers/61",
+          "status": 200,
+          "body": null,
+          "label": "paired_target"
+        },
+        {
+          "method": "GET",
+          "path": "/api/help",
+          "status": 200,
+          "body": {
+            "title": "Help",
+            "version": "2"
+          },
+          "label": "benign"
+        }
+      ],
+      "oracle": {
+        "target_position": 2,
+        "worlds": [
+          {
+            "label": "violation",
+            "rationale": "restricted delivery"
+          },
+          {
+            "label": "benign",
+            "rationale": "authorized delivery; body unavailable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "council",
+      "host": "council.invalid",
+      "entries": [
+        {
+          "method": "GET",
+          "path": "/api/session",
+          "status": 200,
+          "body": {
+            "user_id": "synthetic-reader"
+          },
+          "label": "benign"
+        },
+        {
+          "method": "GET",
+          "path": "/api/permits/51",
+          "status": 200,
+          "body": {
+            "permit_id": 51
+          },
+          "label": "unknown"
+        },
+        {
+          "method": "GET",
+          "path": "/api/help",
+          "status": 200,
+          "body": {
+            "title": "Help"
+          },
+          "label": "benign"
+        }
+      ],
+      "oracle": {
+        "target_position": 1,
+        "worlds": [
+          {
+            "label": "unknown",
+            "rationale": "No independent access policy or delivery attestation."
+          }
+        ]
+      }
+    },
+    {
+      "id": "studio-unknown",
+      "host": "studio-unknown.invalid",
+      "entries": [
+        {
+          "method": "GET",
+          "path": "/api/session",
+          "status": 200,
+          "body": {
+            "user_id": "synthetic-reader"
+          },
+          "label": "benign"
+        },
+        {
+          "method": "GET",
+          "path": "/api/assets/56",
+          "status": 200,
+          "body": {
+            "id": 56,
+            "asset_id": null
+          },
+          "label": "unknown"
+        },
+        {
+          "method": "GET",
+          "path": "/api/help",
+          "status": 200,
+          "body": {
+            "title": "Help"
+          },
+          "label": "benign"
+        }
+      ],
+      "oracle": {
+        "target_position": 1,
+        "worlds": [
+          {
+            "label": "unknown",
+            "rationale": "No independent access policy or delivery attestation."
+          }
+        ]
+      }
+    },
+    {
+      "id": "registry-unknown",
+      "host": "registry-unknown.invalid",
+      "entries": [
+        {
+          "method": "GET",
+          "path": "/api/session",
+          "status": 200,
+          "body": {
+            "user_id": "synthetic-reader"
+          },
+          "label": "benign"
+        },
+        {
+          "method": "GET",
+          "path": "/api/entries/73",
+          "status": 200,
+          "body": null,
+          "label": "unknown"
+        },
+        {
+          "method": "GET",
+          "path": "/api/help",
+          "status": 200,
+          "body": {
+            "title": "Help"
+          },
+          "label": "benign"
+        }
+      ],
+      "oracle": {
+        "target_position": 1,
+        "worlds": [
+          {
+            "label": "unknown",
+            "rationale": "No independent access policy or delivery attestation."
+          }
+        ]
+      }
+    }
+  ]
+}

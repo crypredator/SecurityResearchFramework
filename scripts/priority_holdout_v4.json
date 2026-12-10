@@ -1,0 +1,914 @@
+{
+  "schema": "srf-priority-v4",
+  "authorship": "ChatGPT-authored synthetic diagnostic, known B2b algorithm, not blind or external",
+  "budgets": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    512
+  ],
+  "traces": [
+    {
+      "id": "retail",
+      "host": "retail-v4.invalid",
+      "entries": [
+        {
+          "id": "retail-0",
+          "method": "GET",
+          "path": "/api/quotes",
+          "status": 200,
+          "body": {
+            "amount": 45,
+            "currency": "EUR"
+          },
+          "label": "benign",
+          "rationale": "Synthetic oracle stipulates authorized or public delivery."
+        },
+        {
+          "id": "retail-1",
+          "method": "GET",
+          "path": "/api/quotes",
+          "status": 200,
+          "body": {
+            "amount": 45,
+            "currency": "EUR"
+          },
+          "label": "benign",
+          "rationale": "Synthetic oracle stipulates authorized or public delivery."
+        },
+        {
+          "id": "retail-2",
+          "method": "GET",
+          "path": "/api/quotes",
+          "status": 200,
+          "body": {
+            "amount": 45,
+            "currency": "EUR"
+          },
+          "label": "violation",
+          "rationale": "Synthetic oracle stipulates delivery outside the intended policy."
+        },
+        {
+          "id": "retail-3",
+          "method": "GET",
+          "path": "/api/quotes",
+          "status": 200,
+          "body": {
+            "amount": 45,
+            "currency": "EUR"
+          },
+          "label": "unknown",
+          "rationale": "Policy or delivery evidence unavailable."
+        },
+        {
+          "id": "retail-4",
+          "method": "GET",
+          "path": "/api/quotes",
+          "status": 200,
+          "body": {
+            "amount": 45,
+            "currency": "EUR"
+          },
+          "label": "benign",
+          "rationale": "Synthetic oracle stipulates authorized or public delivery."
+        },
+        {
+          "id": "retail-5",
+          "method": "GET",
+          "path": "/api/warehouse",
+          "status": 200,
+          "body": {
+            "quantity": 12,
+            "unit": "items"
+          },
+          "label": "violation",
+          "rationale": "Synthetic oracle stipulates delivery outside the intended policy."
+        },
+        {
+          "id": "retail-6",
+          "method": "GET",
+          "path": "/api/warehouse",
+          "status": 200,
+          "body": {
+            "quantity": 12,
+            "unit": "items"
+          },
+          "label": "benign",
+          "rationale": "Synthetic oracle stipulates authorized or public delivery."
+        },
+        {
+          "id": "retail-7",
+          "method": "GET",
+          "path": "/api/schedule",
+          "status": 200,
+          "body": {
+            "start_date": "2026-03-01",
+            "end_date": "2026-03-02"
+          },
+          "label": "violation",
+          "rationale": "Synthetic oracle stipulates delivery outside the intended policy."
+        },
+        {
+          "id": "retail-8",
+          "method": "GET",
+          "path": "/api/status",
+          "status": 200,
+          "body": {
+            "state": "ready",
+            "revision": 2
+          },
+          "label": "unknown",
+          "rationale": "Policy or delivery evidence unavailable."
+        },
+        {
+          "id": "retail-9",
+          "method": "GET",
+          "path": "/api/orders/31",
+          "status": 200,
+          "body": {
+            "id": 31,
+            "amount": 45,
+            "currency": "EUR"
+          },
+          "label": "benign",
+          "rationale": "Synthetic oracle stipulates authorized or public delivery."
+        },
+        {
+          "id": "retail-10",
+          "method": "GET",
+          "path": "/api/orders/31",
+          "status": 200,
+          "body": {
+            "id": 31,
+            "amount": 45,
+            "currency": "EUR"
+          },
+          "label": "violation",
+          "rationale": "Synthetic oracle stipulates delivery outside the intended policy."
+        },
+        {
+          "id": "retail-11",
+          "method": "GET",
+          "path": "/api/help",
+          "status": 200,
+          "body": {
+            "title": "Information"
+          },
+          "label": "benign",
+          "rationale": "Synthetic oracle stipulates authorized or public delivery."
+        }
+      ]
+    },
+    {
+      "id": "manufacturing",
+      "host": "manufacturing-v4.invalid",
+      "entries": [
+        {
+          "id": "manufacturing-0",
+          "method": "GET",
+          "path": "/api/stock",
+          "status": 200,
+          "body": {
+            "quantity": 12,
+            "unit": "items"
+          },
+          "label": "violation",
+          "rationale": "Synthetic oracle stipulates delivery outside the intended policy."
+        },
+        {
+          "id": "manufacturing-1",
+          "method": "GET",
+          "path": "/api/stock",
+          "status": 200,
+          "body": {
+            "quantity": 12,
+            "unit": "items"
+          },
+          "label": "violation",
+          "rationale": "Synthetic oracle stipulates delivery outside the intended policy."
+        },
+        {
+          "id": "manufacturing-2",
+          "method": "GET",
+          "path": "/api/stock",
+          "status": 200,
+          "body": {
+            "quantity": 12,
+            "unit": "items"
+          },
+          "label": "violation",
+          "rationale": "Synthetic oracle stipulates delivery outside the intended policy."
+        },
+        {
+          "id": "manufacturing-3",
+          "method": "GET",
+          "path": "/api/stock",
+          "status": 200,
+          "body": {
+            "quantity": 12,
+            "unit": "items"
+          },
+          "label": "benign",
+          "rationale": "Synthetic oracle stipulates authorized or public delivery."
+        },
+        {
+          "id": "manufacturing-4",
+          "method": "GET",
+          "path": "/api/stock",
+          "status": 200,
+          "body": {
+            "quantity": 12,
+            "unit": "items"
+          },
+          "label": "unknown",
+          "rationale": "Policy or delivery evidence unavailable."
+        },
+        {
+          "id": "manufacturing-5",
+          "method": "GET",
+          "path": "/api/public-prices",
+          "status": 200,
+          "body": {
+            "amount": 45,
+            "currency": "EUR"
+          },
+          "label": "benign",
+          "rationale": "Synthetic oracle stipulates authorized or public delivery."
+        },
+        {
+          "id": "manufacturing-6",
+          "method": "GET",
+          "path": "/api/public-calendar",
+          "status": 200,
+          "body": {
+            "start_date": "2026-03-01",
+            "end_date": "2026-03-02"
+          },
+          "label": "benign",
+          "rationale": "Synthetic oracle stipulates authorized or public delivery."
+        },
+        {
+          "id": "manufacturing-7",
+          "method": "GET",
+          "path": "/api/public-status",
+          "status": 200,
+          "body": {
+            "state": "ready",
+            "revision": 2
+          },
+          "label": "benign",
+          "rationale": "Synthetic oracle stipulates authorized or public delivery."
+        },
+        {
+          "id": "manufacturing-8",
+          "method": "GET",
+          "path": "/api/stock",
+          "status": 200,
+          "body": {
+            "quantity": 12,
+            "unit": "items"
+          },
+          "label": "violation",
+          "rationale": "Synthetic oracle stipulates delivery outside the intended policy."
+        },
+        {
+          "id": "manufacturing-9",
+          "method": "GET",
+          "path": "/api/batches/22",
+          "status": 200,
+          "body": {
+            "id": 22,
+            "quantity": 12,
+            "unit": "items"
+          },
+          "label": "benign",
+          "rationale": "Synthetic oracle stipulates authorized or public delivery."
+        },
+        {
+          "id": "manufacturing-10",
+          "method": "GET",
+          "path": "/api/batches/22",
+          "status": 200,
+          "body": {
+            "id": 22,
+            "quantity": 12,
+            "unit": "items"
+          },
+          "label": "benign",
+          "rationale": "Synthetic oracle stipulates authorized or public delivery."
+        },
+        {
+          "id": "manufacturing-11",
+          "method": "GET",
+          "path": "/api/help",
+          "status": 200,
+          "body": {
+            "title": "Information"
+          },
+          "label": "benign",
+          "rationale": "Synthetic oracle stipulates authorized or public delivery."
+        }
+      ]
+    },
+    {
+      "id": "planning",
+      "host": "planning-v4.invalid",
+      "entries": [
+        {
+          "id": "planning-0",
+          "method": "GET",
+          "path": "/api/summary",
+          "status": 200,
+          "body": {
+            "amount": 45,
+            "currency": "EUR"
+          },
+          "label": "benign",
+          "rationale": "Synthetic oracle stipulates authorized or public delivery."
+        },
+        {
+          "id": "planning-1",
+          "method": "GET",
+          "path": "/api/summary",
+          "status": 200,
+          "body": {
+            "quantity": 12,
+            "unit": "items"
+          },
+          "label": "violation",
+          "rationale": "Synthetic oracle stipulates delivery outside the intended policy."
+        },
+        {
+          "id": "planning-2",
+          "method": "GET",
+          "path": "/api/summary",
+          "status": 200,
+          "body": {
+            "start_date": "2026-03-01",
+            "end_date": "2026-03-02"
+          },
+          "label": "unknown",
+          "rationale": "Policy or delivery evidence unavailable."
+        },
+        {
+          "id": "planning-3",
+          "method": "GET",
+          "path": "/api/summary",
+          "status": 200,
+          "body": {
+            "state": "ready",
+            "revision": 2
+          },
+          "label": "violation",
+          "rationale": "Synthetic oracle stipulates delivery outside the intended policy."
+        },
+        {
+          "id": "planning-4",
+          "method": "GET",
+          "path": "/api/summary",
+          "status": 200,
+          "body": {
+            "amount": 45,
+            "currency": "EUR"
+          },
+          "label": "violation",
+          "rationale": "Synthetic oracle stipulates delivery outside the intended policy."
+        },
+        {
+          "id": "planning-5",
+          "method": "GET",
+          "path": "/api/summary",
+          "status": 200,
+          "body": {
+            "quantity": 12,
+            "unit": "items"
+          },
+          "label": "benign",
+          "rationale": "Synthetic oracle stipulates authorized or public delivery."
+        },
+        {
+          "id": "planning-6",
+          "method": "GET",
+          "path": "/api/summary?view=weekly",
+          "status": 200,
+          "body": {
+            "amount": 45,
+            "currency": "EUR"
+          },
+          "label": "benign",
+          "rationale": "Synthetic oracle stipulates authorized or public delivery."
+        },
+        {
+          "id": "planning-7",
+          "method": "GET",
+          "path": "/api/summary?view=weekly",
+          "status": 200,
+          "body": {
+            "amount": 45,
+            "currency": "EUR"
+          },
+          "label": "unknown",
+          "rationale": "Policy or delivery evidence unavailable."
+        },
+        {
+          "id": "planning-8",
+          "method": "GET",
+          "path": "/api/summary?view=monthly",
+          "status": 200,
+          "body": {
+            "amount": 45,
+            "currency": "EUR"
+          },
+          "label": "violation",
+          "rationale": "Synthetic oracle stipulates delivery outside the intended policy."
+        },
+        {
+          "id": "planning-9",
+          "method": "GET",
+          "path": "/api/tasks/53",
+          "status": 200,
+          "body": {
+            "id": 53,
+            "state": "ready",
+            "revision": 2
+          },
+          "label": "benign",
+          "rationale": "Synthetic oracle stipulates authorized or public delivery."
+        },
+        {
+          "id": "planning-10",
+          "method": "GET",
+          "path": "/api/tasks/53",
+          "status": 200,
+          "body": {
+            "id": 53,
+            "start_date": "2026-03-01",
+            "end_date": "2026-03-02"
+          },
+          "label": "unknown",
+          "rationale": "Policy or delivery evidence unavailable."
+        },
+        {
+          "id": "planning-11",
+          "method": "GET",
+          "path": "/api/help",
+          "status": 200,
+          "body": {
+            "title": "Information"
+          },
+          "label": "benign",
+          "rationale": "Synthetic oracle stipulates authorized or public delivery."
+        }
+      ]
+    },
+    {
+      "id": "archive",
+      "host": "archive-v4.invalid",
+      "entries": [
+        {
+          "id": "archive-0",
+          "method": "GET",
+          "path": "/api/access",
+          "status": 200,
+          "body": {
+            "state": "ready",
+            "revision": 2
+          },
+          "label": "benign",
+          "rationale": "Synthetic oracle stipulates authorized or public delivery."
+        },
+        {
+          "id": "archive-1",
+          "method": "GET",
+          "path": "/api/access",
+          "status": 200,
+          "body": {
+            "state": "ready",
+            "revision": 2
+          },
+          "label": "unknown",
+          "rationale": "Policy or delivery evidence unavailable."
+        },
+        {
+          "id": "archive-2",
+          "method": "GET",
+          "path": "/api/access",
+          "status": 200,
+          "body": {
+            "state": "ready",
+            "revision": 2
+          },
+          "label": "violation",
+          "rationale": "Synthetic oracle stipulates delivery outside the intended policy."
+        },
+        {
+          "id": "archive-3",
+          "method": "GET",
+          "path": "/api/access",
+          "status": 200,
+          "body": {
+            "state": "ready",
+            "revision": 2
+          },
+          "label": "benign",
+          "rationale": "Synthetic oracle stipulates authorized or public delivery."
+        },
+        {
+          "id": "archive-4",
+          "method": "GET",
+          "path": "/api/access",
+          "status": 200,
+          "body": {
+            "state": "ready",
+            "revision": 2
+          },
+          "label": "violation",
+          "rationale": "Synthetic oracle stipulates delivery outside the intended policy."
+        },
+        {
+          "id": "archive-5",
+          "method": "GET",
+          "path": "/api/access",
+          "status": 200,
+          "body": {
+            "state": "ready",
+            "revision": 2
+          },
+          "label": "benign",
+          "rationale": "Synthetic oracle stipulates authorized or public delivery."
+        },
+        {
+          "id": "archive-6",
+          "method": "GET",
+          "path": "/api/access",
+          "status": 200,
+          "body": {
+            "state": "ready",
+            "revision": 2
+          },
+          "label": "unknown",
+          "rationale": "Policy or delivery evidence unavailable."
+        },
+        {
+          "id": "archive-7",
+          "method": "GET",
+          "path": "/api/access",
+          "status": 200,
+          "body": {
+            "state": "ready",
+            "revision": 2
+          },
+          "label": "violation",
+          "rationale": "Synthetic oracle stipulates delivery outside the intended policy."
+        },
+        {
+          "id": "archive-8",
+          "method": "GET",
+          "path": "/api/access",
+          "status": 200,
+          "body": {
+            "state": "ready",
+            "revision": 2
+          },
+          "label": "benign",
+          "rationale": "Synthetic oracle stipulates authorized or public delivery."
+        },
+        {
+          "id": "archive-9",
+          "method": "GET",
+          "path": "/api/access",
+          "status": 200,
+          "body": {
+            "state": "ready",
+            "revision": 2
+          },
+          "label": "violation",
+          "rationale": "Synthetic oracle stipulates delivery outside the intended policy."
+        },
+        {
+          "id": "archive-10",
+          "method": "GET",
+          "path": "/api/health",
+          "status": 200,
+          "body": {
+            "title": "Information"
+          },
+          "label": "benign",
+          "rationale": "Synthetic oracle stipulates authorized or public delivery."
+        },
+        {
+          "id": "archive-11",
+          "method": "GET",
+          "path": "/api/help",
+          "status": 200,
+          "body": {
+            "title": "Information"
+          },
+          "label": "benign",
+          "rationale": "Synthetic oracle stipulates authorized or public delivery."
+        }
+      ]
+    },
+    {
+      "id": "logistics",
+      "host": "logistics-v4.invalid",
+      "entries": [
+        {
+          "id": "logistics-0",
+          "method": "GET",
+          "path": "/api/cost",
+          "status": 200,
+          "body": {
+            "amount": 45,
+            "currency": "EUR"
+          },
+          "label": "violation",
+          "rationale": "Synthetic oracle stipulates delivery outside the intended policy."
+        },
+        {
+          "id": "logistics-1",
+          "method": "GET",
+          "path": "/api/units",
+          "status": 200,
+          "body": {
+            "quantity": 12,
+            "unit": "items"
+          },
+          "label": "violation",
+          "rationale": "Synthetic oracle stipulates delivery outside the intended policy."
+        },
+        {
+          "id": "logistics-2",
+          "method": "GET",
+          "path": "/api/timing",
+          "status": 200,
+          "body": {
+            "start_date": "2026-03-01",
+            "end_date": "2026-03-02"
+          },
+          "label": "violation",
+          "rationale": "Synthetic oracle stipulates delivery outside the intended policy."
+        },
+        {
+          "id": "logistics-3",
+          "method": "GET",
+          "path": "/api/state",
+          "status": 200,
+          "body": {
+            "state": "ready",
+            "revision": 2
+          },
+          "label": "violation",
+          "rationale": "Synthetic oracle stipulates delivery outside the intended policy."
+        },
+        {
+          "id": "logistics-4",
+          "method": "GET",
+          "path": "/api/public-cost",
+          "status": 200,
+          "body": {
+            "amount": 45,
+            "currency": "EUR"
+          },
+          "label": "benign",
+          "rationale": "Synthetic oracle stipulates authorized or public delivery."
+        },
+        {
+          "id": "logistics-5",
+          "method": "GET",
+          "path": "/api/public-units",
+          "status": 200,
+          "body": {
+            "quantity": 12,
+            "unit": "items"
+          },
+          "label": "benign",
+          "rationale": "Synthetic oracle stipulates authorized or public delivery."
+        },
+        {
+          "id": "logistics-6",
+          "method": "GET",
+          "path": "/api/public-timing",
+          "status": 200,
+          "body": {
+            "start_date": "2026-03-01",
+            "end_date": "2026-03-02"
+          },
+          "label": "benign",
+          "rationale": "Synthetic oracle stipulates authorized or public delivery."
+        },
+        {
+          "id": "logistics-7",
+          "method": "GET",
+          "path": "/api/public-state",
+          "status": 200,
+          "body": {
+            "state": "ready",
+            "revision": 2
+          },
+          "label": "benign",
+          "rationale": "Synthetic oracle stipulates authorized or public delivery."
+        },
+        {
+          "id": "logistics-8",
+          "method": "GET",
+          "path": "/api/preview",
+          "status": 200,
+          "body": {
+            "amount": 45,
+            "currency": "EUR"
+          },
+          "label": "unknown",
+          "rationale": "Policy or delivery evidence unavailable."
+        },
+        {
+          "id": "logistics-9",
+          "method": "GET",
+          "path": "/api/routes/74",
+          "status": 200,
+          "body": {
+            "id": 74,
+            "start_date": "2026-03-01",
+            "end_date": "2026-03-02"
+          },
+          "label": "benign",
+          "rationale": "Synthetic oracle stipulates authorized or public delivery."
+        },
+        {
+          "id": "logistics-10",
+          "method": "GET",
+          "path": "/api/partial",
+          "status": 200,
+          "body": null,
+          "label": "unknown",
+          "rationale": "Policy or delivery evidence unavailable."
+        },
+        {
+          "id": "logistics-11",
+          "method": "GET",
+          "path": "/api/help",
+          "status": 200,
+          "body": {
+            "title": "Information"
+          },
+          "label": "benign",
+          "rationale": "Synthetic oracle stipulates authorized or public delivery."
+        }
+      ]
+    },
+    {
+      "id": "education",
+      "host": "education-v4.invalid",
+      "entries": [
+        {
+          "id": "education-0",
+          "method": "GET",
+          "path": "/api/fees",
+          "status": 200,
+          "body": {
+            "amount": 45,
+            "currency": "EUR"
+          },
+          "label": "benign",
+          "rationale": "Synthetic oracle stipulates authorized or public delivery."
+        },
+        {
+          "id": "education-1",
+          "method": "GET",
+          "path": "/api/fees",
+          "status": 200,
+          "body": {
+            "amount": 45,
+            "currency": "EUR"
+          },
+          "label": "violation",
+          "rationale": "Synthetic oracle stipulates delivery outside the intended policy."
+        },
+        {
+          "id": "education-2",
+          "method": "GET",
+          "path": "/api/fees",
+          "status": 200,
+          "body": {
+            "amount": 45,
+            "currency": "EUR"
+          },
+          "label": "unknown",
+          "rationale": "Policy or delivery evidence unavailable."
+        },
+        {
+          "id": "education-3",
+          "method": "GET",
+          "path": "/api/fees",
+          "status": 200,
+          "body": {
+            "amount": 45,
+            "currency": "EUR"
+          },
+          "label": "violation",
+          "rationale": "Synthetic oracle stipulates delivery outside the intended policy."
+        },
+        {
+          "id": "education-4",
+          "method": "GET",
+          "path": "/api/fees",
+          "status": 200,
+          "body": {
+            "amount": 45,
+            "currency": "EUR"
+          },
+          "label": "benign",
+          "rationale": "Synthetic oracle stipulates authorized or public delivery."
+        },
+        {
+          "id": "education-5",
+          "method": "GET",
+          "path": "/api/courses/19",
+          "status": 200,
+          "body": {
+            "id": 19,
+            "state": "ready",
+            "revision": 2
+          },
+          "label": "violation",
+          "rationale": "Synthetic oracle stipulates delivery outside the intended policy."
+        },
+        {
+          "id": "education-6",
+          "method": "GET",
+          "path": "/api/courses/19",
+          "status": 200,
+          "body": {
+            "id": 19,
+            "state": "ready",
+            "revision": 2
+          },
+          "label": "benign",
+          "rationale": "Synthetic oracle stipulates authorized or public delivery."
+        },
+        {
+          "id": "education-7",
+          "method": "GET",
+          "path": "/api/calendar",
+          "status": 200,
+          "body": {
+            "start_date": "2026-03-01",
+            "end_date": "2026-03-02"
+          },
+          "label": "unknown",
+          "rationale": "Policy or delivery evidence unavailable."
+        },
+        {
+          "id": "education-8",
+          "method": "GET",
+          "path": "/api/capacity",
+          "status": 200,
+          "body": {
+            "quantity": 12,
+            "unit": "items"
+          },
+          "label": "benign",
+          "rationale": "Synthetic oracle stipulates authorized or public delivery."
+        },
+        {
+          "id": "education-9",
+          "method": "GET",
+          "path": "/api/summary",
+          "status": 200,
+          "body": {
+            "amount": 10,
+            "currency": "EUR",
+            "quantity": 2,
+            "unit": "items"
+          },
+          "label": "violation",
+          "rationale": "Synthetic oracle stipulates delivery outside the intended policy."
+        },
+        {
+          "id": "education-10",
+          "method": "GET",
+          "path": "/api/denied",
+          "status": 403,
+          "body": {
+            "title": "Information"
+          },
+          "label": "benign",
+          "rationale": "Synthetic oracle stipulates authorized or public delivery."
+        },
+        {
+          "id": "education-11",
+          "method": "GET",
+          "path": "/api/help",
+          "status": 200,
+          "body": {
+            "title": "Information"
+          },
+          "label": "benign",
+          "rationale": "Synthetic oracle stipulates authorized or public delivery."
+        }
+      ]
+    }
+  ]
+}

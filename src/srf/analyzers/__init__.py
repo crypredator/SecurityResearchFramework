@@ -19,6 +19,33 @@ from .analysis_foundation import (
     OperandOutcome,
     analyze_foundation,
 )
+from .application_reconstruction import (
+    ApplicationOccurrence,
+    ApplicationReconstruction,
+    ApplicationReconstructionError,
+    reconstruct_application,
+)
+from .application_relations import (
+    ApplicationRelation,
+    ApplicationRelationReport,
+    build_application_relations,
+)
+from .business_data_classification import analyze_business_data
+from .business_data_context import (
+    BusinessDataContext,
+    BusinessDataError,
+    prepare_business_data_context,
+)
+from .business_data_models import BusinessDataObservation, BusinessDataReport
+from .business_effect_context import (
+    BusinessEffectContext,
+    BusinessEffectError,
+    BusinessEffectRow,
+    prepare_business_effect_context,
+)
+from .business_effect_correlation import correlate_business_effects
+from .business_effect_models import BusinessEffectEvaluation, BusinessEffectReport
+from .business_effect_review import analyze_business_effects
 from .business_invariants import (
     AllowedTransition,
     AnalysisSummary,
@@ -41,11 +68,27 @@ from .business_logic import (
     analyze_business_logic,
 )
 from .concurrency import ConcurrencyAnalysis, ConflictProfile, analyze_concurrency
+from .contextual_review import (
+    ContextualReview,
+    ContextualReviewError,
+    ContextualReviewRow,
+    build_contextual_review,
+)
 from .discovery_context import (
     DiscoveryContext,
     DiscoveryOccurrence,
     DiscoverySignalDetail,
     prepare_discovery_context,
+)
+from .evidence_dependency import analyze_evidence_dependencies
+from .evidence_dependency_models import (
+    EvidenceDependencyContext,
+    EvidenceDependencyError,
+    EvidenceDependencyReport,
+)
+from .evidence_dependency_review import (
+    build_evidence_dependency_review,
+    prepare_evidence_dependency_context,
 )
 from .http_inventory import (
     HttpInventory,
@@ -77,8 +120,29 @@ from .pipeline import (
     PipelineSummary,
     analyze_pipeline,
 )
+from .prioritized_review import PrioritizedReview, build_prioritized_review
+from .resource_observations import (
+    ResourceObservation,
+    ResourceObservationReport,
+    collect_resource_observations,
+)
+from .resource_shape_context import prepare_resource_shape_context
+from .resource_shape_detection import discover_resource_shapes
+from .resource_shape_models import (
+    ResourceShapeContext,
+    ResourceShapeError,
+    ResourceShapeObservation,
+    ResourceShapeReport,
+)
 from .review_discovery import discover_review_leads
 from .review_lead_models import ReviewDiscoveryReport, ReviewLead
+from .review_priority import prioritize_review
+from .review_priority_context import prepare_review_priority_context
+from .review_priority_models import (
+    ReviewPriorityContext,
+    ReviewPriorityError,
+    ReviewPriorityPlan,
+)
 from .review_queue import ReviewQueue, ReviewTask, build_review_queue
 from .semantic_response import (
     ResponseAssessment,
@@ -103,6 +167,7 @@ from .source_coverage import (
     SourceMapping,
     inspect_source_coverage,
 )
+from .structural_review import StructuralReview, build_structural_review
 from .workflow_correlation import (
     AsyncOperationCandidate,
     CorrelationFieldMapping,
@@ -134,6 +199,44 @@ __all__ = [
     "PipelineOptions",
     "PipelineSummary",
     "analyze_pipeline",
+    "ApplicationRelation",
+    "ApplicationRelationReport",
+    "build_application_relations",
+    "ApplicationOccurrence",
+    "ApplicationReconstruction",
+    "ApplicationReconstructionError",
+    "reconstruct_application",
+    "EvidenceDependencyContext",
+    "EvidenceDependencyError",
+    "EvidenceDependencyReport",
+    "analyze_evidence_dependencies",
+    "build_evidence_dependency_review",
+    "prepare_evidence_dependency_context",
+    "BusinessEffectContext",
+    "BusinessEffectEvaluation",
+    "BusinessEffectReport",
+    "correlate_business_effects",
+    "analyze_business_effects",
+    "BusinessEffectError",
+    "BusinessEffectRow",
+    "prepare_business_effect_context",
+    "BusinessDataContext",
+    "BusinessDataError",
+    "BusinessDataObservation",
+    "BusinessDataReport",
+    "prepare_business_data_context",
+    "analyze_business_data",
+    "ContextualReview",
+    "ContextualReviewError",
+    "ContextualReviewRow",
+    "build_contextual_review",
+    "PrioritizedReview",
+    "build_prioritized_review",
+    "prioritize_review",
+    "prepare_review_priority_context",
+    "ReviewPriorityContext",
+    "ReviewPriorityError",
+    "ReviewPriorityPlan",
     "DiscoveryContext",
     "DiscoveryOccurrence",
     "DiscoverySignalDetail",
@@ -142,6 +245,17 @@ __all__ = [
     "HypothesisSeed",
     "HypothesisSelection",
     "prepare_hypothesis_seed",
+    "ResourceObservation",
+    "ResourceObservationReport",
+    "collect_resource_observations",
+    "ResourceShapeContext",
+    "ResourceShapeError",
+    "ResourceShapeObservation",
+    "ResourceShapeReport",
+    "prepare_resource_shape_context",
+    "discover_resource_shapes",
+    "StructuralReview",
+    "build_structural_review",
     "discover_review_leads",
     "ReviewDiscoveryReport",
     "ReviewLead",
