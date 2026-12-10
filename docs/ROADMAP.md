@@ -302,3 +302,22 @@ accepted, publication must be verified before closing release. Next
 PHASE 16.10 Security Reasoning Engine after remote SHA verification.
 See docs/specs/PHASE_16_9D2_REVIEW_WORKSPACE.md and
 docs/reports/PHASE_16_9D2_REVIEW_WORKSPACE_ACCEPTANCE.md.
+
+
+## 2026-12-10 - PHASE 16.10A scoped native reasoning bridge accepted
+
+ChatGPT integrated existing seven native gates with explicit compiled rule
+identity, accepted import scope and selected exchange/context binding without
+Codex. Whole observed-request scope and complete import required; mixed or
+unknown scope blocked before native evaluation. Submitted context digest is
+not authority. Existing native Potential Finding/refutation/abstention
+preserved, no confirmation or new detection logic. 36 focused passed,
+82/82 lines (100%); full regression 2732 passed, 0 failed/skipped in
+32.10 s. Ruff, scoped format, compileall, pip check passed. No actual
+target traffic, external reviewer, real HAR, new dependencies or detection
+benchmark. Original source-byte verification, semantic provenance,
+general reasoning and GUI integration still open. Next PHASE 16.10B
+source replay/provenance and explicit reasoning contract; keep semantic
+authority and counterevidence distinct. See
+docs/specs/PHASE_16_10A_SCOPED_REASONING.md and
+docs/reports/PHASE_16_10A_SCOPED_REASONING_ACCEPTANCE.md.

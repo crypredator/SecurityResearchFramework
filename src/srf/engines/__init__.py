@@ -53,8 +53,18 @@ from .invariant_decision import (
     assess_required_relationship,
     evaluate_required_relationship,
 )
+from .scoped_reasoning import (
+    ReasoningError,
+    ReasoningSelection,
+    ScopedEvaluation,
+    evaluate_scoped,
+)
 
 __all__ = [
+    "ReasoningError",
+    "ReasoningSelection",
+    "ScopedEvaluation",
+    "evaluate_scoped",
     "GuidedCatalog",
     "GuidedResult",
     "RuleOption",
