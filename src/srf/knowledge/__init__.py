@@ -56,6 +56,7 @@ from .scope_import import (
 )
 from .scope_matcher import match_scope, scope_manifest_digest
 from .scope_models import ScopeError, ScopeManifest, ScopeMatch, ScopeRule
+from .source_replay import SourceReplayError, SourceReplayReport, verify_import_replay
 from .structured import (
     Advisory,
     AdvisoryError,
@@ -94,6 +95,9 @@ __all__ = [
     "ProvenanceQuery",
     "ProvenanceReport",
     "resolve_evidence_provenance",
+    "SourceReplayError",
+    "SourceReplayReport",
+    "verify_import_replay",
     "EvidenceReferenceSet",
     "RequirementAssertion",
     "RegisteredRuleEvidenceInput",

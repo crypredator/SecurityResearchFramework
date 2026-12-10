@@ -613,3 +613,24 @@ source replay/provenance and explicit reasoning contract; keep semantic
 authority and counterevidence distinct. See
 docs/specs/PHASE_16_10A_SCOPED_REASONING.md and
 docs/reports/PHASE_16_10A_SCOPED_REASONING_ACCEPTANCE.md.
+
+
+## 2026-12-10 - PHASE 16.10B source replay and scoped integration accepted
+
+ChatGPT implemented source_replay.py and replayed_reasoning.py, exports and
+independent synthetic tests without Codex. Same caller-supplied HAR bytes,
+exact SHA-256/size, single receipt, clean repeat import and exact modeled
+graph/exchange/summary/metadata comparison except run timestamp. 32 MiB
+and 2048 normalized exchange limits; existing importer discovered-entry
+ceiling remains. Freshly reproduced import passed to existing scoped
+native evaluation, all seven synthetic native rules preserved Potential
+Finding only. Tampered body with unchanged scope snapshot rejected.
+53 focused passed, 147/148 lines (99%); full regression 2785 passed,
+0 failed/skipped in 31.59 s. Ruff, scoped format, compileall, pip check
+passed. No actual target traffic, real HAR, external reviewer, dependency
+or detection benchmark. Same importer, not independent wire proof;
+semantic assertions, independent policy authority, generic transformation
+replay and GUI wiring remain open. Next 16.10C reasoning contract over
+source-replayed native evidence, explicit premises, refutation and
+missing/contradictory evidence. See docs/specs/PHASE_16_10B_SOURCE_REPLAY.md
+and docs/reports/PHASE_16_10B_SOURCE_REPLAY_ACCEPTANCE.md.

@@ -53,6 +53,7 @@ from .invariant_decision import (
     assess_required_relationship,
     evaluate_required_relationship,
 )
+from .replayed_reasoning import ReplayedScopedEvaluation, evaluate_replayed_scoped
 from .scoped_reasoning import (
     ReasoningError,
     ReasoningSelection,
@@ -65,6 +66,8 @@ __all__ = [
     "ReasoningSelection",
     "ScopedEvaluation",
     "evaluate_scoped",
+    "ReplayedScopedEvaluation",
+    "evaluate_replayed_scoped",
     "GuidedCatalog",
     "GuidedResult",
     "RuleOption",
