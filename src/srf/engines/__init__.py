@@ -17,6 +17,12 @@ from .conflict_decision import (
     conflict_fixture_profile_id,
     evaluate_conflicting_projections,
 )
+from .context_reasoning import (
+    ContextOutcome,
+    ContextReasoningReport,
+    ReasoningScenario,
+    reason_over_contexts,
+)
 from .evidence_decision import (
     assess_owner_only_read,
     assess_privileged_read,
@@ -63,6 +69,10 @@ from .scoped_reasoning import (
 
 __all__ = [
     "ReasoningError",
+    "ContextOutcome",
+    "ContextReasoningReport",
+    "ReasoningScenario",
+    "reason_over_contexts",
     "ReasoningSelection",
     "ScopedEvaluation",
     "evaluate_scoped",

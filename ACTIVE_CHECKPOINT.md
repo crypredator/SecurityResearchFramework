@@ -634,3 +634,26 @@ replay and GUI wiring remain open. Next 16.10C reasoning contract over
 source-replayed native evidence, explicit premises, refutation and
 missing/contradictory evidence. See docs/specs/PHASE_16_10B_SOURCE_REPLAY.md
 and docs/reports/PHASE_16_10B_SOURCE_REPLAY_ACCEPTANCE.md.
+
+
+## 2026-12-10 - PHASE 16.10C conditional context reasoning accepted
+
+ChatGPT implemented context_reasoning.py, exports and independent synthetic
+tests without Codex. One verified HAR replay, fixed compiled rule and
+selection, 1..8 explicitly supplied contexts, bounded exact digest/graph
+binding and native outcomes. Closed conditional support/refutation,
+context-dependent, unresolved and blocked aggregate, no voting or
+automatic confirmation. Positive native claim evidence partitioned between
+HAR and exact added context artifact; negative diagnostics preserved without
+invented counterevidence IDs. Initial 32-reference cap and source-only
+graph assumption caused test failures and were corrected; 64-reference cap
+preserves the existing idempotency 41 references. Final 41 focused passed,
+181/185 lines (98%); full regression 2826 passed, 0 failed/skipped in
+33.57 s. Ruff, scoped format, compileall, pip check passed. All compiled
+premises and alternatives remain independently unverified/unassessed.
+No independent policy truth, verified semantic contradiction, real HAR,
+target traffic, external reviewer, dependencies, GUI integration or
+detection benchmark. Next PHASE 16.11 False Positive Reduction; retain
+general reasoning, semantic provenance and integration limitations.
+See docs/specs/PHASE_16_10C_CONTEXT_REASONING.md and
+docs/reports/PHASE_16_10C_CONTEXT_REASONING_ACCEPTANCE.md.
