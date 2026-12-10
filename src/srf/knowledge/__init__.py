@@ -40,6 +40,7 @@ from .rule_registry import (
     RuleRegistryError,
     descriptor_digest,
 )
+from .scope_models import ScopeError, ScopeManifest, ScopeMatch, ScopeRule
 from .structured import (
     Advisory,
     AdvisoryError,
@@ -84,6 +85,10 @@ __all__ = [
     "RuleRecord",
     "RuleRegistry",
     "RuleRegistryError",
+    "ScopeError",
+    "ScopeManifest",
+    "ScopeMatch",
+    "ScopeRule",
     "Snapshot",
     "SoftwareIdentity",
     "SourceIssue",

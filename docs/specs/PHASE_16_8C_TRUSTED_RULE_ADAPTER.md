@@ -60,4 +60,4 @@ Full project regression after this phase: 2339 passed, 1 skipped (existing Tk de
 
 ## 6. Next phase
 
-PHASE 16.8D - Evidence Reference and Scope Binding Adapter. Before implementing it, define the exact mapping from existing ResearchCase evidence/receipt/occurrence objects, accepted context and an explicit authorized-scope object to EvidenceBinding and the normalized assertion states. Do not claim provenance validation until this mapping and its adversarial tests exist.
+PHASE 16.8D - Local Authorized Scope Manifest and URL Matcher. PHASE 16.8E will add explicit analyst acceptance and bind scope decisions to ImportResult; PHASE 16.8F will verify evidence IDs against ResearchCase Evidence and receipt/occurrence provenance.
