@@ -64,6 +64,18 @@ from .invariant_decision import (
     assess_required_relationship,
     evaluate_required_relationship,
 )
+from .policy_premise_adapter import (
+    PolicyPremiseAnalysis,
+    reason_over_policy_premises,
+)
+from .policy_premise_models import (
+    PolicyPremiseInput,
+    PolicyPremiseReasoningError,
+    PolicyPremiseReport,
+    PolicyPremiseScenarioInput,
+    PremiseValue,
+)
+from .policy_premise_reasoning import analyze_policy_premises
 from .replayed_reasoning import ReplayedScopedEvaluation, evaluate_replayed_scoped
 from .scoped_reasoning import (
     ReasoningError,
@@ -81,6 +93,14 @@ __all__ = [
     "ContextReasoningReport",
     "ReasoningScenario",
     "reason_over_contexts",
+    "PolicyPremiseAnalysis",
+    "PolicyPremiseInput",
+    "PolicyPremiseReasoningError",
+    "PolicyPremiseReport",
+    "PolicyPremiseScenarioInput",
+    "PremiseValue",
+    "analyze_policy_premises",
+    "reason_over_policy_premises",
     "ReasoningSelection",
     "ScopedEvaluation",
     "evaluate_scoped",

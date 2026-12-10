@@ -10,6 +10,7 @@ from .evidence_dependency_review import (
     _project_dependency_context,
     _report_from_context,
 )
+from .identity_relation_projection import _project_identity_relations
 from .pipeline import analyze_pipeline
 from .resource_observations import _project_resource_observations
 from .resource_shape_context import prepare_resource_shape_context
@@ -19,10 +20,20 @@ from .structural_review import _assemble_structural_review
 
 
 def _analyze_application(source, *, manifest, acceptance):
+    scope, graph, references, _ = _compose_application(
+        source, manifest=manifest, acceptance=acceptance, include_identity=False
+    )
+    return scope, graph, references
+
+
+def _compose_application(source, *, manifest, acceptance, include_identity):
     scope = classify_import_scope(manifest, source, acceptance)
     pipeline = analyze_pipeline(source)
     discovery = _project_discovery_context(source, scope, pipeline)
     references = _project_resource_observations(scope, pipeline)
+    identity = (
+        _project_identity_relations(scope, pipeline) if include_identity else None
+    )
     del pipeline
     queue = _queue_from_context(discovery)
     shapes = discover_resource_shapes(
@@ -33,4 +44,4 @@ def _analyze_application(source, *, manifest, acceptance):
     inventory = _assemble_contextual_review(source, scope, prior, business, 0)
     effects = analyze_business_effects(source, manifest=manifest, acceptance=acceptance)
     graph = _report_from_context(_project_dependency_context(scope, inventory, effects))
-    return scope, graph, references
+    return scope, graph, references, identity

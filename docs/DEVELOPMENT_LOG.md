@@ -1079,3 +1079,104 @@ actual publication identity is the Git commit and remote main SHA.
 No active testing, real HAR, credentials or private research included.
 No release-readiness or comparative superiority claim. Next G3 typed
 subject/resource candidate relationships. Local working branch retained.
+
+
+## 2026-12-10 - Subject & Resource Review G3a accepted locally
+
+Published base 11f8301bbb1484870c0412d6cf1020aaf60b2095. Public
+build_subject_resource_review projects four native equality candidate
+kinds, full signal membership and source/trust, with one shared pipeline.
+Exact scope and message binding; whole relation excluded if any member
+outside scope. Real synthetic cross-origin group demonstrated; initial
+duplicate-member test fixture corrected. No new identity or policy
+inference; no raw values, no authority promotion or source isolation.
+16 new tests; focused 30 passed, 97% combined line coverage; full
+3280 passed, 0 failed/skipped (51.81 s). Ruff, scoped format, compileall,
+pip check, diff check passed. Commander/GitHub used, SHA/V1-V5 verified.
+No Codex, active traffic, real HAR, external audit, dependencies or
+publication. Future colleague-provided site pilot requires explicit
+owner authorization and scope before active testing. Next G3b explicit
+identity/policy premises and unknowns; assess Codex for complex logic.
+See docs/reports/SUBJECT_RESOURCE_REVIEW_G3A_ACCEPTANCE.md.
+
+
+## 2026-12-10 - Identity Premise Review G3b accepted locally
+
+Public build_identity_premise_review preserves G3a and all retained A1
+references, exact relevant-role membership, same-occurrence versus
+distributed-only evidence, and unknown identity/policy premises.
+No inferred mismatch, ownership, authorization or findings. One native
+pass, existing proof gates unchanged. Six new tests; 36 focused passed
+(4.26 s), 76/76 executable lines; full 3285 passed, 1 GUI skip
+(Tk listbox.tcl), 0 failed (51.41 s). Ruff, scoped format, compileall,
+pip check and diff check passed. Commander/GitHub used, remote main
+unchanged. No Codex, active traffic, audit, dependencies or publication.
+Next: conditional policy applicability contract, independent paired
+controls and Codex for genuinely complex inference. See
+ docs/reports/IDENTITY_PREMISE_REVIEW_G3B_ACCEPTANCE.md.
+
+
+## 2026-12-10 - G3c Conditional Policy Premise Comparison prepared
+
+Recovery verified branch phase-16-9c-review-discovery, local HEAD and
+origin/main both 11f8301bbb1484870c0412d6cf1020aaf60b2095. GitHub connector
+independently confirmed main SHA. Read uploaded master prompt, AGENTS and
+all required checkpoint/roadmap/status/log/handoff files. Existing
+16.8B/8C/8F, 16.10A/B/C, 16.11B and G3a/G3b reviewed. No parallel policy
+proof engine will be created. G3c is a bounded semantic premise comparison
+for read rules I01/I02/I03/D01 over accepted fixture contexts, reusing
+16.10C outcomes. It groups byte-distinct semantically equal contexts,
+compares exact typed premise fields and reports associations only; no
+policy truth, causality, authorization or finding promotion.
+
+Created docs/specs/POLICY_PREMISE_REASONING_G3C.md,
+src/srf/engines/policy_premise_models.py, tests/test_policy_premise_models.py
+(16 passed), tests/test_policy_premise_reasoning.py (oracle pending), and
+preparation report docs/reports/POLICY_PREMISE_REASONING_G3C_PREPARATION.md.
+Codex algorithm target only:
+src/srf/engines/policy_premise_reasoning.py. Recommended Astra 6.2
+Very High. Codex must not edit/run tests, models, adapter, docs, commit or
+push. Sensitive premise values are excluded from model serialization;
+algorithm must revalidate exact __dict__ values, not model_dump.
+
+Pre-Codex regression excluding only the pending algorithm oracle:
+3302 passed, 0 failed, 0 skipped in 51.61 s. Ruff, 11-file format check,
+compileall, pip check and diff check passed. Commander and GitHub plugin
+used; Context7/Firecrawl not needed, Daybreak security audit not authorized.
+No Codex execution, adapter integration, active traffic, real HAR,
+credentials, new dependencies, commit or push. Existing G3a/G3b plus G3c
+work remains uncommitted locally. Next: Codex algorithm, independent source
+review, oracle/adversarial tests, then ChatGPT adapter/export and full
+regression. See G3c spec and preparation report.
+
+
+## 2026-12-10 - G3c Conditional Policy Premise Reasoning accepted locally
+
+Actual Codex algorithm reviewed; core unchanged except Ruff formatting.
+Corrected independently authored two-field fixture (allowed_role previously
+unchanged). Recovered interrupted adapter and exports; removed only a
+redundant file created during recovery. Public reason_over_policy_premises
+reuses one native context reasoning call, validates selection, digest set,
+exact request URL binding and evidence/outcome identity. No independent
+policy truth, causal proof or finding promotion. Four read rules only.
+61 focused passed, algorithm 95%, adapter 88% line coverage. Full 3347
+passed, 0 failed/skipped (51.08 s). Ruff, 15-file format, compileall,
+pip check and diff check passed. Commander/GitHub used; HEAD/main match
+11f8301bbb1484870c0412d6cf1020aaf60b2095, V1-V5 unchanged. No active
+traffic, real HAR, new dependencies, external audit, commit or push.
+Next: independent synthetic applicability/discovery benchmark and bounded
+automatic hypothesis discovery contract. No measured discovery gain yet.
+See docs/reports/POLICY_PREMISE_REASONING_G3C_ACCEPTANCE.md.
+
+
+## 2026-12-10 - G3a-G3c publication checkpoint
+
+User explicitly authorized publishing accepted G3a-G3c work to main.
+27 changed/new files verified against exact allowlist; common secret
+marker checks passed (not comprehensive audit). Pre-publication full
+regression 3346 passed, 1 Tk skip (tcl_findLibrary), zero failures in
+49.37 s; preceding acceptance 3347 passed without skips. Ruff, 15-file
+format, compileall, pip check, diff check passed. Base 11f8301bbb1484870c0412d6cf1020aaf60b2095.
+Publication via ordinary fast-forward; commit and remote SHA are the
+publication identity. No real HAR, credentials or active testing.
+Next: frozen automatic hypothesis discovery baseline and contract.

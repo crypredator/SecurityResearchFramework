@@ -113,6 +113,10 @@ from .identity_authorization import (
     IdentityOptions,
     analyze_identity_authorization,
 )
+from .identity_premise_review import (
+    IdentityPremiseReview,
+    build_identity_premise_review,
+)
 from .passive_catalog import PassiveCatalog, PassiveSignal, collect_passive_signals
 from .pipeline import (
     PipelineAnalysis,
@@ -168,6 +172,10 @@ from .source_coverage import (
     inspect_source_coverage,
 )
 from .structural_review import StructuralReview, build_structural_review
+from .subject_resource_review import (
+    SubjectResourceReview,
+    build_subject_resource_review,
+)
 from .workflow_correlation import (
     AsyncOperationCandidate,
     CorrelationFieldMapping,
@@ -202,6 +210,10 @@ __all__ = [
     "ApplicationRelation",
     "ApplicationRelationReport",
     "build_application_relations",
+    "IdentityPremiseReview",
+    "build_identity_premise_review",
+    "SubjectResourceReview",
+    "build_subject_resource_review",
     "ApplicationOccurrence",
     "ApplicationReconstruction",
     "ApplicationReconstructionError",

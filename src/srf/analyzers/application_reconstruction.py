@@ -135,6 +135,10 @@ def reconstruct_application(
     scope, graph, references = _analyze_application(
         source, manifest=manifest, acceptance=acceptance
     )
+    return _assemble_application(source, scope, graph, references)
+
+
+def _assemble_application(source, scope, graph, references):
     if not scope.acceptance == graph.context.acceptance == references.acceptance:
         raise ApplicationReconstructionError("invalid_application_binding")
     exchanges = {e.occurrence_id: e for e in source.exchanges}
