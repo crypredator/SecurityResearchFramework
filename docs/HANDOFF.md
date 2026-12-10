@@ -429,3 +429,22 @@ hypothesis contract with reviewed rule applicability and missing/contradictory
 evidence; ChatGPT implements auxiliary components, Codex only the complex main
 algorithm if needed. See docs/specs/PHASE_16_9A_PASSIVE_SIGNAL_CATALOG.md and
 docs/reports/PHASE_16_9A_PASSIVE_CATALOG_ACCEPTANCE.md.
+
+
+## 2026-12-10 - PHASE 16.9B explicit hypothesis seed accepted
+
+ChatGPT implemented hypothesis_models.py, hypothesis_seed.py, public exports
+and independent tests without Codex. Explicit rule/revision/digest and signal
+selection; revalidate selection, compare registry to compiled built-ins,
+recompute scoped passive catalog, bind current signal and occurrence union.
+Check exact request method and exchange count; preserve all requirements as
+missing and alternatives as unassessed. UNASSESSED only, all authority flags
+false. No automatic discovery, semantic applicability, contradiction
+assessment, finding, dispatch, GUI or new detection claim. Scope filtering
+remains output-only; normalized body snapshot/source byte integrity unproven.
+33 focused tests passed, 107/108 lines covered (99%); full regression 2601
+passed, 0 failed/skipped in 30.03 seconds. Ruff, scoped format, compileall,
+pip check passed. Next 16.9C bounded discovery contract and auxiliary
+infrastructure, with Codex only for complex main algorithm as necessary.
+See docs/specs/PHASE_16_9B_HYPOTHESIS_SEED.md and
+docs/reports/PHASE_16_9B_HYPOTHESIS_SEED_ACCEPTANCE.md.

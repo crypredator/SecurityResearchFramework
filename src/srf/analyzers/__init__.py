@@ -46,6 +46,8 @@ from .http_inventory import (
     InventoryOptions,
     analyze_http_inventory,
 )
+from .hypothesis_models import HypothesisError, HypothesisSeed, HypothesisSelection
+from .hypothesis_seed import prepare_hypothesis_seed
 from .idempotency import (
     IdempotencyAnalysis,
     IdempotencyCandidate,
@@ -123,6 +125,10 @@ __all__ = [
     "PipelineOptions",
     "PipelineSummary",
     "analyze_pipeline",
+    "HypothesisError",
+    "HypothesisSeed",
+    "HypothesisSelection",
+    "prepare_hypothesis_seed",
     "PassiveCatalog",
     "PassiveSignal",
     "collect_passive_signals",
