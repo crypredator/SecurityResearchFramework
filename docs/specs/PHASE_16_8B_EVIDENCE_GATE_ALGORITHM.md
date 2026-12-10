@@ -1,7 +1,7 @@
 # PHASE 16.8B - Pure Evidence Requirement Assessment Algorithm
 
 Date: 2026-12-10
-Status: finalized implementation contract; Codex algorithm not yet supplied.
+Status: pure evaluator implemented and independently accepted; trusted registry adapter remains pending.
 
 ## 1. Ownership
 
@@ -115,6 +115,8 @@ Return UNSUPPORTED with fixed diagnostics and no evidence links when any of thes
 
 Unknown vocabulary is rejected by strict model validation before function entry; do not broaden it.
 
+Defensive boundary for Pydantic model_construct() or other validator-bypassing construction: the evaluator must revalidate exact model types and field values before using them. Malformed models raise only RuleEvidenceError("invalid_input"). Ordinary evaluator collection/evidence limits that can be represented in the output return UNSUPPORTED with LIMIT_REACHED. The special post_readiness_gates case above its declared 32-item bound raises invalid_input: the output contract requires preserving that tuple unchanged, while RuleEvidenceAssessment has the same 32-item bound, so no valid assessment can represent it without truncation or weakening the output model.
+
 ### Result precedence
 
 1. Any unsupported condition -> UNSUPPORTED.
@@ -170,3 +172,14 @@ No detection-accuracy, precision/recall, production coverage or superiority clai
 After Codex supplies the pure algorithm, ChatGPT implements a separate trusted adapter. It must resolve the exact (rule_id, revision, digest) from the local RuleRegistry, compare against the compiled built-in descriptor, require compiled_native_catalog, reviewed_builtin, exact native_rule_id, existing_evidence_gate and dispatch_enabled=False, and reject imported metadata-only records. It then projects the immutable descriptor into RuleEvidenceSpec and accepts only locally verified, case/scope/context-bound assertions. This registry trust check is not implemented by Codex and must not be bypassed by constructing a RuleEvidenceSpec directly.
 
 Native decision engines remain unchanged and authoritative. Explicit analyst assessment stays a separate later step. No automatic dispatch or finding promotion is introduced in 16.8B.
+
+
+## 9. Independent acceptance record (2026-12-10)
+
+Codex changed only src/srf/knowledge/rule_evidence.py as requested. ChatGPT independently reviewed the implementation, corrected the test's stale revision expectation (built-in descriptor revision is 2), added Pydantic model_construct bypass cases, fixed Ruff formatting/import issues, and exported the evaluator and fixed error from the public knowledge package.
+
+Special bound clarification: post_readiness_gates must be copied unchanged and the output model has the same 32-item bound as the input spec. If a caller bypasses Pydantic and injects more than 32 gates, the evaluator raises only RuleEvidenceError("invalid_input") because no valid output can preserve the oversized tuple. Other evaluator collection/evidence limits that can be represented in RuleEvidenceAssessment return UNSUPPORTED with LIMIT_REACHED.
+
+Independent results: 49 focused tests passed; rule_evidence.py line coverage 122/122 (100%); full project regression 2320 passed, 0 failed, 0 skipped in 36.43 seconds. Ruff, format check, compileall and pip check passed. The full regression includes the focused tests. No new dependencies, target traffic, HAR, private captures, network access or native engine dispatch.
+
+Acceptance is limited to the pure deterministic readiness algorithm. It does not authenticate evidence provenance, bind assertions to an actual registry record, evaluate vulnerability predicates, create Findings or prove detection accuracy. The separate trusted registry adapter is the next integration task.
