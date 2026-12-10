@@ -33,6 +33,11 @@ from .evidence_decision import (
     evaluate_protected_field_read,
     evaluate_restricted_credential_read,
 )
+from .false_positive_review import (
+    FalsePositiveReview,
+    ScenarioReview,
+    review_false_positives,
+)
 from .guided_verification import (
     GuidedCatalog,
     GuidedResult,
@@ -69,6 +74,9 @@ from .scoped_reasoning import (
 
 __all__ = [
     "ReasoningError",
+    "FalsePositiveReview",
+    "ScenarioReview",
+    "review_false_positives",
     "ContextOutcome",
     "ContextReasoningReport",
     "ReasoningScenario",

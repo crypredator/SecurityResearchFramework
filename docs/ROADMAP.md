@@ -365,3 +365,23 @@ detection benchmark. Next PHASE 16.11 False Positive Reduction; retain
 general reasoning, semantic provenance and integration limitations.
 See docs/specs/PHASE_16_10C_CONTEXT_REASONING.md and
 docs/reports/PHASE_16_10C_CONTEXT_REASONING_ACCEPTANCE.md.
+
+
+## 2026-12-10 - PHASE 16.11A false positive review accepted
+
+ChatGPT implemented false_positive_review.py, exports and synthetic tests
+without Codex. Fresh conditional reasoning, fixed review disposition and
+per-context diagnostic actions; all outcomes and unresolved prerequisites
+retained. Conditional refutations are not global suppressions; all
+confirmation/global suppression flags false. Seven positive and seven
+benign shape-matching controls behaved as labelled; missing, stale and
+misbound contexts abstained. 49 focused passed, 60/60 lines (100%).
+Full regression 2873 passed, 2 skipped (Tcl/Tk initialization), 0 failed
+in 34.48 s; Ruff, scoped format, compileall and pip check passed.
+No new detector, independent policy proof, generic alternative exclusion,
+real HAR, external reviewer, target traffic, dependencies or representative
+accuracy benchmark. Existing GUI assessment path unchanged. Next 16.11B
+enforce the replayed conditional review gate in the verification workflow,
+preserving analyst semantics and preventing stale-result promotion.
+See docs/specs/PHASE_16_11A_FALSE_POSITIVE_REVIEW.md and
+docs/reports/PHASE_16_11A_FALSE_POSITIVE_REVIEW_ACCEPTANCE.md.
