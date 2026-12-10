@@ -79,6 +79,7 @@ from .pipeline import (
 )
 from .review_discovery import discover_review_leads
 from .review_lead_models import ReviewDiscoveryReport, ReviewLead
+from .review_queue import ReviewQueue, ReviewTask, build_review_queue
 from .semantic_response import (
     ResponseAssessment,
     SemanticOptions,
@@ -144,6 +145,9 @@ __all__ = [
     "discover_review_leads",
     "ReviewDiscoveryReport",
     "ReviewLead",
+    "ReviewQueue",
+    "ReviewTask",
+    "build_review_queue",
     "PassiveCatalog",
     "PassiveSignal",
     "collect_passive_signals",

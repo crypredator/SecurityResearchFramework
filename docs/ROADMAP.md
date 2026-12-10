@@ -265,3 +265,21 @@ or GUI/pipeline integration. Next PHASE 16.9D prioritization and integration;
 retain semantic provenance and scope isolation limitations. See
 docs/specs/PHASE_16_9C2_REVIEW_DISCOVERY.md and
 docs/reports/PHASE_16_9C2_DISCOVERY_ACCEPTANCE.md.
+
+
+## 2026-12-10 - PHASE 16.9D.1 review queue API accepted
+
+ChatGPT implemented review_queue.py, public exports and synthetic tests
+without Codex. Explicit accepted import scope, single discovery pass,
+exact occurrence grouping, all returned leads retained, fixed questions
+deduplicated and deterministic local review-effort ordering. Embedded
+discovery report retains omissions and completeness; no risk/confidence
+score, findings, dispatch or semantic authority. 8 focused passed,
+43/43 lines (100%); full regression 2676 passed, zero failed/skipped in
+30.10 s. Ruff, scoped format, compileall, pip check passed. No external
+reviewer, target traffic, real HAR, new dependency or detection benchmark.
+GUI has no explicit scope acceptance; do not silently infer scope from HAR.
+Next 16.9D.2 explicit local scope acceptance and session/controller/GUI
+integration; existing semantic provenance and source isolation limitations
+remain. See docs/specs/PHASE_16_9D1_REVIEW_QUEUE.md and
+docs/reports/PHASE_16_9D1_REVIEW_QUEUE_ACCEPTANCE.md.
