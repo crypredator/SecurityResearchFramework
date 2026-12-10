@@ -120,3 +120,21 @@ No actual target testing or traffic generation is part of this phase.
 This matcher only classifies a URL against a supplied manifest. It does not prove that the manifest is official or current, and it does not create analyst acceptance. It must not be used to claim legal authorization by itself.
 
 PHASE 16.8E will add an explicit accepted-scope record bound to a ResearchCase and integrate the matcher with ImportResult.NormalizedExchange/NormalizedMessage. It must evaluate request URLs and redirects separately. PHASE 16.8F will verify evidence IDs against ResearchCase Evidence, occurrence, receipt and blob provenance. Do not collapse these into this pure matcher.
+
+
+## 10. Independent review correction contract (2026-12-10)
+
+The initial Codex module was independently tested: 42 passed, 1 failed, 92% line coverage. The failed IDNA fixture contained a literal question mark instead of U+00FC. Correct Unicode input matched the expected A-label. The fixture now uses an explicit Python Unicode escape.
+
+ChatGPT corrected ScopeRule model normalization: host/path strings are no longer silently stripped; non-ASCII host spellings are preserved for strict IDNA validation instead of being casefolded into another DNS name. ASCII host case and a single terminal DNS dot normalization remain supported. These model corrections are independent of the matcher algorithm.
+
+Conservative path policy clarification for both target paths and manifest path prefixes: reject literal semicolon path parameters; reject any percent-encoded ASCII byte other than an RFC 3986 unreserved ASCII character; reject decoded whitespace/control/nonprintable characters, malformed UTF-8, nested percent escapes, repeated slash and literal/encoded dot segments. Preserve valid unreserved percent canonicalization and existing safe UTF-8 path behavior. Apply the same path validation to include and exclude entries. A rejected target path returns UNKNOWN/INVALID_URL with no target or rule digest. A rejected manifest path raises fixed ScopeError("invalid_scope"). Query/fragment remain excluded from target identity; do not apply path-specific restrictions to query/fragment.
+
+This intentionally restricts otherwise syntactically valid URLs when their interpretation can vary across HTTP consumers; it does not claim to model every server's routing behavior or prove legal authorization. Scope remains an offline lexical matcher, not a network or server equivalence oracle.
+
+After model/fixture corrections and additional independent tests: 57 passed, 17 failed (9 target cases and 8 manifest path cases). All remaining failures concern the tightened path policy. Acceptance blocked. Codex correction target: only _path() in src/srf/knowledge/scope_matcher.py, no tests, integration, documentation or Git actions. Recommended High reasoning effort for this isolated correction. ChatGPT will independently rerun and extend tests and conduct full regression before publication.
+
+
+## 2026-12-10 - PHASE 16.8D bounded offline matcher accepted
+
+Codex authored the original matcher. Independent review originally found 42 passed, 1 failed (malformed IDNA fixture), then 57 passed, 17 failed after model/fixture corrections and expanded conservative path tests. At the user's explicit request ChatGPT applied the narrow _path correction directly without another Codex run. Literal semicolon, percent-encoded non-unreserved ASCII and decoded whitespace are rejected; the other existing path checks remain. Formatted the module and exported match_scope and scope_manifest_digest. Focused suite 74 passed in 0.78 s, 194/208 executable lines covered (93% rounded). Full suite 2414 passed, zero failures or skips in 28.96 s. Ruff, scoped format, compileall, pip check, public import and diff check passed. Scope classification is against the supplied local manifest only; not a legal authorization verdict, not a server routing equivalence oracle. No target traffic, external scope fetching or HAR data used. Next 16.8E: explicit case-bound scope acceptance and ImportResult integration; 16.8F evidence provenance remains open.

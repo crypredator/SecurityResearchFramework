@@ -40,6 +40,7 @@ from .rule_registry import (
     RuleRegistryError,
     descriptor_digest,
 )
+from .scope_matcher import match_scope, scope_manifest_digest
 from .scope_models import ScopeError, ScopeManifest, ScopeMatch, ScopeRule
 from .structured import (
     Advisory,
@@ -99,6 +100,8 @@ __all__ = [
     "evaluate_advisory_cpe",
     "evaluate_rule_evidence",
     "evaluate_registered_rule_evidence",
+    "match_scope",
+    "scope_manifest_digest",
     "parse_cpe_name",
     "parse_cve",
     "parse_cve_cpe_sources",

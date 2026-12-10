@@ -5,8 +5,8 @@ import subprocess
 
 import pytest
 from pydantic import ValidationError
-from srf.knowledge.scope_matcher import match_scope, scope_manifest_digest
 
+from srf.knowledge.scope_matcher import match_scope, scope_manifest_digest
 from srf.knowledge.scope_models import ScopeError, ScopeManifest, ScopeRule
 
 
@@ -137,7 +137,7 @@ def test_exclusion_is_limited_by_its_method_set():
 
 def test_idna_unicode_and_punycode_hosts_match():
     scope = manifest(includes=(rule(host="xn--bcher-kva.example"),))
-    assert check(scope, "https://b?cher.example/").status == "IN_SCOPE"
+    assert check(scope, "https://b\u00fccher.example/").status == "IN_SCOPE"
 
 
 def test_trailing_dot_is_canonicalized():
@@ -301,4 +301,98 @@ def test_matcher_does_not_perform_io_or_network(monkeypatch):
     monkeypatch.setattr(socket, "socket", forbidden)
     monkeypatch.setattr(subprocess, "Popen", forbidden)
     result = check(manifest(), "https://example.com/")
+    assert result.status == "IN_SCOPE"
+
+
+# Independent acceptance: reject normalization that silently widens scope.
+
+
+def test_idna_question_mark_is_a_query_delimiter_not_a_hostname_character():
+    scope = manifest(includes=(rule(host="xn--bcher-kva.example"),))
+    assert check(scope, "https://b?cher.example/").status == "OUT_OF_SCOPE"
+
+
+def test_lossy_unicode_scope_host_is_not_rewritten_into_another_dns_name():
+    # The standard-library IDNA codec maps this spelling lossily.
+    # Preserve the input in the model and let the matcher reject it.
+    item = rule(host="fa\u00df.example")
+    assert item.host == "fa\u00df.example"
+    scope = manifest(includes=(item,))
+    with pytest.raises(ScopeError, match="^invalid_scope$"):
+        check(scope, "https://fass.example/")
+
+
+@pytest.mark.parametrize(
+    "host",
+    [
+        " example.com",
+        "example.com ",
+        "example.com\t",
+        "example.com..",
+        "example.com\u3002.",
+    ],
+)
+def test_scope_host_is_not_silently_trimmed(host):
+    with pytest.raises(ValidationError):
+        rule(host=host)
+
+
+@pytest.mark.parametrize("path", ["/api ", " /api", "/api\t", "/api\u00a0"])
+def test_scope_path_is_not_silently_trimmed(path):
+    with pytest.raises(ValidationError):
+        rule(path_prefix=path)
+
+
+@pytest.mark.parametrize(
+    "suffix",
+    [
+        ";x",
+        "%3Bx",
+        "%3bx",
+        "%3Fx",
+        "%23x",
+        "%20",
+        "%09",
+        "%25",
+        "%2B",
+        "%3A",
+    ],
+)
+def test_ambiguous_path_cannot_bypass_an_exclusion(suffix):
+    scope = manifest(excludes=(rule(path_prefix="/admin"),))
+    result = check(scope, "https://example.com/admin" + suffix)
+    assert (result.status, result.diagnostic) == ("UNKNOWN", "INVALID_URL")
+    assert result.target_digest is None
+    assert result.matched_rule_digest is None
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "/admin;x",
+        "/admin%3Bx",
+        "/admin%3Fx",
+        "/admin%23",
+        "/admin%20",
+        "/admin%25",
+        "/admin%2B",
+        "/admin%3A",
+    ],
+)
+def test_ambiguous_scope_rule_path_is_rejected(path):
+    scope = manifest(includes=(rule(path_prefix=path),))
+    with pytest.raises(ScopeError, match="^invalid_scope$"):
+        scope_manifest_digest(scope)
+
+
+def test_unreserved_percent_encoding_still_matches_exclusion():
+    scope = manifest(excludes=(rule(path_prefix="/admin"),))
+    assert (
+        check(scope, "https://example.com/%61dmin").diagnostic == "EXCLUDED_SCOPE_MATCH"
+    )
+
+
+def test_query_remains_outside_path_matching():
+    scope = manifest(excludes=(rule(path_prefix="/admin"),))
+    result = check(scope, "https://example.com/api?param=%3B%3F%23%20")
     assert result.status == "IN_SCOPE"

@@ -12,12 +12,8 @@ ScopeName = Annotated[
 ScopeSource = Annotated[
     str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2048)
 ]
-ScopeHost = Annotated[
-    str, StringConstraints(strip_whitespace=True, min_length=1, max_length=253)
-]
-ScopePath = Annotated[
-    str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1024)
-]
+ScopeHost = Annotated[str, StringConstraints(min_length=1, max_length=253)]
+ScopePath = Annotated[str, StringConstraints(min_length=1, max_length=1024)]
 ScopeMethod = Literal[
     "GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "TRACE", "CONNECT"
 ]
@@ -40,14 +36,19 @@ class ScopeRule(DomainModel):
     @field_validator("host")
     @classmethod
     def normalize_host_case(cls, value: str) -> str:
-        normalized = value.casefold()
+        # Do not apply Unicode casefold: it can turn a distinct host into
+        # another DNS name before the strict IDNA matcher can reject it.
+        normalized = value.lower() if value.isascii() else value
+        dns_dots = ".\u3002\uff0e\uff61"
         if normalized.endswith("."):
             normalized = normalized[:-1]
         if (
             not normalized
-            or normalized.endswith(".")
+            or normalized[-1] in dns_dots
+            and value.endswith(".")
             or any(
                 char.isspace()
+                or not char.isprintable()
                 or ord(char) < 0x21
                 or ord(char) == 0x7F
                 or char in "*/?#@[]\\%"
@@ -66,7 +67,7 @@ class ScopeRule(DomainModel):
             or "?" in value
             or "#" in value
             or "\\" in value
-            or any(ord(char) < 0x20 or ord(char) == 0x7F for char in value)
+            or any(char.isspace() or not char.isprintable() for char in value)
         ):
             raise ValueError("invalid_scope_path")
         return value
