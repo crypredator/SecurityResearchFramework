@@ -21,10 +21,12 @@ from .cpe_tree_engine import Scheme as CpeVersionScheme
 from .kev import AdvisoryCatalog, CatalogError, KevEntry, Snapshot
 from .persistent import PersistentAdvisoryCatalog
 from .rule_evidence import evaluate_rule_evidence
+from .rule_evidence_adapter import evaluate_registered_rule_evidence
 from .rule_evidence_models import (
     AlternativeAssertion,
     EvidenceBinding,
     EvidenceReferenceSet,
+    RegisteredRuleEvidenceInput,
     RequirementAssertion,
     RuleEvidenceAssessment,
     RuleEvidenceError,
@@ -73,6 +75,7 @@ __all__ = [
     "EvidenceBinding",
     "EvidenceReferenceSet",
     "RequirementAssertion",
+    "RegisteredRuleEvidenceInput",
     "RuleEvidenceAssessment",
     "RuleEvidenceError",
     "RuleEvidenceInput",
@@ -90,6 +93,7 @@ __all__ = [
     "evaluate",
     "evaluate_advisory_cpe",
     "evaluate_rule_evidence",
+    "evaluate_registered_rule_evidence",
     "parse_cpe_name",
     "parse_cve",
     "parse_cve_cpe_sources",

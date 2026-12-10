@@ -5,7 +5,12 @@ from typing import Annotated, Literal
 from pydantic import Field, field_validator, model_validator
 
 from srf.core.models import Digest, DomainModel
-from srf.knowledge.rule_registry import Alternative, Requirement, Revision, RuleId
+from srf.knowledge.rule_registry import (
+    Alternative,
+    Requirement,
+    Revision,
+    RuleId,
+)
 
 MAX_REQUIREMENTS = 32
 MAX_ALTERNATIVES = 16
@@ -88,6 +93,21 @@ class RuleEvidenceSpec(DomainModel):
 
 class RuleEvidenceInput(DomainModel):
     spec: RuleEvidenceSpec
+    binding: EvidenceBinding
+    requirement_assertions: Annotated[
+        tuple[RequirementAssertion, ...], Field(max_length=MAX_REQUIREMENTS)
+    ] = ()
+    alternative_assertions: Annotated[
+        tuple[AlternativeAssertion, ...], Field(max_length=MAX_ALTERNATIVES)
+    ] = ()
+
+
+class RegisteredRuleEvidenceInput(DomainModel):
+    """Caller input bound to an exact compiled rule identity, without caller spec."""
+
+    rule_id: RuleId
+    revision: Revision
+    descriptor_digest: Digest
     binding: EvidenceBinding
     requirement_assertions: Annotated[
         tuple[RequirementAssertion, ...], Field(max_length=MAX_REQUIREMENTS)

@@ -182,4 +182,9 @@ Special bound clarification: post_readiness_gates must be copied unchanged and t
 
 Independent results: 49 focused tests passed; rule_evidence.py line coverage 122/122 (100%); full project regression 2320 passed, 0 failed, 0 skipped in 36.43 seconds. Ruff, format check, compileall and pip check passed. The full regression includes the focused tests. No new dependencies, target traffic, HAR, private captures, network access or native engine dispatch.
 
-Acceptance is limited to the pure deterministic readiness algorithm. It does not authenticate evidence provenance, bind assertions to an actual registry record, evaluate vulnerability predicates, create Findings or prove detection accuracy. The separate trusted registry adapter is the next integration task.
+Acceptance is limited to the pure deterministic readiness algorithm. It does not authenticate evidence provenance, bind assertions to an actual registry record, evaluate vulnerability predicates, create Findings or prove detection accuracy. The separate compiled rule identity adapter is implemented in PHASE 16.8C. Evidence provenance and authorized-scope binding remain separate and unimplemented.
+
+
+## 10. PHASE 16.8C integration note
+
+evaluate_registered_rule_evidence() now resolves exact compiled built-in rule metadata and rejects imported or mutated records. It does not validate evidence-reference membership or scope authority. See docs/specs/PHASE_16_8C_TRUSTED_RULE_ADAPTER.md. Direct callers of the pure evaluator remain responsible for supplying normalized assertions from a trusted upstream source.
