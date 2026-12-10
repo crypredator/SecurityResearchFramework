@@ -520,3 +520,21 @@ accuracy claim. Next: main 16.9C algorithm for bounded observation-grounded
 review hypotheses; preserve benign explanations and unresolved policy,
 provenance and counterevidence. See docs/specs/PHASE_16_9C1_DISCOVERY_CONTEXT.md
 and docs/reports/PHASE_16_9C1_DISCOVERY_CONTEXT_ACCEPTANCE.md.
+
+
+## 2026-12-10 - PHASE 16.9C.2 main review discovery preparation
+
+Accepted context adapter remains on main ade6097a03ee4f75420b0dd5104aee22cd9899cd.
+ChatGPT prepared review_lead_models.py, fixed unresolved-question sets,
+identity helper, independent model and algorithm tests and exact main
+algorithm contract docs/specs/PHASE_16_9C2_REVIEW_DISCOVERY.md. Three bounded
+review lead kinds based on explicit response conflict, sensitive data class
+or directly linked state transition plus response conflict. No arbitrary
+pairing, transitive inference, rule applicability or findings. Eight model
+tests passed. Existing suite excluding pending algorithm tests: 2625 passed,
+1 skipped (Tcl/Tk initialization), 0 failed in 29.23 s. Ruff, scoped format,
+compileall, pip check passed. WIP branch phase-16-9c-review-discovery;
+algorithm module absent, algorithm tests not run, do not merge to main
+until accepted. Codex High only review_discovery.py. ChatGPT owns all
+review, testing, integration and release. No detection benchmark or active
+target requests. See docs/reports/PHASE_16_9C2_DISCOVERY_PREPARATION.md.
