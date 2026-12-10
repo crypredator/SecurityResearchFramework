@@ -505,3 +505,18 @@ pip check passed. Next 16.9C bounded discovery contract and auxiliary
 infrastructure, with Codex only for complex main algorithm as necessary.
 See docs/specs/PHASE_16_9B_HYPOTHESIS_SEED.md and
 docs/reports/PHASE_16_9B_HYPOTHESIS_SEED_ACCEPTANCE.md.
+
+
+## 2026-12-10 - PHASE 16.9C.1 discovery context accepted
+
+ChatGPT implemented discovery_context.py, shared private passive catalog
+projection, exports and independent tests without Codex. Scope recomputed,
+baseline runs once, admitted native signal labels and coarse HTTP facts only;
+no raw values or semantic proof. 17 new tests, 68 combined focused passed,
+102/103 lines (99%). Full regression 2617 passed, 1 skipped (Tcl/Tk GUI
+initialization), 0 failed in 30.25 s; Ruff, scoped format, compileall and
+pip check passed. Scope filtering remains output-only. No new detection
+accuracy claim. Next: main 16.9C algorithm for bounded observation-grounded
+review hypotheses; preserve benign explanations and unresolved policy,
+provenance and counterevidence. See docs/specs/PHASE_16_9C1_DISCOVERY_CONTEXT.md
+and docs/reports/PHASE_16_9C1_DISCOVERY_CONTEXT_ACCEPTANCE.md.

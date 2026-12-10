@@ -6,10 +6,14 @@ from pydantic import Field, model_validator
 
 from srf.core.models import Digest, DomainModel, identity
 from srf.integrations.http.models import ImportResult
-from srf.knowledge.scope_import import AcceptedScope, classify_import_scope
+from srf.knowledge.scope_import import (
+    AcceptedScope,
+    ImportScopeReport,
+    classify_import_scope,
+)
 from srf.knowledge.scope_models import ScopeManifest
 
-from .pipeline import StageSummary, analyze_pipeline
+from .pipeline import PipelineAnalysis, StageSummary, analyze_pipeline
 
 MAX_ITEMS = 2000
 MAX_REFERENCES = 256
@@ -169,8 +173,14 @@ def collect_passive_signals(
     This is not upstream analyzer isolation, semantic proof or authorization.
     """
     scope = classify_import_scope(manifest, source, acceptance)
+    return _project_catalog(scope, analyze_pipeline(source))
+
+
+def _project_catalog(
+    scope: ImportScopeReport, pipeline: PipelineAnalysis
+) -> PassiveCatalog:
+    """Internal projection shared by offline preparation adapters."""
     decisions = {row.occurrence_id: row.request.status for row in scope.exchanges}
-    pipeline = analyze_pipeline(source)
     items = []
     excluded = unresolved = omitted = 0
     seen = set()

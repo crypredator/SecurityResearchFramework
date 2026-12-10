@@ -41,6 +41,12 @@ from .business_logic import (
     analyze_business_logic,
 )
 from .concurrency import ConcurrencyAnalysis, ConflictProfile, analyze_concurrency
+from .discovery_context import (
+    DiscoveryContext,
+    DiscoveryOccurrence,
+    DiscoverySignalDetail,
+    prepare_discovery_context,
+)
 from .http_inventory import (
     HttpInventory,
     InventoryOptions,
@@ -125,6 +131,10 @@ __all__ = [
     "PipelineOptions",
     "PipelineSummary",
     "analyze_pipeline",
+    "DiscoveryContext",
+    "DiscoveryOccurrence",
+    "DiscoverySignalDetail",
+    "prepare_discovery_context",
     "HypothesisError",
     "HypothesisSeed",
     "HypothesisSelection",
