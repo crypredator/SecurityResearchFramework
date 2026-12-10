@@ -384,3 +384,22 @@ compileall, pip check passed. Resolver tests not run because implementation
 is absent. WIP branch phase-16-8f-evidence-provenance; do not merge unaccepted
 work to main. Next Codex Very High, only evidence_provenance.py. ChatGPT owns
 independent acceptance and integration. See docs/reports/PHASE_16_8F_PROVENANCE_PREPARATION.md.
+
+
+## 2026-12-10 - PHASE 16.8F bounded offline source provenance accepted
+
+Codex implemented only evidence_provenance.py. ChatGPT reviewed actual source
+and Git, independently tested 81 initial cases (94% line coverage), corrected
+Ruff/formatting, added 25 test cases and public API exports. Final focused
+106 passed in 1.08 s; 245/254 lines covered (96%). Full regression 2550 passed,
+0 failed, 0 skipped in 28.69 s; Ruff, scoped format, compileall and pip check
+passed. Earlier Tk skip did not recur. Resolver verifies relevant graph
+membership, exact selected receipt, source byte size/SHA-256 and direct raw
+HAR JSON Pointer existence. Derived/native/unsupported selectors remain
+source-bound only; integer JSON values are deliberately not preserved.
+Local case/source is a trust anchor, not signed proof. No assertion truth,
+context authority, scope authorization, automatic readiness, native dispatch,
+finding promotion or GUI/pipeline enforcement. No real captures or target
+traffic. Next 16.9 passive hypothesis discovery; explicit semantic evidence
+adapter and GUI/pipeline enforcement remain separate open integration tasks.
+See docs/reports/PHASE_16_8F_PROVENANCE_ACCEPTANCE.md.

@@ -6,12 +6,12 @@ import socket
 import subprocess
 
 import pytest
-from srf.knowledge.evidence_provenance import resolve_evidence_provenance
 
 from srf.core.models import ArtifactBlob, Evidence, identity
 from srf.core.validation import ResearchCase
 from srf.integrations.http.har import PROFILE, import_artifact
 from srf.integrations.http.models import ImportOptions
+from srf.knowledge.evidence_provenance import resolve_evidence_provenance
 from srf.knowledge.provenance_models import ProvenanceError, ProvenanceQuery
 
 MISSING = "f" * 64
@@ -495,3 +495,168 @@ def test_source_bound_only_never_resolves_raw_values():
 def test_empty_non_har_artifact_only_source_bound():
     item = one(raw=b"", profile="context.v1", selector="context.v1")
     assert item.status == "SOURCE_BOUND_ONLY"
+
+
+@pytest.mark.parametrize("value", ["not-a-tuple", [], None])
+def test_unchecked_graph_collection_type(value):
+    case, receipt, _, ev = setup()
+    forged = case.model_copy(update={"evidence": value})
+    with pytest.raises(ProvenanceError, match="^invalid_graph$"):
+        resolve(forged, receipt, RAW, ev.id)
+
+
+@pytest.mark.parametrize(
+    "updates",
+    [
+        {"selector": "x" * 2049},
+        {"transformations": ("synthetic",) * 17},
+        {"transformations": ("x" * 4097,)},
+    ],
+)
+def test_per_field_graph_resource_bounds(updates):
+    case, receipt, _, ev = setup()
+    forged = case.model_copy(update={"evidence": (ev.model_copy(update=updates),)})
+    with pytest.raises(ProvenanceError, match="^resource_limit$"):
+        resolve(forged, receipt, RAW, ev.id)
+
+
+@pytest.mark.parametrize(
+    "updates",
+    [
+        {"selector": " secret-marker "},
+        {"selector": "\ud800"},
+        {"id": "invalid"},
+        {"transformations": ["synthetic"]},
+        {"representation": "unrecognized"},
+        {"unexpected": True},
+    ],
+)
+def test_invalid_graph_field_does_not_echo_input(updates):
+    case, receipt, _, ev = setup()
+    forged = case.model_copy(update={"evidence": (ev.model_copy(update=updates),)})
+    with pytest.raises(ProvenanceError, match="^invalid_graph$") as exc:
+        resolve(forged, receipt, RAW, ev.id)
+    assert exc.value.__cause__ is exc.value.__context__ is None
+
+
+@pytest.mark.parametrize("value", [True, -1, "1"])
+def test_invalid_blob_size_type(value):
+    case, receipt, _, ev = setup()
+    forged = case.model_copy(
+        update={"blobs": (case.blobs[0].model_copy(update={"size": value}),)}
+    )
+    with pytest.raises(ProvenanceError, match="^invalid_graph$"):
+        resolve(forged, receipt, RAW, ev.id)
+
+
+@pytest.mark.parametrize(
+    "selector",
+    [
+        "/log/entries/0/response/content/array/-1",
+        "/log/entries/0/response/content/array/\u0660",
+    ],
+)
+def test_non_ascii_or_negative_array_index_rejected(selector):
+    item = one(selector=selector)
+    assert item.diagnostic == "SELECTOR_INVALID"
+
+
+def test_very_long_array_index_is_not_converted_to_big_integer():
+    item = one(selector="/log/entries/0/response/content/array/" + "9" * 1000)
+    assert item.diagnostic == "SELECTOR_NOT_FOUND"
+
+
+def test_pointer_decodes_escaped_tilde_exactly_once():
+    raw = b'{"log":{"version":"1.2","entries":[{"request":{"~1":1,"":2}}]}}'
+    assert (
+        one(raw=raw, selector="/log/entries/0/request/~01").status
+        == "RAW_LOCATOR_RESOLVED"
+    )
+    assert (
+        one(raw=raw, selector="/log/entries/0/request/").status
+        == "RAW_LOCATOR_RESOLVED"
+    )
+
+
+def test_duplicate_escaped_json_key_rejected():
+    raw = b'{"log":{"version":"1.2","entries":[{"request":{"a":1,"\\u0061":2}}]}}'
+    case, receipt, _, ev = setup(raw)
+    with pytest.raises(ProvenanceError, match="^source_invalid$"):
+        resolve(case, receipt, raw, ev.id)
+
+
+def test_invalid_unicode_in_unselected_entry_is_rejected():
+    raw = (
+        b'{"log":{"version":"1.2","entries":[{"request":{"method":"GET"}},'
+        b'{"x":"\\ud800"}]}}'
+    )
+    case, receipt, _, ev = setup(raw)
+    with pytest.raises(ProvenanceError, match="^source_invalid$"):
+        resolve(case, receipt, raw, ev.id)
+
+
+def test_large_json_integer_can_resolve_existence_only():
+    raw = (
+        b'{"log":{"version":"1.2","entries":[{"request":{"method":'
+        + b"9" * 5000
+        + b"}}]}}"
+    )
+    assert one(raw=raw).status == "RAW_LOCATOR_RESOLVED"
+
+
+def test_exact_json_node_and_depth_boundaries(monkeypatch):
+    raw = b'{"log":{"version":"1.2","entries":[{"request":{"method":"GET"}}]}}'
+    mod = "srf.knowledge.evidence_provenance."
+    # Seven JSON nodes; the selected method is at depth five.
+    monkeypatch.setattr(mod + "MAX_JSON_NODES", 7)
+    monkeypatch.setattr(mod + "MAX_JSON_DEPTH", 5)
+    assert one(raw=raw).status == "RAW_LOCATOR_RESOLVED"
+    monkeypatch.setattr(mod + "MAX_JSON_NODES", 6)
+    with pytest.raises(ProvenanceError, match="^resource_limit$"):
+        one(raw=raw)
+    monkeypatch.setattr(mod + "MAX_JSON_NODES", 7)
+    monkeypatch.setattr(mod + "MAX_JSON_DEPTH", 4)
+    with pytest.raises(ProvenanceError, match="^resource_limit$"):
+        one(raw=raw)
+
+
+def test_source_parse_once_for_multiple_items(monkeypatch):
+    import srf.knowledge.evidence_provenance as implementation
+
+    case, receipt, row, ev = setup()
+    other = Evidence(
+        occurrence_id=row.id,
+        selector="/log/entries/0/response/status",
+        representation="raw",
+    )
+    case = case.model_copy(update={"evidence": (ev, other)})
+    original = implementation._har_entries
+    calls = []
+
+    def spy(raw):
+        calls.append(len(raw))
+        return original(raw)
+
+    monkeypatch.setattr(implementation, "_har_entries", spy)
+    report = resolve(case, receipt, RAW, ev.id, other.id)
+    assert all(i.status == "RAW_LOCATOR_RESOLVED" for i in report.items)
+    assert calls == [len(RAW)]
+
+
+def test_public_package_exports():
+    from srf import knowledge
+    from srf.knowledge.provenance_models import EvidenceProvenanceItem, ProvenanceReport
+
+    assert knowledge.resolve_evidence_provenance is resolve_evidence_provenance
+    assert knowledge.ProvenanceError is ProvenanceError
+    assert knowledge.ProvenanceQuery is ProvenanceQuery
+    assert knowledge.ProvenanceReport is ProvenanceReport
+    assert knowledge.EvidenceProvenanceItem is EvidenceProvenanceItem
+    for name in (
+        "resolve_evidence_provenance",
+        "ProvenanceError",
+        "ProvenanceQuery",
+        "ProvenanceReport",
+        "EvidenceProvenanceItem",
+    ):
+        assert name in knowledge.__all__

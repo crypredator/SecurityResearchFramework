@@ -1,7 +1,7 @@
 # PHASE 16.8F - Evidence source provenance resolver
 
 Date: 2026-12-10
-Status: contract, typed models and independent tests prepared; algorithm pending.
+Status: bounded offline source provenance resolver implemented and independently accepted.
 
 ## Objective and trust boundary
 
@@ -199,3 +199,39 @@ native evidence selectors. Phase 16.8F acceptance must state this limitation.
 Subsequent ChatGPT adapters may use existing authoritative native proof code;
 unsupported transformations and non-HAR accepted context interpretation remain
 separate. No automatic authorization, assertion truth or finding promotion.
+
+
+## Independent acceptance (2026-12-10)
+
+Codex created only src/srf/knowledge/evidence_provenance.py on baseline
+5bebf39a7ad6bbb842abc3f30221563201d2356d. Git verified the single new file;
+Codex reported no test or release execution, but its command history was not
+independently verified. Original focused suite 81 passed, 239/254 lines
+covered (94% rounded). Two Ruff E501 issues and formatting were corrected
+by ChatGPT, without changing algorithm semantics. ChatGPT added 25 independent
+test cases including malformed field/container types, graph budgets,
+strict array indices and pointer escaping, duplicate escaped JSON keys,
+unselected invalid Unicode, large integer existence-only handling, exact
+JSON node/depth limits, single HAR parse and public API exports.
+
+Final focused suite 106 passed in 1.08 s; algorithm line coverage 245/254
+(96% rounded). Full regression 2550 passed, 0 failed, 0 skipped in 28.69 s.
+Ruff, scoped format, compileall and pip check passed. The previous transient
+Tk skip did not recur. Public API exported from srf.knowledge.
+
+The JSON parser intentionally discards integer values (uses zero as an internal
+placeholder) because only node existence is established. This is not a
+semantic JSON value resolver or proof of the truth of an extracted value.
+Source bytes are checked against the selected local receipt/blob; graph
+validation is limited to the five relevant collections. A successful result
+does not authenticate the original exporter, policy authority, or a maliciously
+rewritten entire case/source anchor. No automatic rule readiness, scope
+authorization, context verification, native proof dispatch or GUI/pipeline
+enforcement is added. Existing native engines are unchanged. Derived and
+unsupported selectors remain source-bound only. No real HAR or target traffic.
+
+Next: PHASE 16.9 passive hypothesis discovery, with a separate explicit
+adapter contract for any use of source provenance in semantic evidence gates.
+Do not treat this bounded API acceptance as completion of semantic provenance
+or automatic scope enforcement. Preserve those integration tasks and limitations
+in the roadmap.
