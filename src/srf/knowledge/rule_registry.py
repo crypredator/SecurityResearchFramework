@@ -134,6 +134,9 @@ class RuleDescriptor(DomainModel):
     requirements: Annotated[tuple[Requirement, ...], Field(max_length=32)] = ()
     alternatives: Annotated[tuple[Alternative, ...], Field(max_length=16)] = ()
     abstentions: Annotated[tuple[Abstention, ...], Field(max_length=32)] = ()
+    post_readiness_gates: Annotated[tuple[Requirement, ...], Field(max_length=32)] = (
+        "explicit_analyst_assessment",
+    )
     cwes: Annotated[tuple[Cwe, ...], Field(max_length=16)] = ()
     owasp: Annotated[tuple[Owasp, ...], Field(max_length=10)] = ()
 
@@ -144,7 +147,14 @@ class RuleDescriptor(DomainModel):
             raise ValueError("invalid_exchange_count")
         return value
 
-    @field_validator("requirements", "alternatives", "abstentions", "cwes", "owasp")
+    @field_validator(
+        "requirements",
+        "alternatives",
+        "abstentions",
+        "post_readiness_gates",
+        "cwes",
+        "owasp",
+    )
     @classmethod
     def canonical_set(cls, value):
         if len(set(value)) != len(value):
@@ -168,7 +178,6 @@ _COMMON = (
     "accepted_independent_context",
     "source_binding",
     "resource_tenant_binding",
-    "explicit_analyst_assessment",
 )
 _READ = _COMMON + (
     "subject_binding",
@@ -208,7 +217,7 @@ def _native(
 ):
     return RuleDescriptor(
         rule_id=rule_id,
-        revision=1,
+        revision=2,
         title=title,
         family=family,
         security_property=security_property,

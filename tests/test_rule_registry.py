@@ -40,7 +40,7 @@ def test_builtin_registry_exactly_covers_existing_guided_catalog():
     for record in records:
         d = record.descriptor
         native = _RULES[d.rule_id]
-        assert d.revision == 1
+        assert d.revision == 2
         assert d.method == native.method
         assert d.exchange_count == native.members
         assert d.security_property == native.policy
@@ -50,7 +50,8 @@ def test_builtin_registry_exactly_covers_existing_guided_catalog():
         assert record.dispatch_enabled is False
         assert d.capability == "existing_evidence_gate"
         assert "accepted_independent_context" in d.requirements
-        assert "explicit_analyst_assessment" in d.requirements
+        assert "explicit_analyst_assessment" not in d.requirements
+        assert d.post_readiness_gates == ("explicit_analyst_assessment",)
 
 
 def test_builtin_digest_deterministic_and_metadata_immutable():
@@ -61,7 +62,7 @@ def test_builtin_digest_deterministic_and_metadata_immutable():
         r.review = "unreviewed"
     with pytest.raises(ValidationError):
         r.descriptor.revision = 2
-    assert left.lookup(r.descriptor.rule_id, 1) == r
+    assert left.lookup(r.descriptor.rule_id, r.descriptor.revision) == r
     assert left.latest(r.descriptor.rule_id) == r
 
 

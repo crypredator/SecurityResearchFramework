@@ -20,6 +20,15 @@ from .cpe_tree_engine import Inventory as CpeInventory
 from .cpe_tree_engine import Scheme as CpeVersionScheme
 from .kev import AdvisoryCatalog, CatalogError, KevEntry, Snapshot
 from .persistent import PersistentAdvisoryCatalog
+from .rule_evidence_models import (
+    AlternativeAssertion,
+    EvidenceBinding,
+    EvidenceReferenceSet,
+    RequirementAssertion,
+    RuleEvidenceAssessment,
+    RuleEvidenceInput,
+    RuleEvidenceSpec,
+)
 from .rule_registry import (
     RuleDescriptor,
     RuleRecord,
@@ -58,6 +67,13 @@ __all__ = [
     "Outcome",
     "PersistentAdvisoryCatalog",
     "Reason",
+    "AlternativeAssertion",
+    "EvidenceBinding",
+    "EvidenceReferenceSet",
+    "RequirementAssertion",
+    "RuleEvidenceAssessment",
+    "RuleEvidenceInput",
+    "RuleEvidenceSpec",
     "RuleDescriptor",
     "RuleRecord",
     "RuleRegistry",
