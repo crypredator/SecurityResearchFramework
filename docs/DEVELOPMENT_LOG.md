@@ -635,3 +635,22 @@ provenance remain open. Next final integration and representative labelled
 benchmark, then release readiness. See
 docs/specs/PHASE_16_11B_VERIFICATION_WORKFLOW.md and
 docs/reports/PHASE_16_11B_VERIFICATION_WORKFLOW_ACCEPTANCE.md.
+
+
+## 2026-12-10 - Final integration: evidence inspection and metadata report
+
+ChatGPT connected Review Queue selected exchange navigation to verification,
+retained bounded native Evidence descriptors locally and added explicit
+Copy metadata JSON in GUI, without Codex. Local descriptors excluded from
+serialization/repr; reports exclude raw HAR, context documents and notes.
+Scope/replay/conditional review unchanged. Digests are not anonymization.
+151 focused passed; context reasoning 185/190 lines (97%), verification
+controller 177/187 (95%), workspace 315/355 (89%). Full regression 2894
+passed, 0 failed/skipped in 34.91 s; Ruff, scoped format, compileall and
+pip check passed. Actual Tk tests ran. No external reviewer, manual visual
+review, real HAR, target requests, dependencies or accuracy benchmark.
+Single-context GUI, nonpersistent notes, independent policy truth, generic
+semantic provenance and legacy assessment boundary remain limitations.
+Next representative labelled benchmark and release readiness. See
+docs/specs/FINAL_INTEGRATION_EVIDENCE_REPORT.md and
+docs/reports/FINAL_INTEGRATION_EVIDENCE_REPORT_ACCEPTANCE.md.

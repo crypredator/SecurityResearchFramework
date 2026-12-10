@@ -433,3 +433,64 @@ def test_eight_contexts_bounded_and_no_votes(monkeypatch):
     assert result.conclusion == "CONDITIONAL_SUPPORT"
     assert not result.policy_truth_verified
     assert result.independently_unverified_requirements
+
+
+@pytest.mark.parametrize("rule", RULE_IDS)
+def test_local_evidence_matches_native_descriptors_and_is_not_serialized(
+    monkeypatch, rule
+):
+    data, raw = capture(monkeypatch, rule)
+    report = compare(data, raw)
+    (row,) = report.outcomes
+    native = cr.evaluate_scoped(
+        data[0],
+        manifest=data[3],
+        acceptance=data[4],
+        selection=data[2],
+        context_bytes=data[1]["context_bytes"],
+        accepted_context=data[1]["accepted_context"],
+    ).native_result
+    expected = {e.id: e for e in native.case.evidence}
+    assert row.local_evidence == tuple(expected[key] for key in row.native_evidence_ids)
+    assert "local_evidence" not in row.model_dump()
+    assert "local_evidence" not in row.model_dump_json()
+    assert "local_evidence" not in repr(row)
+    assert all(
+        (e.occurrence_id in report.occurrence_ids) == (e.id in row.har_evidence_ids)
+        for e in row.local_evidence
+    )
+
+
+def test_local_evidence_validation_and_metadata_roundtrip(monkeypatch):
+    data, raw = capture(monkeypatch)
+    report = compare(data, raw)
+    (row,) = report.outcomes
+    decoded = cr.ContextReasoningReport.model_validate_json(report.model_dump_json())
+    assert decoded.outcomes[0].local_evidence == ()
+    assert decoded.model_dump() == report.model_dump()
+    first = row.local_evidence[0]
+    for evidence in (
+        row.local_evidence[::-1],
+        (first.model_copy(update={"selector": "x" * 4097}), *row.local_evidence[1:]),
+        (
+            first.model_copy(update={"transformations": ("x",) * 17}),
+            *row.local_evidence[1:],
+        ),
+    ):
+        with pytest.raises(ValidationError):
+            cr.ContextOutcome(**(dict(row) | {"local_evidence": evidence}))
+    changed = tuple(
+        e.model_copy(update={"occurrence_id": "a" * 64})
+        if e.id in row.har_evidence_ids
+        else e
+        for e in row.local_evidence
+    )
+    altered = cr.ContextOutcome(**(dict(row) | {"local_evidence": changed}))
+    with pytest.raises(ValidationError):
+        cr.ContextReasoningReport(**(dict(report) | {"outcomes": (altered,)}))
+
+
+def test_nonpositive_results_do_not_materialize_local_evidence(monkeypatch):
+    data, raw = capture(monkeypatch)
+    report = compare(data, raw, (owner_alternative(data), cr.ReasoningScenario()))
+    assert all(row.local_evidence == () for row in report.outcomes)

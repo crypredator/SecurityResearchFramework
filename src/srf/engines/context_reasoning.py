@@ -10,7 +10,7 @@ from typing import Annotated, Literal
 
 from pydantic import Field, field_validator, model_validator
 
-from srf.core.models import Digest, DomainModel
+from srf.core.models import Digest, DomainModel, Evidence
 from srf.core.validation import ResearchCase
 from srf.integrations.http.models import ImportResult
 from srf.knowledge.rule_registry import Alternative, Requirement, RuleRegistry
@@ -86,6 +86,10 @@ class ContextOutcome(DomainModel):
         tuple[Digest, ...], Field(max_length=MAX_EVIDENCE_IDS)
     ] = ()
 
+    local_evidence: Annotated[
+        tuple[Evidence, ...], Field(max_length=MAX_EVIDENCE_IDS)
+    ] = Field(default=(), exclude=True, repr=False)
+
     @model_validator(mode="after")
     def consistent(self):
         if self.diagnostic not in _DIAGNOSTICS[self.status]:
@@ -106,6 +110,16 @@ class ContextOutcome(DomainModel):
             self.native_evidence_ids
         ) != set(self.har_evidence_ids) | set(self.context_evidence_ids):
             raise ValueError("invalid_evidence_partition")
+        if self.local_evidence and (
+            tuple(e.id for e in self.local_evidence) != self.native_evidence_ids
+            or any(
+                len(e.selector) > 4096
+                or len(e.transformations) > 16
+                or any(len(t) > 4096 for t in e.transformations)
+                for e in self.local_evidence
+            )
+        ):
+            raise ValueError("invalid_local_evidence")
         if self.status == "evidence_satisfied":
             if (
                 self.native_claim_id is None
@@ -198,6 +212,12 @@ class ContextReasoningReport(DomainModel):
         ):
             raise ValueError("invalid_descriptor_projection")
         for row in self.outcomes:
+            if row.local_evidence and any(
+                (e.occurrence_id in self.occurrence_ids)
+                != (e.id in row.har_evidence_ids)
+                for e in row.local_evidence
+            ):
+                raise ValueError("invalid_local_evidence_partition")
             if (
                 (row.status == "blocked") != (self.conclusion == "BLOCKED")
                 or (
@@ -392,6 +412,7 @@ def _outcome(result, digest, source, raw):
             native_claim_id=claim.id,
             native_evidence_ids=tuple(sorted(claim.evidence_ids)),
             context_receipt_id=receipt_id,
+            local_evidence=tuple(evidence[key] for key in sorted(claim.evidence_ids)),
             har_evidence_ids=tuple(
                 sorted(
                     key

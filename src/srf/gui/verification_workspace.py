@@ -195,6 +195,8 @@ class VerificationWorkspace(ttk.Frame):
         buttons.pack(fill="x")
         self.confirm_button = self._button(buttons, "Record review note", self.assess)
         self.confirm_button.configure(state="disabled")
+        self.copy_button = self._button(buttons, "Copy metadata JSON", self.copy_review)
+        self.copy_button.configure(state="disabled")
         ttk.Label(self, textvariable=self.status, wraplength=680).pack(anchor="w")
 
     def _set_busy(self, busy):
@@ -206,6 +208,8 @@ class VerificationWorkspace(ttk.Frame):
             )
             widget.configure(state=state)
         self.editor.configure(state="disabled" if busy else "normal")
+        if busy or self.controller.result is None:
+            self.copy_button.configure(state="disabled")
         if busy or not self.controller.can_note:
             self.confirm_button.configure(state="disabled")
 
@@ -215,6 +219,7 @@ class VerificationWorkspace(ttk.Frame):
         self.rationale.set("")
         self._render(None)
         self.impact.set("No current impact to assess")
+        self.copy_button.configure(state="disabled")
         self.confirm_button.configure(state="disabled")
 
     def _changed(self, *_):
@@ -457,6 +462,21 @@ class VerificationWorkspace(ttk.Frame):
             else:
                 self.status.set("Review note unavailable. Check current inputs.")
 
+    def copy_review(self):
+        if not self._sync():
+            return
+        raw = self.controller.review_json()
+        if raw is None:
+            self.status.set("No current review to copy.")
+            return
+        try:
+            self.clipboard_clear()
+            self.clipboard_append(raw)
+        except tk.TclError:
+            self.status.set("Clipboard unavailable.")
+            return
+        self.status.set("Metadata copied. Review digests before sharing.")
+
     def _render(self, value, message="No current conditional review."):
         text = message
         if value is not None:
@@ -484,6 +504,21 @@ class VerificationWorkspace(ttk.Frame):
                         *outcome.context_evidence_ids,
                     )
                 )
+                if outcome.local_evidence:
+                    lines.append("Local selectors (may contain private identifiers):")
+                    for item in outcome.local_evidence:
+                        origin = (
+                            "HAR" if item.id in outcome.har_evidence_ids else "Context"
+                        )
+                        lines.extend(
+                            (
+                                origin + " | " + item.id,
+                                "Occurrence: " + item.occurrence_id,
+                                "Selector: " + item.selector,
+                                "Representation: " + item.representation,
+                                "Transformations: " + ", ".join(item.transformations),
+                            )
+                        )
             lines.extend(
                 (
                     "",

@@ -194,6 +194,29 @@ def test_gui_review_explicit_checkbox_and_render():
             isinstance(w, ttk.Label) and "Review tasks: 1" in w.cget("text")
             for w in app.body.winfo_children()
         )
+        table_frame = next(
+            w for w in app.body.winfo_children() if isinstance(w, ttk.Frame)
+        )
+        table = next(
+            w for w in table_frame.winfo_children() if isinstance(w, ttk.Treeview)
+        )
+        open_button = next(
+            w
+            for w in app.body.winfo_children()
+            if isinstance(w, ttk.Button)
+            and w.cget("text") == "Review selected exchanges"
+        )
+        open_button.invoke()
+        assert app.section == "Review Queue"
+        table.selection_set("0")
+        open_button.invoke()
+        assert app.section == "Findings"
+        assert app.workspace.positions.get() == "0"
+        assert (
+            app.workspace.controller.scope_acceptance
+            == app.controller.session.scope_acceptance
+        )
+        assert app.workspace.controller.result is None
     finally:
         if app is not None:
             app.close()

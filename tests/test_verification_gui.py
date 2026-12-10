@@ -220,6 +220,20 @@ def test_desktop_workspace_end_to_end_and_navigation(monkeypatch, tmp_path):
         w.assess()
         assert w.controller.note is not None
         assert "Local analyst note recorded" in w.detail.get("1.0", "end")
+        assert "Local selectors" in w.detail.get("1.0", "end")
+        assert "Selector: " in w.detail.get("1.0", "end")
+        assert "Transformations: " in w.detail.get("1.0", "end")
+        assert str(w.copy_button.cget("state")) == "normal"
+        w.copy_button.invoke()
+        import json
+
+        copied = json.loads(root.clipboard_get())
+        assert copied["disposition"] == "HOLD_CONDITIONAL_SUPPORT"
+        assert copied["confirmation_allowed"] is False
+        assert "local_evidence" not in root.clipboard_get()
+        assert "Reviewed independent fixture policy" not in root.clipboard_get()
+        assert "fixture-account" not in root.clipboard_get()
+        root.clipboard_clear()
         app.show("Dashboard")
         app.show("Findings")
         assert app.workspace is w
@@ -228,6 +242,8 @@ def test_desktop_workspace_end_to_end_and_navigation(monkeypatch, tmp_path):
         root.update()
         assert w.controller.result is None and w.controller.accepted is None
         assert "Confirmed Vulnerability" not in w.detail.get("1.0", "end")
+        assert w.controller.review_json() is None
+        assert str(w.copy_button.cget("state")) == "disabled"
         assert str(w.confirm_button.cget("state")) == "disabled"
         app.show("Import HAR")
         app.path = str(tmp_path / "missing.har")
@@ -527,3 +543,30 @@ def test_scope_replacement_invalidates_hidden_workspace(monkeypatch, tmp_path):
             root.destroy()
         app = None
         gc.collect()
+
+
+def test_metadata_export_excludes_local_data_and_invalidates(monkeypatch, tmp_path):
+    import json
+
+    source, args, binding = bound(monkeypatch, tmp_path)
+    c = VerificationController(source, **binding)
+    assert c.review_json() is None
+    configure(c, args)
+    assert c.accept_context() and c.evaluate()
+    assert c.review_json() is None
+    result = drain(c).value
+    assert c.assess("private-analyst", "private-rationale", True)
+    exported = c.review_json()
+    assert json.loads(exported) == result.model_dump(mode="json")
+    for marker in (
+        "local_evidence",
+        "private-analyst",
+        "private-rationale",
+        "api.invalid",
+        "fixture-account",
+    ):
+        assert marker not in exported
+    assert c.set_context(c.raw + b" ")
+    assert c.review_json() is None
+    c.close()
+    assert c.review_json() is None

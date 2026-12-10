@@ -272,6 +272,12 @@ class VerificationController:
             self.result = event.value
         return event
 
+    def review_json(self):
+        """Return metadata only, for an explicit local copy action."""
+        if self.busy or self._closed or type(self.result) is not FalsePositiveReview:
+            return None
+        return self.result.model_dump_json(indent=2)
+
     def close(self):
         self._closed = True
         self._events = None

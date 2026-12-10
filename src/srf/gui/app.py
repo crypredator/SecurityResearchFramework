@@ -130,6 +130,7 @@ class Application:
                 self.controller.session,
                 self.controller.busy,
                 self.start_review,
+                self.open_guided,
             )
         elif section == "Findings":
             if self.controller.session is None or self.controller.busy:
@@ -152,6 +153,8 @@ class Application:
             ttk.Label(self.body, text="Not implemented").pack(anchor="w")
 
     def open_guided(self, positions):
+        if self.controller.busy or (self.workspace is not None and self.workspace.busy):
+            return
         self.show("Findings")
         if self.workspace is not None:
             self.workspace.positions.set(",".join(map(str, positions)))

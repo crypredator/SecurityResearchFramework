@@ -68,7 +68,7 @@ def review_rows(session):
     return tuple(rows)
 
 
-def review_workspace(parent, session, busy, start):
+def review_workspace(parent, session, busy, start, open_guided=None):
     if session is None:
         ttk.Label(parent, text="Import local HAR first.").pack(anchor="w")
         return
@@ -174,3 +174,19 @@ def review_workspace(parent, session, busy, start):
             detail.set(rows[int(keys[0])][5])
 
     table.bind("<<TreeviewSelect>>", selected)
+    if open_guided is not None:
+
+        def open_task():
+            keys = table.selection()
+            if keys:
+                task = queue.tasks[int(keys[0])]
+                positions = {
+                    x.occurrence_id: i for i, x in enumerate(session.imported.exchanges)
+                }
+                open_guided(
+                    tuple(sorted(positions[ref] for ref in task.occurrence_ids))
+                )
+
+        ttk.Button(parent, text="Review selected exchanges", command=open_task).pack(
+            anchor="w"
+        )
