@@ -12,9 +12,9 @@ from .verification_controller import (
 
 
 class VerificationWorkspace(ttk.Frame):
-    def __init__(self, parent, source):
+    def __init__(self, parent, source, **binding):
         super().__init__(parent)
-        self.controller = VerificationController(source)
+        self.controller = VerificationController(source, **binding)
         self.callback = None
         self.catalog = None
         self.loaded = None
@@ -48,7 +48,8 @@ class VerificationWorkspace(ttk.Frame):
     def _build(self):
         ttk.Label(
             self,
-            text="Offline research only. Rule shape is not a vulnerability.",
+            text="Offline conditional review. Accept scope in Review Queue first; "
+            "the original HAR must remain available. No automatic confirmation.",
             wraplength=680,
         ).pack(anchor="w")
         form = ttk.Frame(self)
@@ -77,7 +78,7 @@ class VerificationWorkspace(ttk.Frame):
         evidence = ttk.Frame(tabs, padding=6)
         tabs.add(exchanges, text="Exchanges")
         tabs.add(context, text="Context")
-        tabs.add(evidence, text="Finding & Evidence")
+        tabs.add(evidence, text="Conditional Review")
         self.tabs = tabs
         self.evidence_tab = evidence
         self.context_tab = context
@@ -151,7 +152,8 @@ class VerificationWorkspace(ttk.Frame):
         ttk.Label(context, textvariable=self.acceptance).pack(anchor="w")
         ttk.Label(
             evidence,
-            text="Current decision only. Evidence selectors, not raw values.",
+            text="Conditional decision; evidence references and open questions, "
+            "not raw values.",
             wraplength=680,
         ).pack(anchor="w")
         detail_frame = ttk.Frame(evidence)
@@ -184,14 +186,14 @@ class VerificationWorkspace(ttk.Frame):
         ttk.Label(evidence, textvariable=self.impact, wraplength=680).pack(anchor="w")
         check = ttk.Checkbutton(
             evidence,
-            text="I reviewed policy, evidence, alternatives and rule-specific impact.",
+            text="I reviewed the conditional result. Record my local note only.",
             variable=self.reviewed,
         )
         check.pack(anchor="w")
         self.controls.append(check)
         buttons = ttk.Frame(evidence)
         buttons.pack(fill="x")
-        self.confirm_button = self._button(buttons, "Confirm finding", self.assess)
+        self.confirm_button = self._button(buttons, "Record review note", self.assess)
         self.confirm_button.configure(state="disabled")
         ttk.Label(self, textvariable=self.status, wraplength=680).pack(anchor="w")
 
@@ -204,13 +206,7 @@ class VerificationWorkspace(ttk.Frame):
             )
             widget.configure(state=state)
         self.editor.configure(state="disabled" if busy else "normal")
-        current = self.controller.result
-        if (
-            busy
-            or current is None
-            or not current.finding_count
-            or current.confirmed_count
-        ):
+        if busy or not self.controller.can_note:
             self.confirm_button.configure(state="disabled")
 
     def _clear_display(self):
@@ -330,7 +326,17 @@ class VerificationWorkspace(ttk.Frame):
             return
         self._set_busy(False)
         if event is None or not event.ok:
-            self.status.set("Local verification failed.")
+            messages = {
+                "original_har_unavailable": "Original HAR unavailable. Reimport.",
+                "source_limit": "Original HAR exceeds the 32 MiB replay limit.",
+                "source_replay_failed": "Replay failed. Check original HAR.",
+                "scope_binding_failed": "Reaccept scope in Review Queue.",
+            }
+            self.status.set(
+                messages.get(
+                    event.diagnostic if event else None, "Local verification failed."
+                )
+            )
             return
         value = event.value
         if event.kind == "catalog":
@@ -351,10 +357,9 @@ class VerificationWorkspace(ttk.Frame):
             self.status.set(value.guidance)
             self._render(None, "Missing fields: " + ", ".join(value.missing_fields))
         else:
-            self.status.set(value.guidance)
+            self.status.set(value.disposition)
             self._render(value)
-            if value.finding_count:
-                self.impact.set("Impact to verify: " + self.controller.impact)
+            self.impact.set("Policy and alternatives remain independently unverified.")
             self.tabs.select(self.evidence_tab)
 
     def _populate_exchanges(self):
@@ -434,35 +439,68 @@ class VerificationWorkspace(ttk.Frame):
     def evaluate(self):
         if self._sync():
             self._clear_display()
+            if not self.controller.scope_ready:
+                self.status.set(
+                    "Accept scope in Review Queue and import the original local HAR."
+                )
+                return
             self._launch(self.controller.evaluate)
 
     def assess(self):
         if self._sync():
-            self._launch(
-                lambda: self.controller.assess(
-                    self.analyst.get(), self.rationale.get(), self.reviewed.get()
-                )
-            )
+            if self.controller.assess(
+                self.analyst.get(), self.rationale.get(), self.reviewed.get()
+            ):
+                self.status.set("Local analyst note recorded; no finding confirmed.")
+                self.confirm_button.configure(state="disabled")
+                self._render(self.controller.result)
+            else:
+                self.status.set("Review note unavailable. Check current inputs.")
 
-    def _render(self, value, message="No current finding."):
+    def _render(self, value, message="No current conditional review."):
         text = message
         if value is not None:
-            text = (
-                f"Rule: {value.rule}\nStatus: {value.status}\n"
-                f"Diagnostic: {value.diagnostic}\n"
-                f"Findings: {value.finding_count}; confirmed: {value.confirmed_count}\n"
-                f"{value.guidance}\n"
-            )
-            if value.case is not None:
-                case = value.case
-                finding = case.findings[0]
-                text += f"\n{finding.status}\nClaim: {case.claims[0].statement}\n"
-                text += f"Finding ID: {finding.id}\n\nEvidence:\n"
-                for i, item in enumerate(case.evidence, 1):
-                    text += (
-                        f"{i}. {item.representation} | {item.selector}\n"
-                        f"   occurrence: {item.occurrence_id}\n"
+            reasoning = value.reasoning
+            lines = [
+                "Rule: " + reasoning.selection.rule_id,
+                "Disposition: " + value.disposition,
+                "Source replay matched: "
+                + str(reasoning.replay.normalized_projection_matched),
+                "Scope digest: " + reasoning.acceptance.scope_digest,
+                "Confirmation allowed: False",
+            ]
+            for outcome, review in zip(
+                reasoning.outcomes, value.scenarios, strict=True
+            ):
+                lines.extend(
+                    (
+                        "",
+                        "Context: " + (outcome.submitted_context_digest or "missing"),
+                        "Status: " + outcome.status + " | " + outcome.diagnostic,
+                        "Action: " + review.action,
+                        "HAR evidence IDs:",
+                        *outcome.har_evidence_ids,
+                        "Context evidence IDs:",
+                        *outcome.context_evidence_ids,
                     )
+                )
+            lines.extend(
+                (
+                    "",
+                    "Independently unverified requirements:",
+                    *reasoning.independently_unverified_requirements,
+                    "",
+                    "Unassessed alternatives:",
+                    *reasoning.independently_unassessed_alternatives,
+                    "",
+                    "Remaining gates:",
+                    *reasoning.post_readiness_gates,
+                )
+            )
+            if self.controller.note is not None:
+                lines.append("Local analyst note recorded (not confirmation).")
+                lines.append("Note applies to this evaluated snapshot only.")
+            text = "\n".join(lines)
         self.detail.configure(state="normal")
         self.detail.delete("1.0", "end")
         self.detail.insert("1.0", text)

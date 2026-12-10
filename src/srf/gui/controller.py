@@ -13,7 +13,7 @@ from srf.cli import _is_network_path
 from srf.core.validation import ResearchCase
 from srf.integrations.http.har import import_artifact
 from srf.integrations.http.models import MAX_HAR_MIB, ImportOptions, ImportResult
-from srf.knowledge.scope_import import accept_import_scope
+from srf.knowledge.scope_import import AcceptedScope, accept_import_scope
 from srf.knowledge.scope_models import ScopeManifest
 
 
@@ -22,6 +22,9 @@ class Session:
     imported: ImportResult
     research: ResearchAnalysis
     review_queue: ReviewQueue | None = None
+    source_path: str | None = None
+    scope_manifest: ScopeManifest | None = None
+    scope_acceptance: AcceptedScope | None = None
 
 
 @dataclass(frozen=True)
@@ -64,7 +67,7 @@ def _run(events, raw, case_id, budget):
         return
     events.put(Event("Analyzing"))
     try:
-        session = Session(imported, analyze_research(imported))
+        session = Session(imported, analyze_research(imported), source_path=str(path))
     except Exception:
         events.put(Event("Analysis failed."))
         return
@@ -82,7 +85,17 @@ def _run_review(events, session, manifest):
     except Exception:
         events.put(Event("Review failed. Check scope and import.", session))
         return
-    events.put(Event("Review finished", replace(session, review_queue=queue)))
+    events.put(
+        Event(
+            "Review finished",
+            replace(
+                session,
+                review_queue=queue,
+                scope_manifest=manifest,
+                scope_acceptance=acceptance,
+            ),
+        )
+    )
 
 
 class AnalysisController:
@@ -120,7 +133,9 @@ class AnalysisController:
         ):
             return False
         # A replacement attempt invalidates the previous queue, even on failure.
-        self.session = replace(self.session, review_queue=None)
+        self.session = replace(
+            self.session, review_queue=None, scope_manifest=None, scope_acceptance=None
+        )
         events = SimpleQueue()
         self._events = events
         try:

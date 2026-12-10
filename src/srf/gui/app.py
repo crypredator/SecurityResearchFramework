@@ -139,7 +139,11 @@ class Application:
             else:
                 if self.workspace is None:
                     self.workspace = VerificationWorkspace(
-                        self.body, self.controller.session.imported
+                        self.body,
+                        self.controller.session.imported,
+                        source_path=self.controller.session.source_path,
+                        manifest=self.controller.session.scope_manifest,
+                        acceptance=self.controller.session.scope_acceptance,
                     )
                 self.workspace.pack(fill="both", expand=True)
         elif section in RESEARCH_SECTIONS:
@@ -207,6 +211,10 @@ class Application:
         if self.workspace is not None and self.workspace.busy:
             return
         if self.controller.start_review(manifest, analyst_accepted=True):
+            if self.workspace is not None:
+                self.workspace.close()
+                self.workspace.destroy()
+                self.workspace = None
             self.review_job = True
             self.status.set("Preparing local review queue")
             self.progress.pack(side="right")

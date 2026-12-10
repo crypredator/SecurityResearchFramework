@@ -1,51 +1,35 @@
 """Single-job, local verification workspace state, without Tk dependencies."""
 
 import hashlib
-import json
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
 from queue import Empty, SimpleQueue
 from threading import Thread
 
 from srf.engines import (
     AcceptedContext,
-    AssessmentInput,
-    ConflictAssessment,
-    IdempotencyAssessment,
-    RelationshipAssessment,
-    assess_guided,
-    evaluate_guided,
+    FalsePositiveReview,
+    ReasoningScenario,
+    ReasoningSelection,
     list_verification_options,
     prepare_verification,
+    review_false_positives,
 )
+from srf.knowledge import RuleRegistry, ScopeError, SourceReplayError
+from srf.knowledge.provenance_models import MAX_SOURCE_BYTES
+from srf.knowledge.scope_import import AcceptedScope
+from srf.knowledge.scope_models import ScopeManifest
 
 from .controller import _local_file
 
 MAX_CONTEXT = 16384
-_ASSESSMENTS = {
-    "I01.owner-only-read.v1": (AssessmentInput, "disclosure_of_bound_protected_state"),
-    "I02.privileged-read.v1": (AssessmentInput, "disclosure_of_bound_protected_state"),
-    "I03.protected-field-read.v1": (
-        AssessmentInput,
-        "disclosure_of_bound_protected_state",
-    ),
-    "D01.restricted-credential-read.v1": (
-        AssessmentInput,
-        "disclosure_of_attested_restricted_credential",
-    ),
-    "business.required-relationship.v1": (
-        RelationshipAssessment,
-        "violation_of_attested_security_projection",
-    ),
-    "business.idempotency-records.v1": (
-        IdempotencyAssessment,
-        "violation_of_attested_one_effect_policy",
-    ),
-    "business.exclusive-projection.v1": (
-        ConflictAssessment,
-        "violation_of_attested_exclusive_projection_policy",
-    ),
-}
+MAX_NOTE_CHARS = 2048
+
+
+@dataclass(frozen=True, repr=False)
+class AnalystNote:
+    result: FalsePositiveReview
+    analyst: str
+    rationale: str
 
 
 @dataclass(frozen=True)
@@ -53,6 +37,7 @@ class VerificationEvent:
     kind: str
     value: object = field(default=None, repr=False)
     ok: bool = True
+    diagnostic: str = "local_verification_failed"
 
 
 def local_context(path):
@@ -75,12 +60,28 @@ def _worker(queue, kind, source, kwargs):
         elif kind == "plan":
             value = prepare_verification(source, **kwargs)
         elif kind == "evaluate":
-            value = evaluate_guided(source, **kwargs)
-        elif kind == "assess":
-            value = assess_guided(source, **kwargs)
+            path = kwargs.pop("source_path")
+            try:
+                with _local_file(path).open("rb") as stream:
+                    raw = stream.read(MAX_SOURCE_BYTES + 1)
+            except (OSError, ValueError, TypeError):
+                queue.put(
+                    VerificationEvent(
+                        kind, ok=False, diagnostic="original_har_unavailable"
+                    )
+                )
+                return
+            if len(raw) > MAX_SOURCE_BYTES:
+                queue.put(VerificationEvent(kind, ok=False, diagnostic="source_limit"))
+                return
+            value = review_false_positives(source, raw=raw, **kwargs)
         else:
             raise ValueError
         queue.put(VerificationEvent(kind, value))
+    except SourceReplayError:
+        queue.put(VerificationEvent(kind, ok=False, diagnostic="source_replay_failed"))
+    except ScopeError:
+        queue.put(VerificationEvent(kind, ok=False, diagnostic="scope_binding_failed"))
     except Exception:
         queue.put(VerificationEvent(kind, ok=False))
 
@@ -88,14 +89,18 @@ def _worker(queue, kind, source, kwargs):
 class VerificationController:
     """Own accepted bytes and one result. New input invalidates old decisions."""
 
-    def __init__(self, source):
+    def __init__(self, source, *, source_path=None, manifest=None, acceptance=None):
         self.source = source
+        self.source_path = source_path
+        self.manifest = manifest
+        self.scope_acceptance = acceptance
         self.rule = None
         self.positions = ()
         self.ordinals = ()
         self.raw = None
         self.accepted = None
         self.result = None
+        self.note = None
         self._events = None
         self._closed = False
 
@@ -106,6 +111,7 @@ class VerificationController:
     def _invalidate(self):
         self.accepted = None
         self.result = None
+        self.note = None
 
     def select(self, rule, positions, ordinals):
         if self.busy or self._closed:
@@ -131,8 +137,35 @@ class VerificationController:
         return True
 
     @property
-    def impact(self):
-        return _ASSESSMENTS[self.rule][1] if self.rule in _ASSESSMENTS else None
+    def scope_ready(self):
+        return (
+            type(self.source_path) is str
+            and bool(self.source_path)
+            and type(self.manifest) is ScopeManifest
+            and type(self.scope_acceptance) is AcceptedScope
+        )
+
+    @property
+    def can_note(self):
+        return (
+            not self.busy
+            and not self._closed
+            and type(self.result) is FalsePositiveReview
+            and self.result.disposition == "HOLD_CONDITIONAL_SUPPORT"
+            and self.result.confirmation_allowed is False
+            and self.result.global_suppression_allowed is False
+            and self.result.reasoning.acceptance == self.scope_acceptance
+            and self.result.reasoning.selection.rule_id == self.rule
+            and self.result.reasoning.selection.positions == self.positions
+            and self.result.reasoning.selection.member_ordinals == self.ordinals
+            and self.accepted is not None
+            and self.raw is not None
+            and len(self.result.reasoning.outcomes) == 1
+            and self.result.reasoning.outcomes[0].submitted_context_digest
+            == self.accepted.document_digest
+            == hashlib.sha256(self.raw).hexdigest()
+            and self.note is None
+        )
 
     def replace_context(self, raw):
         if self.busy or self._closed:
@@ -150,6 +183,7 @@ class VerificationController:
                 authority="accepted_fixture_owner",
             )
             self.result = None
+            self.note = None
         except (ValueError, TypeError, AttributeError):
             self._invalidate()
             return False
@@ -159,6 +193,7 @@ class VerificationController:
         if self.busy or self._closed:
             return False
         self.result = None
+        self.note = None
         queue = SimpleQueue()
         self._events = queue
         try:
@@ -179,48 +214,49 @@ class VerificationController:
         self._invalidate()
         return self._start("plan", dict(rule=self.rule, positions=self.positions))
 
-    def _arguments(self):
-        return dict(
-            rule=self.rule,
-            positions=self.positions,
-            member_ordinals=self.ordinals,
-            context_bytes=self.raw,
-            accepted_context=self.accepted,
-        )
-
     def evaluate(self):
-        return self._start("evaluate", self._arguments())
-
-    def assess(self, analyst, rationale, reviewed):
-        if (
-            self.busy
-            or self._closed
-            or reviewed is not True
-            or self.result is None
-            or self.result.status != "evidence_satisfied"
-            or self.result.confirmed_count
-            or self.accepted is None
-            or self.result.rule != self.rule
-        ):
+        if self.busy or self._closed:
+            return False
+        self.result = None
+        self.note = None
+        if not self.scope_ready:
             return False
         try:
-            model, impact = _ASSESSMENTS[self.rule]
-            claim = self.result.case.claims[0]
-            doc = json.loads(self.raw)
-            assessment = model(
-                claim_id=claim.id,
-                evidence_ids=claim.evidence_ids,
-                analyst=analyst,
-                rationale=rationale,
-                at=datetime.now(timezone.utc),
-                policy_version=doc["policy_version"],
-                verified_impact=impact,
-                alternatives_reviewed="reviewed_and_excluded",
-                decision="confirmed",
+            record = RuleRegistry().latest(self.rule)
+            selection = ReasoningSelection(
+                rule_id=self.rule,
+                revision=record.descriptor.revision,
+                descriptor_digest=record.digest,
+                positions=self.positions,
+                member_ordinals=self.ordinals,
             )
-        except (ValueError, TypeError, KeyError, AttributeError, IndexError):
+            scenario = ReasoningScenario(
+                context_bytes=self.raw, accepted_context=self.accepted
+            )
+        except (ValueError, TypeError, AttributeError):
             return False
-        return self._start("assess", self._arguments() | {"assessment": assessment})
+        return self._start(
+            "evaluate",
+            dict(
+                source_path=self.source_path,
+                manifest=self.manifest,
+                acceptance=self.scope_acceptance,
+                selection=selection,
+                scenarios=(scenario,),
+            ),
+        )
+
+    def assess(self, analyst, rationale, reviewed):
+        """Record a local review note; never call a finding confirmation engine."""
+        if not self.can_note or reviewed is not True:
+            return False
+        if any(
+            type(x) is not str or not x.strip() or len(x) > MAX_NOTE_CHARS
+            for x in (analyst, rationale)
+        ):
+            return False
+        self.note = AnalystNote(self.result, analyst.strip(), rationale.strip())
+        return True
 
     def poll(self):
         if self._events is None:
@@ -230,7 +266,9 @@ class VerificationController:
         except Empty:
             return None
         self._events = None
-        if event.ok and event.kind in ("evaluate", "assess"):
+        if event.ok and event.kind == "evaluate":
+            if type(event.value) is not FalsePositiveReview:
+                return VerificationEvent("evaluate", ok=False)
             self.result = event.value
         return event
 
@@ -240,3 +278,4 @@ class VerificationController:
         self.raw = None
         self._invalidate()
         self.source = None
+        self.source_path = self.manifest = self.scope_acceptance = None

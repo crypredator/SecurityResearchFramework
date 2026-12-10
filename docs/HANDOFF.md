@@ -620,3 +620,23 @@ enforce the replayed conditional review gate in the verification workflow,
 preserving analyst semantics and preventing stale-result promotion.
 See docs/specs/PHASE_16_11A_FALSE_POSITIVE_REVIEW.md and
 docs/reports/PHASE_16_11A_FALSE_POSITIVE_REVIEW_ACCEPTANCE.md.
+
+
+## 2026-12-10 - PHASE 16.11B verification workflow accepted
+
+ChatGPT integrated replayed false positive review into desktop Findings
+workflow without Codex. Current local HAR path and explicitly accepted
+manifest bound to session; new scope/import/context/selection invalidates
+old results. Existing direct GUI confirmation path replaced by local
+analyst note on conditional support, not finding promotion. Native
+assessment APIs unchanged. 65 focused GUI/controller tests passed;
+controller 173/183 lines (95%), workspace 294/331 (89%). Full regression
+2884 passed, 0 failed/skipped in 33.37 s. Ruff, scoped format, compileall,
+pip check passed. Actual Tk tests ran, no manual visual review or external
+reviewer. No real HAR, target requests, new dependency or detection
+benchmark. GUI one context at a time, evidence IDs rather than selectors,
+nonpersistent notes; independent policy truth and generic semantic
+provenance remain open. Next final integration and representative labelled
+benchmark, then release readiness. See
+docs/specs/PHASE_16_11B_VERIFICATION_WORKFLOW.md and
+docs/reports/PHASE_16_11B_VERIFICATION_WORKFLOW_ACCEPTANCE.md.

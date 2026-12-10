@@ -95,6 +95,8 @@ def test_failed_replacement_clears_previous_queue(monkeypatch):
     assert ctl.start_review(manifest(), analyst_accepted=True)
     _drain(ctl)
     assert ctl.session.review_queue
+    assert ctl.session.scope_manifest == manifest()
+    assert ctl.session.scope_acceptance == ctl.session.review_queue.discovery.acceptance
 
     def failed(*args, **kwargs):
         raise ValueError("private-marker")
@@ -104,6 +106,7 @@ def test_failed_replacement_clears_previous_queue(monkeypatch):
     events = _drain(ctl)
     assert events[0].stage == "Review failed. Check scope and import."
     assert ctl.session.review_queue is None
+    assert ctl.session.scope_manifest is None and ctl.session.scope_acceptance is None
     assert ctl.session.imported is not None
     assert "private-marker" not in repr(events)
 
