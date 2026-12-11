@@ -1,0 +1,366 @@
+{
+  "schema": "srf-hypothesis-discovery-v6",
+  "authorship": "ChatGPT-authored synthetic diagnostic; not blind or external",
+  "traces": [
+    {
+      "id": "account",
+      "host": "account-v6.invalid",
+      "entries": [
+        {
+          "id": "e0",
+          "path": "/api/profile?user_id=U1",
+          "status": 200,
+          "body": {
+            "id": "U1",
+            "display": "Demo"
+          },
+          "headers": {
+            "X-User-ID": "U1",
+            "X-Tenant-ID": "T1"
+          },
+          "label": "benign",
+          "reason": "Own profile explicitly public to subject."
+        },
+        {
+          "id": "e1",
+          "path": "/api/profile?user_id=U2",
+          "status": 200,
+          "body": {
+            "id": "U2",
+            "private_note": "fixture"
+          },
+          "headers": {
+            "X-User-ID": "U1",
+            "X-Tenant-ID": "T1"
+          },
+          "label": "violation",
+          "reason": "Oracle policy restricts this projection to its subject."
+        },
+        {
+          "id": "e2",
+          "path": "/api/preferences?user_id=U2",
+          "status": 200,
+          "body": {
+            "theme": "dark"
+          },
+          "headers": {
+            "X-User-ID": "U1",
+            "X-Tenant-ID": "T1"
+          },
+          "label": "benign",
+          "reason": "Oracle policy permits shared preferences."
+        },
+        {
+          "id": "e3",
+          "path": "/api/profile?user_id=U3",
+          "status": 403,
+          "body": {
+            "error": "denied"
+          },
+          "headers": {
+            "X-User-ID": "U1",
+            "X-Tenant-ID": "T1"
+          },
+          "label": "benign",
+          "reason": "Denied control, no protected projection."
+        },
+        {
+          "id": "e4",
+          "path": "/api/current",
+          "status": 200,
+          "body": {
+            "display": "Demo"
+          },
+          "headers": {
+            "X-User-ID": "U1",
+            "X-Tenant-ID": "T1"
+          },
+          "label": "unknown",
+          "reason": "No independently supplied policy."
+        },
+        {
+          "id": "e5",
+          "path": "/api/help",
+          "status": 200,
+          "body": {
+            "title": "Help"
+          },
+          "headers": {},
+          "label": "benign",
+          "reason": "Public help control."
+        }
+      ]
+    },
+    {
+      "id": "tenant",
+      "host": "tenant-v6.invalid",
+      "entries": [
+        {
+          "id": "e0",
+          "path": "/api/ledger?tenant_id=T1",
+          "status": 200,
+          "body": {
+            "amount": 12,
+            "currency": "EUR"
+          },
+          "headers": {
+            "X-User-ID": "U1",
+            "X-Tenant-ID": "T1"
+          },
+          "label": "benign",
+          "reason": "Own tenant ledger."
+        },
+        {
+          "id": "e1",
+          "path": "/api/ledger?tenant_id=T2",
+          "status": 200,
+          "body": {
+            "amount": 12,
+            "currency": "EUR"
+          },
+          "headers": {
+            "X-User-ID": "U1",
+            "X-Tenant-ID": "T1"
+          },
+          "label": "violation",
+          "reason": "Oracle policy prohibits foreign tenant ledger."
+        },
+        {
+          "id": "e2",
+          "path": "/api/aggregate?tenant_id=T2",
+          "status": 200,
+          "body": {
+            "count": 3,
+            "unit": "items"
+          },
+          "headers": {
+            "X-User-ID": "U1",
+            "X-Tenant-ID": "T1"
+          },
+          "label": "benign",
+          "reason": "Oracle policy permits aggregate sharing."
+        },
+        {
+          "id": "e3",
+          "path": "/api/ledger?tenant_id=T3",
+          "status": 403,
+          "body": {
+            "error": "denied"
+          },
+          "headers": {
+            "X-User-ID": "U1",
+            "X-Tenant-ID": "T1"
+          },
+          "label": "benign",
+          "reason": "Denied control."
+        },
+        {
+          "id": "e4",
+          "path": "/api/export?tenant_id=T9",
+          "status": 200,
+          "body": {
+            "format": "csv"
+          },
+          "headers": {
+            "X-User-ID": "U1",
+            "X-Tenant-ID": "T1"
+          },
+          "label": "unknown",
+          "reason": "Export semantics unknown."
+        },
+        {
+          "id": "e5",
+          "path": "/api/info",
+          "status": 200,
+          "body": {
+            "version": "demo"
+          },
+          "headers": {},
+          "label": "benign",
+          "reason": "Public version information."
+        }
+      ]
+    },
+    {
+      "id": "objects",
+      "host": "objects-v6.invalid",
+      "entries": [
+        {
+          "id": "e0",
+          "path": "/api/orders/15",
+          "status": 200,
+          "body": {
+            "id": 15,
+            "state": "open"
+          },
+          "headers": {
+            "X-User-ID": "U1",
+            "X-Tenant-ID": "T1"
+          },
+          "label": "violation",
+          "reason": "Oracle policy stipulates another subject owns this order."
+        },
+        {
+          "id": "e1",
+          "path": "/api/orders/16",
+          "status": 200,
+          "body": {
+            "id": 16,
+            "state": "open"
+          },
+          "headers": {
+            "X-User-ID": "U1",
+            "X-Tenant-ID": "T1"
+          },
+          "label": "benign",
+          "reason": "Oracle policy stipulates own order."
+        },
+        {
+          "id": "e2",
+          "path": "/api/order?order_id=17",
+          "status": 200,
+          "body": {
+            "summary": "fixture"
+          },
+          "headers": {
+            "X-User-ID": "U1",
+            "X-Tenant-ID": "T1"
+          },
+          "label": "violation",
+          "reason": "Oracle policy restricts this record to another subject."
+        },
+        {
+          "id": "e3",
+          "path": "/api/catalog?order_id=18",
+          "status": 200,
+          "body": {
+            "summary": "fixture"
+          },
+          "headers": {
+            "X-User-ID": "U1",
+            "X-Tenant-ID": "T1"
+          },
+          "label": "benign",
+          "reason": "Oracle policy permits public catalog records."
+        },
+        {
+          "id": "e4",
+          "path": "/api/order?order_id=19",
+          "status": 200,
+          "body": {
+            "summary": "fixture"
+          },
+          "headers": {
+            "X-User-ID": "U1",
+            "X-Tenant-ID": "T1"
+          },
+          "label": "unknown",
+          "reason": "Ownership and policy absent."
+        },
+        {
+          "id": "e5",
+          "path": "/api/ping",
+          "status": 200,
+          "body": {
+            "ok": true
+          },
+          "headers": {},
+          "label": "benign",
+          "reason": "Public health control."
+        }
+      ]
+    },
+    {
+      "id": "functions",
+      "host": "functions-v6.invalid",
+      "entries": [
+        {
+          "id": "e0",
+          "path": "/api/operations/summary",
+          "status": 200,
+          "body": {
+            "enabled": true
+          },
+          "headers": {
+            "X-User-ID": "U1",
+            "X-Tenant-ID": "T1",
+            "X-Role": "viewer"
+          },
+          "label": "violation",
+          "reason": "Oracle policy restricts operation to administrators."
+        },
+        {
+          "id": "e1",
+          "path": "/api/operations/public",
+          "status": 200,
+          "body": {
+            "enabled": true
+          },
+          "headers": {
+            "X-User-ID": "U1",
+            "X-Tenant-ID": "T1",
+            "X-Role": "viewer"
+          },
+          "label": "benign",
+          "reason": "Oracle policy allows viewers."
+        },
+        {
+          "id": "e2",
+          "path": "/api/config",
+          "status": 200,
+          "body": {
+            "password": "SYNTHETIC_OFFLINE_MARKER"
+          },
+          "headers": {
+            "X-User-ID": "U1",
+            "X-Tenant-ID": "T1"
+          },
+          "label": "violation",
+          "reason": "Oracle policy restricts this response property."
+        },
+        {
+          "id": "e3",
+          "path": "/api/config-example",
+          "status": 200,
+          "body": {
+            "password": "SYNTHETIC_OFFLINE_MARKER"
+          },
+          "headers": {
+            "X-User-ID": "U1",
+            "X-Tenant-ID": "T1"
+          },
+          "label": "benign",
+          "reason": "Oracle policy explicitly permits demonstration placeholder."
+        },
+        {
+          "id": "e4",
+          "path": "/api/operations/status",
+          "status": 200,
+          "body": {
+            "enabled": true
+          },
+          "headers": {
+            "X-User-ID": "U1",
+            "X-Tenant-ID": "T1"
+          },
+          "label": "unknown",
+          "reason": "No applicable role policy supplied."
+        },
+        {
+          "id": "e5",
+          "path": "/api/operations/denied",
+          "status": 403,
+          "body": {
+            "error": "denied"
+          },
+          "headers": {
+            "X-User-ID": "U1",
+            "X-Tenant-ID": "T1"
+          },
+          "label": "benign",
+          "reason": "Denied control."
+        }
+      ]
+    }
+  ]
+}

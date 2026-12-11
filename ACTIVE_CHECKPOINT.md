@@ -1242,3 +1242,33 @@ format, compileall, pip check, diff check passed. Base 11f8301bbb1484870c0412d6c
 Publication via ordinary fast-forward; commit and remote SHA are the
 publication identity. No real HAR, credentials or active testing.
 Next: frozen automatic hypothesis discovery baseline and contract.
+
+
+## 2026-12-10 - V6 discovery coverage baseline and H1 design
+
+G3a-G3c published to main at 57358d5909d066672601b3fa90ffe0d8c19294d9,
+verified by git ls-remote and GitHub connector. Started new local V6
+work after clean publication. Frozen 4 synthetic HARs, 24 occurrences,
+6 modeled violations/14 benign/4 unknown; prior inventory 3/6 and 7/24
+workload, union with A1/G3b 5/6 and 17/24, benign 4/14 -> 9/14,
+unknown 0/4 -> 3/4. All four reports incomplete; function policy case
+unmarked. Inventory coverage only, not vulnerability recall. V6 seen,
+not blind/external/representative. Four new tests passed; full 3350
+passed, 1 Tk init.tcl skip, 0 failed (52.38 s). Ruff, format, compileall,
+pip check, diff check passed. No production analyzer changes, active
+traffic, real HAR, external audit, dependencies or Codex. New V6 work
+not published. H1 design drafted; next H1a bounded source-bound feature
+projection, then H1b precise applicability contract/oracle and Codex
+only if complexity warrants. See docs/reports/HYPOTHESIS_DISCOVERY_BENCHMARK_V6_EVALUATION.md
+and docs/specs/AUTOMATIC_HYPOTHESIS_DISCOVERY_H1_DESIGN.md.
+
+
+## 2026-12-11 - V6/H1 design publication checkpoint
+
+User authorized publishing the 11 accepted V6/H1 design files. Exact
+allowlist, common secret markers, synthetic .invalid hosts and V6 hash
+checked. Pre-publication regression 3349 passed, 2 skipped (Tk init.tcl
+and tcl_findLibrary), zero failures, 58.94 s. Ruff, two-file format,
+compileall, pip check and diff check passed. Base 57358d5909d066672601b3fa90ffe0d8c19294d9.
+Publish by normal fast-forward only. No actual HAR or active tests.
+Next H1a bounded source-bound feature projection.
