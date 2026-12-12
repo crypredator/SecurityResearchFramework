@@ -17,8 +17,13 @@ clock-attestation = ["cryptography>=44,<50"]
 [project.scripts]
 srf = "srf.cli:main"
 
+[tool.setuptools]
+include-package-data = false
+
 [tool.setuptools.packages.find]
 where = ["src"]
+include = ["srf", "srf.*"]
+namespaces = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
