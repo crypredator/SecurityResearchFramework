@@ -9,7 +9,7 @@
       "packaging>=24.2,<27"
     ]
   },
-  "source_basis": "docs/reports/FINAL_LOCAL_CLEAN_INSTALL.md",
+  "source_basis": "docs/reports/LOCAL_CONTRACT_ENTRYPOINT_ACCEPTANCE.md",
   "source_files": [
     {
       "path": "src/srf/__init__.py",
@@ -21,7 +21,7 @@
     },
     {
       "path": "src/srf/gui/contract_review_window.py",
-      "sha256": "32051d951d30c85526a9dbc4c01578ceb508caeb158ac033b06c30ba4863b96f"
+      "sha256": "65ee84cac350fae9c2d324b83aea42f89516dbef9d810c6d85172f7bcb60e526"
     },
     {
       "path": "src/srf/gui/dependency_review_window.py",

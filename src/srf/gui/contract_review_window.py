@@ -137,3 +137,13 @@ class ContractReviewWindow:
 
     def report(self) -> None:
         self._run(draft=True)
+
+
+def main() -> None:
+    root = tk.Tk()
+    ContractReviewWindow(root)
+    root.mainloop()
+
+
+if __name__ == "__main__":
+    main()
