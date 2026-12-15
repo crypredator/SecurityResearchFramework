@@ -2766,3 +2766,28 @@ functional end-to-end workflow and normal launcher/visual acceptance
 in both display profiles, assess any remaining Alpha profile needs.
 Default Tk stability, full install/distribution, Independent Benchmark
 remain open; Alpha NO-GO.
+
+
+## 2026-12-15 - GUI Product Integration scoped acceptance PASS
+
+Implemented the shared scrollable body viewport and guarded Tk lifecycle
+in the main Application. Vertical/horizontal scrollbars auto-hide and
+reappear based on content/viewport geometry. Import controls disable while
+busy, navigation is rejected during import/verification, and application
+close waits for the worker terminal event. Synthetic E2E verified four
+HAR exchanges, local scope acceptance, Review Queue, policy review and
+Scoped Inventory; all 13 sections exercised under both display profiles.
+
+Verification: GUI/HAR 132 passed under SYS capture and 132 passed under
+default FD capture. Full configured regression 4598 passed across 156
+modules/seven fresh processes, no failures/errors/skips, all exits 0.
+Audit hook observed zero blocked external socket/DNS events (not OS-level
+network isolation). Ruff/format (636 files)/compileall/pip/diff PASS.
+No new dependencies, Codex or target activity. Contract and report:
+docs/specs/GUI_PRODUCT_INTEGRATION.md;
+docs/reports/GUI_PRODUCT_INTEGRATION_ACCEPTANCE_2026-12-15.md.
+
+Open: manual visual inspection and actual interactive launcher restart;
+full clean install/distribution; full-suite default FD-capture run; and
+independent benchmark/precision-recall. Alpha remains NO-GO. The approved
+publication target is backup/srf-2026-12-15; main remains unchanged.

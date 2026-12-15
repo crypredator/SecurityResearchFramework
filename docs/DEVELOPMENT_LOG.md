@@ -2798,3 +2798,30 @@ functional end-to-end workflow and normal launcher/visual acceptance
 in both display profiles, assess any remaining Alpha profile needs.
 Default Tk stability, full install/distribution, Independent Benchmark
 remain open; Alpha NO-GO.
+
+
+## 2026-12-15 - GUI Product Integration scoped acceptance PASS
+
+ChatGPT implemented ScrollableViewport and integrated it into app.py.
+The viewport preserves the body Frame API, auto-hides independent
+scrollbars, recalculates after content/window resize and resets on page
+navigation. Tk lifecycle review identified and covered page teardown on
+the UI thread, busy navigation rejection, disabled import controls and
+deferred close until worker completion. No analyzer, scope or authorization
+code changed; no Codex or new dependencies.
+
+Four synthetic E2E cases plus existing GUI profile tests produce 132
+focused GUI/HAR passes under SYS capture and 132 under default FD capture.
+Full configured regression: 156 modules, seven fresh Python processes,
+4598 passed, no failures/errors/skips, all exits 0; summed pytest time
+104.18s. Python audit hook blocked zero external socket/DNS events in each
+group (not OS-level isolation). Ruff check, format (636 files), compileall,
+pip check and git diff check PASS. Manual visual review, actual interactive
+launcher restart, clean distribution/install, full-suite FD capture and
+independent benchmark remain open. Alpha NO-GO.
+
+Artifacts: docs/specs/GUI_PRODUCT_INTEGRATION.md and
+ docs/reports/GUI_PRODUCT_INTEGRATION_ACCEPTANCE_2026-12-15.md.
+Baseline branch backup/srf-2026-12-15 at 6ad5268; origin/main 924aab57
+unchanged before publication. Publication is restricted to the approved
+backup branch; no force push or merge to main.

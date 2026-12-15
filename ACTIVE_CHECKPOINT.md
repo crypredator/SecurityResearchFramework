@@ -2879,3 +2879,33 @@ functional end-to-end workflow and normal launcher/visual acceptance
 in both display profiles, assess any remaining Alpha profile needs.
 Default Tk stability, full install/distribution, Independent Benchmark
 remain open; Alpha NO-GO.
+
+
+## 2026-12-15 - GUI Product Integration scoped acceptance PASS
+
+Baseline HEAD 6ad5268efd2ed6e2e7fff6e85304e2f1f3077359 on
+backup/srf-2026-12-15; remote backup matched and origin/main remained
+924aab57a237a583261c999a4a7013497aea40aa before publication. Added
+ScrollableViewport with auto vertical/horizontal scrolling and integrated
+it into Application. Hardened Tk lifecycle: page teardown/GC on UI thread,
+navigation and import controls guarded during work, and close deferred
+until controller/verification workers finish. Four scoped files changed.
+Synthetic E2E: four HAR exchanges, local scope acceptance, Review Queue,
+policy review and Scoped Inventory; all 13 sections under Standard and
+Compact. Viewport resize/hide/show, worker teardown and close lifecycle
+covered. GUI/HAR 132 PASS under SYS capture and default FD capture.
+Full configured regression: 156 modules, 4598 passed, 0 failures/errors/
+skips, seven process groups, all exits 0, 104.18s summed pytest time.
+Python audit hook observed zero blocked external socket/DNS events in every
+group; this is not OS-level isolation. Ruff check, format (636 files),
+compileall, pip check and git diff check PASS. Report:
+docs/reports/GUI_PRODUCT_INTEGRATION_ACCEPTANCE_2026-12-15.md; contract:
+docs/specs/GUI_PRODUCT_INTEGRATION.md. No Codex or new dependencies.
+Manual interactive visual inspection and actual user launcher restart
+remain open; programmatic main() smoke and geometry assertions are not a
+substitute. Full distribution/clean install and independent benchmark /
+precision-recall remain open; full suite default FD capture not run.
+Alpha NO-GO. Publication target is this backup branch only; main is not
+modified and no force/destructive Git operation is authorized.
+Master Prompt was loaded from uploaded promt new chat.txt; canonical
+SRF_MASTER_PROMPT.md was not found in the local project tree or Library.

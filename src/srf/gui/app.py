@@ -1,3 +1,4 @@
+import gc
 import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, ttk
@@ -28,6 +29,7 @@ from .research_views import SECTIONS as RESEARCH_SECTIONS
 from .research_views import research_view
 from .review_workspace import review_workspace
 from .scoped_inventory_view import scoped_inventory_view
+from .scrollable_viewport import ScrollableViewport
 from .verification_workspace import VerificationWorkspace
 from .views import dashboard
 
@@ -105,6 +107,8 @@ class Application:
         self.root = root
         self.controller = AnalysisController()
         self.callback = None
+        self.close_callback = None
+        self.import_controls = []
         self.review_job = False
         self.workspace = None
         self.manual_review = None
@@ -177,8 +181,9 @@ class Application:
             style="Navigation.TButton",
             command=self.open_local_contract_review,
         ).pack(fill="x", pady=1)
-        self.body = ttk.Frame(root, padding=16)
-        self.body.grid(row=1, column=1, sticky="nsew")
+        self.viewport = ScrollableViewport(root, padding=16)
+        self.viewport.grid(row=1, column=1, sticky="nsew")
+        self.body = self.viewport.body
         bar = ttk.Frame(root, padding=8)
         bar.grid(row=2, column=0, columnspan=2, sticky="ew")
         ttk.Label(bar, textvariable=self.status).pack(side="left")
@@ -226,18 +231,25 @@ class Application:
         self.research_profiles = updated
         self.budget.set(str(updated.current.budget_mib))
 
-    def show(self, section):
-        if self.workspace is not None and self.workspace.busy:
-            return
+    def _clear_body(self, section):
         self.section = section
+        self.import_controls = []
         for child in self.body.winfo_children():
             if child is self.workspace:
                 child.pack_forget()
             else:
                 child.destroy()
+        self.viewport.reset()
+        # Tk-owned callbacks and variables must be collected on the UI thread.
+        gc.collect()
         ttk.Label(self.body, text=section, style="Title.TLabel").pack(
             anchor="w", pady=(0, 12)
         )
+
+    def show(self, section):
+        if self.controller.busy or (self.workspace is not None and self.workspace.busy):
+            return
+        self._clear_body(section)
         if section == "Dashboard":
             dashboard(self.body, self.controller.session)
         elif section == "Import HAR":
@@ -290,6 +302,7 @@ class Application:
             research_view(self.body, self.controller.session, section, self.open_guided)
         else:
             ttk.Label(self.body, text="Not implemented").pack(anchor="w")
+        self.viewport.refresh()
 
     def open_guided(self, positions):
         if self.controller.busy or (self.workspace is not None and self.workspace.busy):
@@ -309,17 +322,17 @@ class Application:
         )
         for row, label in enumerate(("Research Case", "HAR byte budget (MiB)"), 1):
             ttk.Label(form, text=label).grid(row=row, column=0, sticky="w", pady=10)
-        ttk.Entry(form, textvariable=self.case, state=state).grid(
-            row=1, column=1, sticky="w", padx=12
-        )
-        ttk.Spinbox(
+        case_entry = ttk.Entry(form, textvariable=self.case, state=state)
+        case_entry.grid(row=1, column=1, sticky="w", padx=12)
+        budget_spin = ttk.Spinbox(
             form,
             from_=1,
             to=MAX_HAR_MIB,
             textvariable=self.budget,
             width=6,
             state=state,
-        ).grid(row=2, column=1, sticky="w", padx=12)
+        )
+        budget_spin.grid(row=2, column=1, sticky="w", padx=12)
         ttk.Label(
             form,
             text=(
@@ -328,9 +341,9 @@ class Application:
             ),
             wraplength=480,
         ).grid(row=3, column=0, columnspan=2, sticky="w")
-        ttk.Button(form, text="Analyze", command=self.start, state=state).grid(
-            row=4, column=0, sticky="w", pady=10
-        )
+        analyze = ttk.Button(form, text="Analyze", command=self.start, state=state)
+        analyze.grid(row=4, column=0, sticky="w", pady=10)
+        self.import_controls = [select, case_entry, budget_spin, analyze]
 
     def choose(self):
         path = filedialog.askopenfilename(
@@ -343,38 +356,49 @@ class Application:
             self.filename.set(Path(path).name)
 
     def start(self):
-        if self.workspace is not None and self.workspace.busy:
+        if self.controller.busy or (self.workspace is not None and self.workspace.busy):
             return
+        if self.workspace is not None:
+            self.workspace.close()
+            self.workspace.destroy()
+            self.workspace = None
+        # Destroy old Tk widgets and collect their callbacks before the worker starts.
+        self.show("Import HAR")
         if self.controller.start(
             self.path,
             self.case.get(),
             self.budget.get(),
             max_entries=self.research_profiles.current.max_entries,
         ):
-            if self.workspace is not None:
-                self.workspace.close()
-                self.workspace.destroy()
-                self.workspace = None
+            for control in self.import_controls:
+                control.configure(state="disabled")
             self.status.set("Importing")
             self.progress.pack(side="right")
             self.progress.start()
-            self.show("Import HAR")
             self.callback = self.root.after(70, self.poll)
 
     def start_review(self, manifest):
-        if self.workspace is not None and self.workspace.busy:
+        if (
+            self.controller.busy
+            or self.controller.session is None
+            or (self.workspace is not None and self.workspace.busy)
+        ):
             return
+        if self.workspace is not None:
+            self.workspace.close()
+            self.workspace.destroy()
+            self.workspace = None
+        self._clear_body("Review Queue")
+        ttk.Label(self.body, text="Preparing local review queue.").pack(anchor="w")
+        self.viewport.refresh()
         if self.controller.start_review(manifest, analyst_accepted=True):
-            if self.workspace is not None:
-                self.workspace.close()
-                self.workspace.destroy()
-                self.workspace = None
             self.review_job = True
             self.status.set("Preparing local review queue")
             self.progress.pack(side="right")
             self.progress.start()
-            self.show("Review Queue")
             self.callback = self.root.after(70, self.poll)
+        else:
+            self.show("Review Queue")
 
     def poll(self):
         self.callback = None
@@ -399,18 +423,34 @@ class Application:
         else:
             self.show("Import HAR")
 
+    def _close_when_idle(self):
+        self.close_callback = None
+        if self.controller.busy or (self.workspace is not None and self.workspace.busy):
+            self.close_callback = self.root.after(70, self._close_when_idle)
+            return
+        self.close()
+
     def close(self):
+        if self.controller.busy or (self.workspace is not None and self.workspace.busy):
+            self.status.set("Waiting for local processing to finish before closing.")
+            if self.close_callback is None:
+                self.close_callback = self.root.after(70, self._close_when_idle)
+            return
         if (
             self.manual_review is not None
             and self.manual_review.root.winfo_exists()
             and not self.manual_review.confirm_discard()
         ):
             return
+        if self.close_callback is not None:
+            self.root.after_cancel(self.close_callback)
+            self.close_callback = None
         if self.workspace is not None:
             self.workspace.close()
         self.controller.close()
         if self.callback is not None:
             self.root.after_cancel(self.callback)
+            self.callback = None
         self.progress.stop()
         self.root.destroy()
 

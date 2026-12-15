@@ -251,7 +251,11 @@ def test_gui_invalid_busy_and_failed_save(tmp_path, monkeypatch):
         with pytest.raises(RuntimeError):
             app.apply_research_profile(1, ImportProfile(1, 1))
         app.show("Profiles")
-        assert panel_controls(app)[2].instate(["disabled"])
+        assert app.section == "Profiles"
+        button = panel_controls(app)[2]
+        assert button.instate(["!disabled"])
+        button.invoke()
+        assert app.research_profiles == ResearchProfiles()
         app.controller._events = None
         app.show("Profiles")
 

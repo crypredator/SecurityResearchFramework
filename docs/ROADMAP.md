@@ -2587,3 +2587,26 @@ functional end-to-end workflow and normal launcher/visual acceptance
 in both display profiles, assess any remaining Alpha profile needs.
 Default Tk stability, full install/distribution, Independent Benchmark
 remain open; Alpha NO-GO.
+
+
+## 2026-12-15 - GUI Product Integration scoped acceptance PASS
+
+Accepted the bounded main-GUI viewport and worker-lifecycle follow-up.
+All 13 sections tested under Standard and Compact. Review Queue vertical
+and Scoped Inventory horizontal scrolling are functional; scrollbars
+respond to viewport resize. Synthetic HAR import (four exchanges), local
+scope acceptance, Review Queue, policy review and inventory review all
+completed. GUI/HAR suite 132 PASS under SYS and default FD capture. Full
+configured regression 4598 PASS across 156 modules/seven fresh processes,
+zero failures/errors/skips, all exits 0. Ruff check/format (636 files),
+compileall, pip check and diff check PASS. See
+specs/GUI_PRODUCT_INTEGRATION.md and
+reports/GUI_PRODUCT_INTEGRATION_ACCEPTANCE_2026-12-15.md.
+
+Remaining product gates: human visual inspection and an actual interactive
+normal-launcher restart; clean full-distribution installation; full-suite
+FD-capture stability (focused GUI suite already passes default FD capture);
+and independent evaluation with precision/recall. No Alpha release
+approval; Alpha remains NO-GO. No scope, authorization, analyzer or active
+execution behavior changed. Next: manual visual/launcher acceptance,
+then clean install/distribution review and independent evaluation planning.

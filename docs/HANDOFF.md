@@ -2803,3 +2803,33 @@ functional end-to-end workflow and normal launcher/visual acceptance
 in both display profiles, assess any remaining Alpha profile needs.
 Default Tk stability, full install/distribution, Independent Benchmark
 remain open; Alpha NO-GO.
+
+
+## 2026-12-15 - GUI Product Integration scoped acceptance PASS
+
+Current work started from branch backup/srf-2026-12-15, baseline
+6ad5268efd2ed6e2e7fff6e85304e2f1f3077359. The remote backup branch
+matched that baseline; origin/main was 924aab57a237a583261c999a4a7013497aea40aa.
+The current scoped change comprises app.py, new scrollable_viewport.py,
+new test_gui_scrollable_acceptance.py and a focused update to
+ test_research_import_profiles.py, plus this specification/report and
+checkpoint documentation. Do not reset or discard these changes.
+
+Accepted behavior: scrollable main content with auto vertical/horizontal
+scrollbars; all 13 sections rendered under Standard and Compact; synthetic
+four-exchange HAR import and local Review Queue/Policy/Inventory flow;
+UI-thread page teardown; busy navigation/import guards; deferred close.
+GUI/HAR 132 PASS with SYS capture and 132 PASS with default FD capture.
+Full configured regression 4598 PASS, 156 modules, seven processes,
+zero failures/errors/skips, all exits 0. Static checks all PASS.
+
+Next: manual interactive visual review and actual normal launcher restart
+on the desktop; clean full distribution/install acceptance; full-suite
+FD-capture stability; independent benchmark/precision-recall. Alpha
+remains NO-GO. Do not initiate active target checks without separate
+authorization. No Codex needed for this routine GUI work.
+
+Master Prompt was read from the uploaded promt new chat.txt attachment.
+The canonical SRF_MASTER_PROMPT.md file was not found under the local
+project tree or in the accessible Library; preserve this as a context
+limitation rather than assuming a local copy exists.
