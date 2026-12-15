@@ -1,0 +1,292 @@
+{
+  "schema": "srf-policy-exceptions-v12-extension",
+  "base_corpus_digest": "51bf38a2e5b71afa9636b4140370977c8312d52e1db534b7827bd015b35fd3a1",
+  "cases": [
+    {
+      "id": "owner-restricted",
+      "world": "owner-hidden-faulty",
+      "contexts": [
+        "fixture"
+      ],
+      "expected": "CONDITIONAL_DENY"
+    },
+    {
+      "id": "owner-exception",
+      "world": "owner-hidden-authorized",
+      "contexts": [
+        "fixture"
+      ],
+      "expected": "CONDITIONAL_PERMIT"
+    },
+    {
+      "id": "owner-opposed",
+      "world": "owner-hidden-faulty",
+      "contexts": [
+        "fixture",
+        "alternate"
+      ],
+      "expected": "CONTEXT_DEPENDENT"
+    },
+    {
+      "id": "owner-missing",
+      "world": "owner-hidden-faulty",
+      "contexts": [
+        "missing"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "owner-unaccepted",
+      "world": "owner-hidden-authorized",
+      "contexts": [
+        "unaccepted"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "owner-unknown",
+      "world": "owner-hidden-faulty",
+      "contexts": [
+        "unknown"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "owner-wrong-grant",
+      "world": "owner-hidden-authorized",
+      "contexts": [
+        "wrong_resource"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "owner-mixed",
+      "world": "owner-hidden-authorized",
+      "contexts": [
+        "fixture",
+        "missing"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "operation-restricted",
+      "world": "operation-hidden-faulty",
+      "contexts": [
+        "fixture"
+      ],
+      "expected": "CONDITIONAL_DENY"
+    },
+    {
+      "id": "operation-exception",
+      "world": "operation-hidden-authorized",
+      "contexts": [
+        "fixture"
+      ],
+      "expected": "CONDITIONAL_PERMIT"
+    },
+    {
+      "id": "operation-opposed",
+      "world": "operation-hidden-faulty",
+      "contexts": [
+        "fixture",
+        "alternate"
+      ],
+      "expected": "CONTEXT_DEPENDENT"
+    },
+    {
+      "id": "operation-missing",
+      "world": "operation-hidden-faulty",
+      "contexts": [
+        "missing"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "operation-unaccepted",
+      "world": "operation-hidden-authorized",
+      "contexts": [
+        "unaccepted"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "operation-unknown",
+      "world": "operation-hidden-faulty",
+      "contexts": [
+        "unknown"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "operation-wrong-grant",
+      "world": "operation-hidden-authorized",
+      "contexts": [
+        "wrong_resource"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "operation-mixed",
+      "world": "operation-hidden-authorized",
+      "contexts": [
+        "fixture",
+        "missing"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "property-restricted",
+      "world": "property-hidden-faulty",
+      "contexts": [
+        "fixture"
+      ],
+      "expected": "CONDITIONAL_DENY"
+    },
+    {
+      "id": "property-exception",
+      "world": "property-hidden-authorized",
+      "contexts": [
+        "fixture"
+      ],
+      "expected": "CONDITIONAL_PERMIT"
+    },
+    {
+      "id": "property-opposed",
+      "world": "property-hidden-faulty",
+      "contexts": [
+        "fixture",
+        "alternate"
+      ],
+      "expected": "CONTEXT_DEPENDENT"
+    },
+    {
+      "id": "property-missing",
+      "world": "property-hidden-faulty",
+      "contexts": [
+        "missing"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "property-unaccepted",
+      "world": "property-hidden-authorized",
+      "contexts": [
+        "unaccepted"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "property-unknown",
+      "world": "property-hidden-faulty",
+      "contexts": [
+        "unknown"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "property-wrong-grant",
+      "world": "property-hidden-authorized",
+      "contexts": [
+        "wrong_resource"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "property-mixed",
+      "world": "property-hidden-authorized",
+      "contexts": [
+        "fixture",
+        "missing"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "owner-wrong_digest",
+      "world": "owner-hidden-authorized",
+      "contexts": [
+        "wrong_digest"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "owner-wrong_response",
+      "world": "owner-hidden-authorized",
+      "contexts": [
+        "wrong_response"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "owner-wrong_scope",
+      "world": "owner-hidden-authorized",
+      "contexts": [
+        "wrong_scope"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "owner-wrong_field",
+      "world": "owner-hidden-authorized",
+      "contexts": [
+        "wrong_field"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "owner-wrong_subject",
+      "world": "owner-hidden-authorized",
+      "contexts": [
+        "wrong_subject"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "owner-wrong_grantor",
+      "world": "owner-hidden-authorized",
+      "contexts": [
+        "wrong_grantor"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "owner-inactive",
+      "world": "owner-hidden-authorized",
+      "contexts": [
+        "inactive"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "owner-unknown_time",
+      "world": "owner-hidden-authorized",
+      "contexts": [
+        "unknown_time"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "owner-incomplete",
+      "world": "owner-hidden-authorized",
+      "contexts": [
+        "incomplete"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "owner-wrong_policy_version",
+      "world": "owner-hidden-authorized",
+      "contexts": [
+        "wrong_policy_version"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "property-unknown-numeric-domain",
+      "world": "property-hidden-authorized",
+      "contexts": [
+        "unknown_numeric_domain"
+      ],
+      "expected": "UNRESOLVED"
+    }
+  ]
+}

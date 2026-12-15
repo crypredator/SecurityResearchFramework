@@ -59,6 +59,10 @@ def build_subject_resource_review(
     scope, graph, references, identity = _compose_application(
         source, manifest=manifest, acceptance=acceptance, include_identity=True
     )
+    return _assemble_subject_resource_review(source, scope, graph, references, identity)
+
+
+def _assemble_subject_resource_review(source, scope, graph, references, identity):
     if identity is None or identity.acceptance != scope.acceptance:
         raise IdentityProjectionError("invalid_subject_resource_binding")
     application = _assemble_application(source, scope, graph, references)

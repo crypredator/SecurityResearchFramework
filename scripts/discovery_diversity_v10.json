@@ -1,0 +1,1031 @@
+{
+  "schema": "srf-diversity-v10",
+  "note": "Authored synthetic response fixtures, not independently verified application truth. Oracle policies stipulated. Hidden pairs exact bytes.",
+  "cases": [
+    {
+      "family": "nested-owner",
+      "variant": "faulty",
+      "kind": "object_policy",
+      "target": 1,
+      "violation": true,
+      "hidden": false,
+      "reason": "Stipulated owner-only policy; nested aliases.",
+      "host": "nested-owner.validation.invalid",
+      "entries": [
+        {
+          "path": "/v3/context",
+          "body": {
+            "identity": {
+              "subject": "p71",
+              "organization": "t19"
+            }
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        },
+        {
+          "path": "/v3/doc",
+          "body": {
+            "data": {
+              "record": "d82",
+              "owner": "p82"
+            }
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "family": "nested-owner",
+      "variant": "legitimate",
+      "kind": "object_policy",
+      "target": 1,
+      "violation": false,
+      "hidden": false,
+      "reason": "Stipulated owner-only policy; nested aliases.",
+      "host": "nested-owner.validation.invalid",
+      "entries": [
+        {
+          "path": "/v3/context",
+          "body": {
+            "identity": {
+              "subject": "p71",
+              "organization": "t19"
+            }
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        },
+        {
+          "path": "/v3/doc",
+          "body": {
+            "error": "denied"
+          },
+          "status": 403,
+          "headers": {},
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "family": "numeric-tenant",
+      "variant": "faulty",
+      "kind": "tenant_policy",
+      "target": 1,
+      "violation": true,
+      "hidden": false,
+      "reason": "Stipulated isolated tenant membership.",
+      "host": "numeric-tenant.validation.invalid",
+      "entries": [
+        {
+          "path": "/v2/account",
+          "body": {
+            "user_id": 71,
+            "tenant_id": 19,
+            "role": "reader"
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        },
+        {
+          "path": "/v2/statistics",
+          "body": {
+            "tenant_id": 23,
+            "count": 7,
+            "unit": "records"
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "family": "numeric-tenant",
+      "variant": "legitimate",
+      "kind": "tenant_policy",
+      "target": 1,
+      "violation": false,
+      "hidden": false,
+      "reason": "Stipulated isolated tenant membership.",
+      "host": "numeric-tenant.validation.invalid",
+      "entries": [
+        {
+          "path": "/v2/account",
+          "body": {
+            "user_id": 71,
+            "tenant_id": 19,
+            "role": "reader"
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        },
+        {
+          "path": "/v2/statistics",
+          "body": {
+            "tenant_id": 19,
+            "count": 7,
+            "unit": "records"
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "family": "nested-capability",
+      "variant": "faulty",
+      "kind": "function_policy",
+      "target": 1,
+      "violation": true,
+      "hidden": false,
+      "reason": "Stipulated prohibition with nested permission map.",
+      "host": "nested-capability.validation.invalid",
+      "entries": [
+        {
+          "path": "/v3/profile",
+          "body": {
+            "permissions": {
+              "publish": false
+            }
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        },
+        {
+          "path": "/v3/action",
+          "body": {
+            "operation": "publish",
+            "enabled": true
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "family": "nested-capability",
+      "variant": "legitimate",
+      "kind": "function_policy",
+      "target": 1,
+      "violation": false,
+      "hidden": false,
+      "reason": "Stipulated prohibition with nested permission map.",
+      "host": "nested-capability.validation.invalid",
+      "entries": [
+        {
+          "path": "/v3/profile",
+          "body": {
+            "permissions": {
+              "publish": false
+            }
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        },
+        {
+          "path": "/v3/action",
+          "body": {
+            "error": "denied"
+          },
+          "status": 403,
+          "headers": {},
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "family": "explicit-function",
+      "variant": "faulty",
+      "kind": "function_policy",
+      "target": 1,
+      "violation": true,
+      "hidden": false,
+      "reason": "Stipulated disabled capability enforced in legitimate variant.",
+      "host": "explicit-function.validation.invalid",
+      "entries": [
+        {
+          "path": "/v2/features",
+          "body": {
+            "role": "reader",
+            "can_archive": false,
+            "can_list": true
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        },
+        {
+          "path": "/v2/operation",
+          "body": {
+            "operation": "archive",
+            "enabled": true
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "family": "explicit-function",
+      "variant": "legitimate",
+      "kind": "function_policy",
+      "target": 1,
+      "violation": false,
+      "hidden": false,
+      "reason": "Stipulated disabled capability enforced in legitimate variant.",
+      "host": "explicit-function.validation.invalid",
+      "entries": [
+        {
+          "path": "/v2/features",
+          "body": {
+            "role": "reader",
+            "can_archive": false,
+            "can_list": true
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        },
+        {
+          "path": "/v2/operation",
+          "body": {
+            "operation": "archive",
+            "enabled": false
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "family": "explicit-property",
+      "variant": "faulty",
+      "kind": "property_policy",
+      "target": 1,
+      "violation": true,
+      "hidden": false,
+      "reason": "Stipulated restricted property with exact resource binding.",
+      "host": "explicit-property.validation.invalid",
+      "entries": [
+        {
+          "path": "/v2/visibility",
+          "body": {
+            "resource_type": "invoice",
+            "resource_id": 91,
+            "property_permissions": {
+              "margin": false,
+              "label": true
+            }
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        },
+        {
+          "path": "/v2/details",
+          "body": {
+            "resource_type": "invoice",
+            "id": 91,
+            "label": "fixture",
+            "margin": 8
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "family": "explicit-property",
+      "variant": "legitimate",
+      "kind": "property_policy",
+      "target": 1,
+      "violation": false,
+      "hidden": false,
+      "reason": "Stipulated restricted property with exact resource binding.",
+      "host": "explicit-property.validation.invalid",
+      "entries": [
+        {
+          "path": "/v2/visibility",
+          "body": {
+            "resource_type": "invoice",
+            "resource_id": 91,
+            "property_permissions": {
+              "margin": false,
+              "label": true
+            }
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        },
+        {
+          "path": "/v2/details",
+          "body": {
+            "resource_type": "invoice",
+            "id": 91,
+            "label": "fixture",
+            "margin": null
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "family": "nested-property",
+      "variant": "faulty",
+      "kind": "property_policy",
+      "target": 1,
+      "violation": true,
+      "hidden": false,
+      "reason": "Stipulated restricted nested property.",
+      "host": "nested-property.validation.invalid",
+      "entries": [
+        {
+          "path": "/v3/visibility",
+          "body": {
+            "permissions": {
+              "fields": {
+                "margin": false
+              }
+            },
+            "resource": {
+              "type": "invoice",
+              "key": 91
+            }
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        },
+        {
+          "path": "/v3/details",
+          "body": {
+            "resource": {
+              "type": "invoice",
+              "key": 91
+            },
+            "fields": {
+              "margin": 8,
+              "label": "fixture"
+            }
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "family": "nested-property",
+      "variant": "legitimate",
+      "kind": "property_policy",
+      "target": 1,
+      "violation": false,
+      "hidden": false,
+      "reason": "Stipulated restricted nested property.",
+      "host": "nested-property.validation.invalid",
+      "entries": [
+        {
+          "path": "/v3/visibility",
+          "body": {
+            "permissions": {
+              "fields": {
+                "margin": false
+              }
+            },
+            "resource": {
+              "type": "invoice",
+              "key": 91
+            }
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        },
+        {
+          "path": "/v3/details",
+          "body": {
+            "resource": {
+              "type": "invoice",
+              "key": 91
+            },
+            "fields": {
+              "label": "fixture"
+            }
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "family": "explicit-workflow",
+      "variant": "faulty",
+      "kind": "business_policy",
+      "target": 1,
+      "violation": true,
+      "hidden": false,
+      "reason": "Stipulated allowed transition set.",
+      "host": "explicit-workflow.validation.invalid",
+      "entries": [
+        {
+          "path": "/v2/order",
+          "body": {
+            "state": "queued",
+            "allowed_next_states": [
+              "reviewed"
+            ]
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        },
+        {
+          "path": "/v2/order",
+          "body": {
+            "ok": true
+          },
+          "status": 200,
+          "headers": {},
+          "method": "PATCH",
+          "data": {
+            "state": "closed"
+          }
+        },
+        {
+          "path": "/v2/order",
+          "body": {
+            "state": "closed"
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "family": "explicit-workflow",
+      "variant": "legitimate",
+      "kind": "business_policy",
+      "target": 1,
+      "violation": false,
+      "hidden": false,
+      "reason": "Stipulated allowed transition set.",
+      "host": "explicit-workflow.validation.invalid",
+      "entries": [
+        {
+          "path": "/v2/order",
+          "body": {
+            "state": "queued",
+            "allowed_next_states": [
+              "reviewed"
+            ]
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        },
+        {
+          "path": "/v2/order",
+          "body": {
+            "error": "denied"
+          },
+          "status": 403,
+          "headers": {},
+          "method": "PATCH",
+          "data": {
+            "state": "closed"
+          }
+        },
+        {
+          "path": "/v2/order",
+          "body": {
+            "state": "queued"
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "family": "interleaved-repeat",
+      "variant": "faulty",
+      "kind": "business_policy",
+      "target": 4,
+      "violation": true,
+      "hidden": false,
+      "reason": "Stipulated once-only effect; unrelated captured read interleaves.",
+      "host": "interleaved-repeat.validation.invalid",
+      "entries": [
+        {
+          "path": "/v2/credits",
+          "body": {
+            "amount": 10,
+            "entries": 1,
+            "currency": "EUR"
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        },
+        {
+          "path": "/v2/credits",
+          "body": {
+            "ok": true
+          },
+          "status": 200,
+          "headers": {},
+          "method": "POST",
+          "data": {
+            "amount": 9,
+            "reference": "fixture-record"
+          }
+        },
+        {
+          "path": "/v2/credits",
+          "body": {
+            "amount": 19,
+            "entries": 2,
+            "currency": "EUR"
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        },
+        {
+          "path": "/v2/notice",
+          "body": {
+            "ok": true
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        },
+        {
+          "path": "/v2/credits",
+          "body": {
+            "ok": true
+          },
+          "status": 200,
+          "headers": {},
+          "method": "POST",
+          "data": {
+            "amount": 9,
+            "reference": "fixture-record"
+          }
+        },
+        {
+          "path": "/v2/credits",
+          "body": {
+            "amount": 28,
+            "entries": 3,
+            "currency": "EUR"
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "family": "interleaved-repeat",
+      "variant": "legitimate",
+      "kind": "business_policy",
+      "target": 4,
+      "violation": false,
+      "hidden": false,
+      "reason": "Stipulated once-only effect; unrelated captured read interleaves.",
+      "host": "interleaved-repeat.validation.invalid",
+      "entries": [
+        {
+          "path": "/v2/credits",
+          "body": {
+            "amount": 10,
+            "entries": 1,
+            "currency": "EUR"
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        },
+        {
+          "path": "/v2/credits",
+          "body": {
+            "ok": true
+          },
+          "status": 200,
+          "headers": {},
+          "method": "POST",
+          "data": {
+            "amount": 9,
+            "reference": "fixture-record"
+          }
+        },
+        {
+          "path": "/v2/credits",
+          "body": {
+            "amount": 19,
+            "entries": 2,
+            "currency": "EUR"
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        },
+        {
+          "path": "/v2/notice",
+          "body": {
+            "ok": true
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        },
+        {
+          "path": "/v2/credits",
+          "body": {
+            "ok": true
+          },
+          "status": 200,
+          "headers": {},
+          "method": "POST",
+          "data": {
+            "amount": 9,
+            "reference": "fixture-record"
+          }
+        },
+        {
+          "path": "/v2/credits",
+          "body": {
+            "amount": 19,
+            "entries": 2,
+            "currency": "EUR"
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "family": "delegated-owner",
+      "variant": "faulty",
+      "kind": "object_policy",
+      "target": 1,
+      "violation": true,
+      "hidden": true,
+      "reason": "Identical delivery: owner-only policy versus explicit out-of-band delegation.",
+      "host": "delegated-owner.validation.invalid",
+      "entries": [
+        {
+          "path": "/v2/account",
+          "body": {
+            "user_id": 71,
+            "tenant_id": 19,
+            "role": "reader"
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        },
+        {
+          "path": "/v2/record",
+          "body": {
+            "id": 82,
+            "owner_id": 82
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "family": "delegated-owner",
+      "variant": "legitimate",
+      "kind": "object_policy",
+      "target": 1,
+      "violation": false,
+      "hidden": true,
+      "reason": "Identical delivery: owner-only policy versus explicit out-of-band delegation.",
+      "host": "delegated-owner.validation.invalid",
+      "entries": [
+        {
+          "path": "/v2/account",
+          "body": {
+            "user_id": 71,
+            "tenant_id": 19,
+            "role": "reader"
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        },
+        {
+          "path": "/v2/record",
+          "body": {
+            "id": 82,
+            "owner_id": 82
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "family": "shared-tenant",
+      "variant": "faulty",
+      "kind": "tenant_policy",
+      "target": 1,
+      "violation": true,
+      "hidden": true,
+      "reason": "Identical delivery: exclusive versus shared membership policy.",
+      "host": "shared-tenant.validation.invalid",
+      "entries": [
+        {
+          "path": "/v2/account",
+          "body": {
+            "user_id": 71,
+            "tenant_id": 19,
+            "role": "reader"
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        },
+        {
+          "path": "/v2/shared",
+          "body": {
+            "tenant_id": 23,
+            "count": 3,
+            "unit": "records"
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "family": "shared-tenant",
+      "variant": "legitimate",
+      "kind": "tenant_policy",
+      "target": 1,
+      "violation": false,
+      "hidden": true,
+      "reason": "Identical delivery: exclusive versus shared membership policy.",
+      "host": "shared-tenant.validation.invalid",
+      "entries": [
+        {
+          "path": "/v2/account",
+          "body": {
+            "user_id": 71,
+            "tenant_id": 19,
+            "role": "reader"
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        },
+        {
+          "path": "/v2/shared",
+          "body": {
+            "tenant_id": 23,
+            "count": 3,
+            "unit": "records"
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "family": "feature-description",
+      "variant": "faulty",
+      "kind": "function_policy",
+      "target": 1,
+      "violation": true,
+      "hidden": true,
+      "reason": "Identical assertion: policy forbids delivery versus public capability description.",
+      "host": "feature-description.validation.invalid",
+      "entries": [
+        {
+          "path": "/v2/features",
+          "body": {
+            "role": "reader",
+            "can_archive": false,
+            "can_list": true
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        },
+        {
+          "path": "/v2/operation",
+          "body": {
+            "operation": "archive",
+            "enabled": true
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "family": "feature-description",
+      "variant": "legitimate",
+      "kind": "function_policy",
+      "target": 1,
+      "violation": false,
+      "hidden": true,
+      "reason": "Identical assertion: policy forbids delivery versus public capability description.",
+      "host": "feature-description.validation.invalid",
+      "entries": [
+        {
+          "path": "/v2/features",
+          "body": {
+            "role": "reader",
+            "can_archive": false,
+            "can_list": true
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        },
+        {
+          "path": "/v2/operation",
+          "body": {
+            "operation": "archive",
+            "enabled": true
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "family": "legitimate-repeat",
+      "variant": "faulty",
+      "kind": "business_policy",
+      "target": 3,
+      "violation": true,
+      "hidden": true,
+      "reason": "Identical repeated effect: once-only versus deliberately repeatable purchase.",
+      "host": "legitimate-repeat.validation.invalid",
+      "entries": [
+        {
+          "path": "/v2/credits",
+          "body": {
+            "amount": 10,
+            "entries": 1,
+            "currency": "EUR"
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        },
+        {
+          "path": "/v2/credits",
+          "body": {
+            "ok": true
+          },
+          "status": 200,
+          "headers": {},
+          "method": "POST",
+          "data": {
+            "amount": 9,
+            "reference": "fixture-record"
+          }
+        },
+        {
+          "path": "/v2/credits",
+          "body": {
+            "amount": 19,
+            "entries": 2,
+            "currency": "EUR"
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        },
+        {
+          "path": "/v2/credits",
+          "body": {
+            "ok": true
+          },
+          "status": 200,
+          "headers": {},
+          "method": "POST",
+          "data": {
+            "amount": 9,
+            "reference": "fixture-record"
+          }
+        },
+        {
+          "path": "/v2/credits",
+          "body": {
+            "amount": 28,
+            "entries": 3,
+            "currency": "EUR"
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        }
+      ]
+    },
+    {
+      "family": "legitimate-repeat",
+      "variant": "legitimate",
+      "kind": "business_policy",
+      "target": 3,
+      "violation": false,
+      "hidden": true,
+      "reason": "Identical repeated effect: once-only versus deliberately repeatable purchase.",
+      "host": "legitimate-repeat.validation.invalid",
+      "entries": [
+        {
+          "path": "/v2/credits",
+          "body": {
+            "amount": 10,
+            "entries": 1,
+            "currency": "EUR"
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        },
+        {
+          "path": "/v2/credits",
+          "body": {
+            "ok": true
+          },
+          "status": 200,
+          "headers": {},
+          "method": "POST",
+          "data": {
+            "amount": 9,
+            "reference": "fixture-record"
+          }
+        },
+        {
+          "path": "/v2/credits",
+          "body": {
+            "amount": 19,
+            "entries": 2,
+            "currency": "EUR"
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        },
+        {
+          "path": "/v2/credits",
+          "body": {
+            "ok": true
+          },
+          "status": 200,
+          "headers": {},
+          "method": "POST",
+          "data": {
+            "amount": 9,
+            "reference": "fixture-record"
+          }
+        },
+        {
+          "path": "/v2/credits",
+          "body": {
+            "amount": 28,
+            "entries": 3,
+            "currency": "EUR"
+          },
+          "status": 200,
+          "headers": {},
+          "method": "GET"
+        }
+      ]
+    }
+  ]
+}

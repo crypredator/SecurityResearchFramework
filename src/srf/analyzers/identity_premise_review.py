@@ -142,6 +142,10 @@ def build_identity_premise_review(
     review = build_subject_resource_review(
         source, manifest=manifest, acceptance=acceptance
     )
+    return _assemble_identity_premise_review(review)
+
+
+def _assemble_identity_premise_review(review):
     candidates, references = _project(review)
     return IdentityPremiseReview(
         review=review,

@@ -443,6 +443,8 @@ def prepare_verification(source, *, rule, positions):
             blob_id=source.receipt.blob_id,
             receipt_id=source.receipt.id,
         )
+        if spec.coverage_slots:
+            draft["resource_numeric_domain"] = "unspecified"
         if spec.members == 1:
             draft.update(_binding(*selected[0]))
         else:
@@ -524,7 +526,15 @@ def _read_configuration(doc, spec, ordinals):
             kind="response_json_member",
             operand={str: "string", int: "integer", bool: "boolean"}[type(value)],
             usage=usage,
-            numeric_domain="quantity" if type(value) is int else "unspecified",
+            numeric_domain=(
+                "sequence_number"
+                if type(value) is int
+                and usage == "resource_identity_comparison"
+                and doc.resource_numeric_domain == "sequence_number"
+                else "quantity"
+                if type(value) is int
+                else "unspecified"
+            ),
         )
         for name, value, usage in fields
     )

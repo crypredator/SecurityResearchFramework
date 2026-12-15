@@ -392,6 +392,19 @@ class VerificationWorkspace(ttk.Frame):
                 "", "end", iid=str(i), values=(i, method, status, route)
             )
 
+    def open_positions(self, positions):
+        # Explicit navigation must discard prior context and results, even
+        # when the selected exchange is unchanged. The catalog job may
+        # still be running in a newly opened, empty workspace.
+        if not self.busy:
+            self.controller.replace_context(None)
+            self._write(None)
+            self.ordinals.set("")
+            self.acceptance.set("Context not accepted")
+            self._clear_display()
+        self.positions.set(",".join(map(str, positions)))
+        self.tabs.select(self.context_tab)
+
     def choose_positions(self):
         if self.busy:
             return

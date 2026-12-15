@@ -33,6 +33,7 @@ PremiseField = Literal[
     "policy_version",
     "resource_field",
     "resource_id",
+    "resource_numeric_domain",
     "protected_field",
     "protected_value",
     "owner",
@@ -119,6 +120,7 @@ _FIELDS = {
             "policy_version",
             "resource_field",
             "resource_id",
+            "resource_numeric_domain",
             "protected_field",
             "protected_value",
             "owner",
@@ -134,6 +136,7 @@ _FIELDS = {
             "policy_version",
             "resource_field",
             "resource_id",
+            "resource_numeric_domain",
             "protected_field",
             "protected_value",
             "effective_role",
@@ -154,6 +157,7 @@ _FIELDS = {
             "policy_version",
             "resource_field",
             "resource_id",
+            "resource_numeric_domain",
             "protected_field",
             "protected_value",
             "effective_role",
@@ -174,6 +178,7 @@ _FIELDS = {
             "policy_version",
             "resource_field",
             "resource_id",
+            "resource_numeric_domain",
             "owner",
             "excluded_subject",
             "classification",
@@ -186,6 +191,18 @@ _FIELDS = {
         }
     ),
 }
+
+
+def _field_vector(rule_id, parsed_fields):
+    # Legacy pure inputs/reports have an entire old field vector. New
+    # adapters always supply the extended vector, including unspecified.
+    # Do not compare mixed-length vectors or invent missing authority.
+    fields = _FIELDS[rule_id]
+    if any("resource_numeric_domain" in names for names in parsed_fields):
+        return fields
+    return fields - {"resource_numeric_domain"}
+
+
 _BLOCKED = frozenset(
     {"INCOMPLETE_IMPORT", "SCOPE_NOT_FULLY_MATCHED", "SELECTION_MISMATCH"}
 )
@@ -243,6 +260,15 @@ class PremiseValue(DomainModel):
         if type(value) is int and not -(2**31) <= value <= 2**31 - 1:
             raise ValueError("invalid_premise_value")
         return value
+
+    @model_validator(mode="after")
+    def numeric_domain_label(self):
+        if self.field == "resource_numeric_domain" and (
+            type(self.value) is not str
+            or self.value not in ("unspecified", "sequence_number")
+        ):
+            raise ValueError("invalid_resource_numeric_domain")
+        return self
 
 
 class PolicyPremiseScenarioInput(DomainModel):
@@ -345,11 +371,25 @@ class PolicyPremiseInput(DomainModel):
         keys = tuple(row.context_digest or "" for row in self.scenarios)
         if keys != tuple(sorted(set(keys))):
             raise ValueError("noncanonical_scenarios")
-        expected = _FIELDS[self.rule_id]
+        expected = _field_vector(
+            self.rule_id,
+            (
+                tuple(p.field for p in row.premises)
+                for row in self.scenarios
+                if row.premise_document_status == "parsed"
+            ),
+        )
         for row in self.scenarios:
             names = frozenset(item.field for item in row.premises)
             if row.premise_document_status == "parsed" and names != expected:
                 raise ValueError("incomplete_premise_document")
+            if row.premise_document_status == "parsed":
+                values = {item.field: item.value for item in row.premises}
+                if (
+                    values.get("resource_numeric_domain") == "sequence_number"
+                    and type(values.get("resource_id")) is not int
+                ):
+                    raise ValueError("invalid_resource_numeric_domain")
             if (
                 row.native_outcome == "evidence_satisfied"
                 and row.diagnostic != _POSITIVE[self.rule_id]
@@ -589,9 +629,17 @@ class PolicyPremiseReport(DomainModel):
                 *group.context_digests,
             ):
                 raise ValueError("invalid_semantic_context_variation")
+        parsed_fields = _field_vector(
+            self.rule_id,
+            (
+                row.premise_fields
+                for row in self.scenarios
+                if row.premise_document_status == "parsed"
+            ),
+        )
         for row in self.scenarios:
             expected_fields = (
-                _FIELDS[self.rule_id]
+                parsed_fields
                 if row.premise_document_status == "parsed"
                 else frozenset()
             )
@@ -675,10 +723,7 @@ class PolicyPremiseReport(DomainModel):
                 == "parsed"
             )
             if parsed:
-                if (
-                    set(row.changed_fields) | set(row.unchanged_fields)
-                    != _FIELDS[self.rule_id]
-                ):
+                if set(row.changed_fields) | set(row.unchanged_fields) != parsed_fields:
                     raise ValueError("incomplete_comparison_fields")
             elif row.changed_fields or row.unchanged_fields:
                 raise ValueError("unresolved_comparison_has_fields")

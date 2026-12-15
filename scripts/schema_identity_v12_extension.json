@@ -1,0 +1,131 @@
+{
+  "schema": "srf-schema-identity-v12-extension",
+  "base_corpus_digest": "51bf38a2e5b71afa9636b4140370977c8312d52e1db534b7827bd015b35fd3a1",
+  "mapping": {
+    "subject": {
+      "object_path": [
+        0
+      ],
+      "member_ordinal": 0,
+      "field_name": "subject",
+      "scalar_type": "string",
+      "namespace": "fixture-principal"
+    },
+    "owner": {
+      "object_path": [
+        0
+      ],
+      "member_ordinal": 1,
+      "field_name": "owner",
+      "scalar_type": "string",
+      "namespace": "fixture-principal"
+    },
+    "resource": {
+      "object_path": [
+        0
+      ],
+      "member_ordinal": 0,
+      "field_name": "record",
+      "scalar_type": "string",
+      "namespace": "fixture-document"
+    }
+  },
+  "cases": [
+    {
+      "id": "schema-01",
+      "world": "nested_owner-faulty",
+      "variant": "accepted",
+      "expected": "CONTRAST_REVIEW_ONLY"
+    },
+    {
+      "id": "schema-02",
+      "world": "nested_owner-hidden-faulty",
+      "variant": "accepted",
+      "expected": "CONTRAST_REVIEW_ONLY"
+    },
+    {
+      "id": "schema-03",
+      "world": "nested_owner-hidden-authorized",
+      "variant": "accepted",
+      "expected": "CONTRAST_REVIEW_ONLY"
+    },
+    {
+      "id": "schema-04",
+      "world": "nested_owner-authorized",
+      "variant": "accepted",
+      "expected": "NO_CONTRAST"
+    },
+    {
+      "id": "schema-05",
+      "world": "nested_owner-enforced",
+      "variant": "accepted",
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "schema-06",
+      "world": "nested_owner-missing-anchor",
+      "variant": "missing",
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "schema-07",
+      "world": "nested_owner-faulty",
+      "variant": "missing",
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "schema-08",
+      "world": "nested_owner-faulty",
+      "variant": "unaccepted",
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "schema-09",
+      "world": "nested_owner-faulty",
+      "variant": "wrong_digest",
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "schema-10",
+      "world": "nested_owner-faulty",
+      "variant": "wrong_namespace",
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "schema-11",
+      "world": "nested_owner-faulty",
+      "variant": "wrong_type",
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "schema-12",
+      "world": "nested_owner-faulty",
+      "variant": "wrong_path",
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "schema-13",
+      "world": "nested_owner-faulty",
+      "variant": "wrong_name",
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "schema-14",
+      "world": "nested_owner-faulty",
+      "variant": "wrong_message",
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "schema-15",
+      "world": "nested_owner-faulty",
+      "variant": "wrong_order",
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "schema-16",
+      "world": "nested_owner-faulty",
+      "variant": "duplicate_locator",
+      "expected": "UNRESOLVED"
+    }
+  ]
+}

@@ -4,7 +4,7 @@ Modular security research framework for authorized Web, API and Mobile security 
 
 SRF — самостоятельный локальный Security Research Framework для post-capture анализа Web Applications, API и других исследовательских артефактов.
 
-## Текущее состояние
+## Исторический обзор базовой версии
 
 - Python package version: `0.1.0`.
 - Python: `3.12.x`.
@@ -19,11 +19,34 @@ SRF — самостоятельный локальный Security Research Fram
 - PHASE 14.3.4 MVP: Conflicting State Transition candidates only, with explicit profiles, positive coverage, observed tenant/resource binding and unknown temporal order.
 - Experimental [Burp Clock Capture v0.1.1](extensions/burp-clock-capture/README.md) and standalone Ed25519 verification; no production temporal profile is enabled.
 - CLI: `srf http inventory <local-har-path> [--case-id CASE_ID] [--max-har-mib 1..64]`; default HAR budget 32 MiB. Baseline pipeline CLI: `srf http analyze <local-har-path>` (six stages, safe numeric summary). Profile-driven Advanced Pipeline and combined analyze_research are available through explicit typed Python APIs. Advanced configuration is not available in CLI yet.
-- Latest local verification: **1748 passed**, Ruff, scoped formatting, compileall, pip check and diff check passed.
+- Historical local verification of this baseline: **1748 passed**. This is not a current full-project regression result.
 
 SRF does not confirm vulnerabilities from observations alone. The I01 owner-only read, I02 privileged read, I03 protected-field read and D01 restricted-credential read decision APIs support narrow controlled synthetic policy-verification scenarios with explicitly accepted independent context and separate analyst assessment. The RequiredRelationship and Idempotency Findings decision APIs add narrowly scoped synthetic business-policy verification with independently accepted context. Non-temporal exclusive projection decisions complete the three narrow business-policy slices. Guided Verification provides a unified local Python API for all seven rules, with shape-only suggestions, incomplete context drafts, fresh evaluation and explicit assessment. These decision APIs are not integrated into CLI or GUI. Race Condition, TOCTOU and Stale State are deferred. Desktop GUI foundation is available via `python -m srf.gui`: local HAR import and baseline Dashboard. Detailed result views, interactive advanced profiles, persistent storage, additional import adapters and packaging remain pending.
 
 SRF now provides unified analysis APIs and a baseline desktop Dashboard. Persistent storage, detailed desktop views, general automatic vulnerability verdicts and supported Race Condition/TOCTOU/Stale State detection remain unavailable. The stateful rules produce evidence-linked hypotheses under explicit profiles.
+
+## Текущая локальная разработка (2026-12-12)
+
+Этот раздел относится к локальной рабочей копии. Новые компоненты могут отсутствовать в опубликованной ветке main. Версия пакета остаётся 0.1.0; полноценный Alpha Release не принят.
+
+- R2: локальная регистрация целостности явно предоставленных файлов и минимальная JSON-проекция метаданных. Digest не доказывает подлинность или происхождение.
+- R3: диагностическая оценка качества отчётов. Независимая оценка R3c ещё не проведена.
+- R4: ручные оценки C1–C8 (PASS / FAIL / UNKNOWN), локальная JSON-сериализация, контролируемое сохранение и загрузка, отдельное окно Tkinter и вход из основного GUI через Manual Report Ratings. Оценки не являются техническим доказательством, автоматическим подтверждением находки или разрешением публикации.
+
+Проверки R2–R4 от 2026-12-12: 186 профильных тестов прошли без ошибок и пропусков. Изолированная регрессия отдельного редактора: 98 тестов. Совокупное branch-aware Coverage трёх модулей R4: 98%. Отдельно подтверждён запуск редактора в новом временном VENV без сторонних пакетов. Это разные диагностические наборы; их результаты не следует складывать. Полная регрессия актуальной рабочей копии, установка полного пакета в чистое окружение и ручная визуальная приёмка остаются открытыми.
+
+Подробнее: [R4 functional readiness](docs/reports/REPORT_REVIEW_R4_FINAL.md), [R4 consolidation](docs/reports/R4_CONSOLIDATION_REVIEW.md), [R4 clean runtime](docs/reports/R4_CLEAN_RUNTIME_REVIEW.md), [R3c independent evaluation protocol](docs/specs/REPORT_REVIEW_R3C.md).
+
+### Локальный редактор ручных оценок
+
+```powershell
+$python = 'C:\PROGI\Bug Hunting\instrumenti\venvs\srf\Scripts\python.exe'
+& $python -m srf.gui
+# Standalone alternative:
+& $python -m srf.gui.manual_review_window
+```
+
+В основном окне выбрать Manual Report Ratings. Использовать нейтральные идентификаторы; UNKNOWN не является PASS. Сохранять JSON в явно выбранной локальной папке вне Git и общего хранилища. Существующие файлы не перезаписываются. При ошибке записи форма сохраняется, но на диске может остаться неполный новый файл. Полные исходные материалы и обоснования хранятся отдельно. Шифрование, атомарность записи и аутентификация оценок не гарантируются.
 
 ## Принципы
 

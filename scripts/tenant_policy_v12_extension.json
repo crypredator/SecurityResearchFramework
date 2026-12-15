@@ -1,0 +1,200 @@
+{
+  "schema": "srf-tenant-policy-v12-extension",
+  "base_corpus_digest": "51bf38a2e5b71afa9636b4140370977c8312d52e1db534b7827bd015b35fd3a1",
+  "cases": [
+    {
+      "id": "restricted",
+      "world": "tenant-hidden-faulty",
+      "contexts": [
+        "fixture"
+      ],
+      "expected": "CONDITIONAL_DENY"
+    },
+    {
+      "id": "shared",
+      "world": "tenant-hidden-authorized",
+      "contexts": [
+        "fixture"
+      ],
+      "expected": "CONDITIONAL_PERMIT"
+    },
+    {
+      "id": "opposed",
+      "world": "tenant-hidden-faulty",
+      "contexts": [
+        "fixture",
+        "alternate"
+      ],
+      "expected": "CONTEXT_DEPENDENT"
+    },
+    {
+      "id": "multiple-membership",
+      "world": "tenant-hidden-faulty",
+      "contexts": [
+        "target_member"
+      ],
+      "expected": "CONDITIONAL_PERMIT"
+    },
+    {
+      "id": "membership-unknown",
+      "world": "tenant-hidden-faulty",
+      "contexts": [
+        "unknown_membership"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "missing",
+      "world": "tenant-hidden-faulty",
+      "contexts": [
+        "missing"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "unaccepted",
+      "world": "tenant-hidden-authorized",
+      "contexts": [
+        "unaccepted"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "mixed",
+      "world": "tenant-hidden-authorized",
+      "contexts": [
+        "fixture",
+        "missing"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "wrong-digest",
+      "world": "tenant-hidden-authorized",
+      "contexts": [
+        "wrong_digest"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "wrong-anchor",
+      "world": "tenant-hidden-authorized",
+      "contexts": [
+        "wrong_anchor"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "wrong-response",
+      "world": "tenant-hidden-authorized",
+      "contexts": [
+        "wrong_response"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "wrong-subject",
+      "world": "tenant-hidden-authorized",
+      "contexts": [
+        "wrong_subject"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "wrong-partition",
+      "world": "tenant-hidden-authorized",
+      "contexts": [
+        "wrong_partition"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "wrong-audience",
+      "world": "tenant-hidden-authorized",
+      "contexts": [
+        "wrong_audience"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "wrong-grantor",
+      "world": "tenant-hidden-authorized",
+      "contexts": [
+        "wrong_grantor"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "wrong-field",
+      "world": "tenant-hidden-authorized",
+      "contexts": [
+        "wrong_field"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "wrong-url",
+      "world": "tenant-hidden-authorized",
+      "contexts": [
+        "wrong_url"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "wrong-version",
+      "world": "tenant-hidden-authorized",
+      "contexts": [
+        "wrong_version"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "expired",
+      "world": "tenant-hidden-authorized",
+      "contexts": [
+        "expired"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "unknown-grant",
+      "world": "tenant-hidden-authorized",
+      "contexts": [
+        "unknown_grant"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "incomplete",
+      "world": "tenant-hidden-faulty",
+      "contexts": [
+        "incomplete"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "inactive-subject",
+      "world": "tenant-hidden-authorized",
+      "contexts": [
+        "inactive_subject"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "membership-unestablished",
+      "world": "tenant-hidden-authorized",
+      "contexts": [
+        "unknown_membership"
+      ],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "target-member-unknown-grant",
+      "world": "tenant-hidden-faulty",
+      "contexts": [
+        "member_unknown_grant"
+      ],
+      "expected": "UNRESOLVED"
+    }
+  ]
+}

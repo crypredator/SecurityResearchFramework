@@ -39,6 +39,7 @@ def premises_for(rule, change=None):
         "policy_version": "POLICY_1",
         "resource_field": "record",
         "resource_id": "42",
+        "resource_numeric_domain": "unspecified",
         "protected_field": "secret",
         "protected_value": "redacted-value",
         "owner": "USER_B",

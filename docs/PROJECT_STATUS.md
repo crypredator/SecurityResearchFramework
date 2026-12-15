@@ -1178,3 +1178,1591 @@ and tcl_findLibrary), zero failures, 58.94 s. Ruff, two-file format,
 compileall, pip check and diff check passed. Base 57358d5909d066672601b3fa90ffe0d8c19294d9.
 Publish by normal fast-forward only. No actual HAR or active tests.
 Next H1a bounded source-bound feature projection.
+
+
+## 2026-12-11 - H1a Hypothesis Feature Context accepted locally
+
+Published preceding V6/H1 design at 924aab57a237a583261c999a4a7013497aea40aa
+(11 files, +913 lines), ordinary fast-forward, GitHub connector confirmed.
+Pre-push 3349 passed, 2 Tk skips, 0 failed. H1a then implemented public
+prepare_hypothesis_features, one fresh G3b/native pass and exact scoped
+transport rows with G1/A1/G3b relevant memberships. GET/200 no redirect
+bounded JSON object/array availability only; unknown/unavailable distinct.
+No raw values, hypothesis selection, policy proof or default queue change.
+17 new tests passed (2.78 s), 128/133 lines (96%); full 3368 passed,
+0 failed/skipped (57.92 s). Ruff, three-file format, compileall, pip check,
+diff check passed. V1–V6 hashes unchanged. Commander/GitHub used, no
+Codex, active traffic, audit, dependencies or second publication.
+Next H1b reduced input, exact eligibility/deduplication contract and
+independent controls; Codex for complex reasoning. See
+ docs/reports/HYPOTHESIS_FEATURE_CONTEXT_H1A_ACCEPTANCE.md.
+
+
+## 2026-12-11 - H1b question discovery preparation
+
+H1a retained locally; published base 924aab57a237a583261c999a4a7013497aea40aa
+verified through Commander and GitHub. Prepared hypothesis_question_models,
+hypothesis_question_context, exact spec and independent pending oracle.
+Narrow first slice object/tenant policy questions, eligible GET/200 JSON
+without redirect, exact typed anchors, dedup by occurrence + kind.
+All rows/old memberships retained; no inferred authorization or finding.
+BFLA/BOPLA/sensitive enhancement deferred, no detection gain established.
+Four new tests, 21 focused passed (2.84s), new modules 92% line coverage.
+Full 3372 passed, 0 failed/skipped (56.50s), Ruff/format/compileall/pip/diff
+passed. Pending 30-case oracle not run; corrected max-row fixture to
+respect 2000-reference cap. V1-V6 unchanged. Brief Commander interruption
+recovered. No Codex execution, active traffic, audit, dependencies or push.
+Next Codex High: only src/srf/analyzers/hypothesis_question_discovery.py,
+then ChatGPT independent acceptance, integration and new benchmark.
+See docs/reports/HYPOTHESIS_QUESTION_DISCOVERY_H1B_PREPARATION.md.
+
+
+## 2026-12-11 - H1b policy review questions accepted locally
+
+Actual Codex source reviewed, routine selector and validation conformed;
+formatting only. User tightened Codex budget boundary; AGENTS.md updated:
+ChatGPT owns validation, routine filtering/deduplication, all tests and
+integration; Codex only genuinely complex core with compact contract,
+no oracle reading or ancillary tasks. H1b delegation was excessive.
+No repeat Codex run. Public build_policy_question_review uses one fresh
+source-bound context/native pass and checks exact returned context.
+Oracle renamed for normal regression. 8 added tests; 59 focused passed
+(3.48s), algorithm+adapter 126/126 lines (100%). Full 3408 passed,
+2 Tk tcl_findLibrary skips, 0 failed (51.28s). Ruff, ten-file format,
+compileall, pip and diff checks passed; V1-V6 hashes unchanged.
+REVIEW_ONLY object/tenant questions, not proven applicability or findings.
+No default queue/GUI change, manual GUI inspection, active tests, audit,
+dependencies, commit or push. Next new frozen paired coverage/workload
+benchmark and separate typed evidence extension; ChatGPT owns routine
+work. See docs/reports/HYPOTHESIS_QUESTION_DISCOVERY_H1B_ACCEPTANCE.md.
+
+
+## 2026-12-11 - V7 paired policy-question diagnostic accepted locally
+
+Frozen before first analysis: scripts/policy_question_holdout_v7.json,
+SHA256 2f2d40dcdc79fe0eb72ba87b8bbecb4d1f658885fb71d5d4d987738066d53ed5.
+4 synthetic HARs, 24 occurrences; world A 8 modeled violations/10 benign/
+6 unknown, world B same bytes 0/18/6. Prior/broad/H1b/union marked
+3/7/6/7 violations and 4/19/13/14 occurrences. Union vs broad same
+coverage, 26.32% fewer marked occurrences. 14 questions on 13 rows;
+exact kind coverage 5/8 overall, 5/5 supported. Function case unmarked;
+property case object question only, sensitive case native observation
+only. All four reports incomplete. Not blind/external/representative;
+not actual vulnerability recall or measured analyst time. No production
+analyzer change or tuning. 4 new tests passed (1.05s); full 3413 passed,
+1 Tk init.tcl skip, 0 failed (51.57s). Ruff, scoped format, compileall,
+pip check, diff check passed. V1-V7 hashes verified. Commander used;
+no Codex, active testing, actual HAR, audit, dependencies or publication.
+Next inspect typed native evidence for bounded property/sensitive-policy
+review extension; independently supplied policy for function applicability.
+See docs/reports/POLICY_QUESTION_BENCHMARK_V7_EVALUATION.md.
+
+
+## 2026-12-11 - H2 extended policy review accepted locally
+
+Public build_extended_policy_review retains H1b and adds scoped native
+sensitive delivery/property questions in one shared native pass. Exact
+response/message/class/receipt bindings, no raw values/selectors. Native
+JSON-property hint is not protected-property proof; same anchor can support
+two review questions, not independent corroboration. GET/200 no redirect
+available JSON only. No path/role guesses or new proof gate. 16 new tests;
+30 focused passed (3.85s), 125/127 lines (98%); full 3429 passed, 1 Tk
+spinbox.tcl skip, 0 failed (52.65s). Ruff, 18-file format, compileall,
+pip check, diff check passed. V1-V7 hashes unchanged. Seen V7 exact kind
+5/8 -> 6/8, union coverage 7/8 and workload 14/24 unchanged; original
+BOPLA/BFLA gaps remain. No independent detection gain. Commander used;
+no Codex, live traffic, real HAR, audit, dependencies or publication.
+Next consolidate review workflow and explicit independent policy contexts
+for function/property applicability, then new evaluation. Accelerate by
+combining related tasks and deferring nonessential polish, not quality
+checks. See docs/reports/EXTENDED_POLICY_REVIEW_H2_ACCEPTANCE.md.
+
+
+## 2026-12-11 - H3 consolidated research review accepted locally
+
+Public build_research_review combines existing native queue and extended
+policy questions in one fresh native pass, exact membership/acceptance
+binding. GUI review job retains both reports, lists eligible scoped read
+exchanges even without automatic questions. Explicit selection opens
+existing Verification Workspace; reset prior context/result/note/ordinals.
+I02/I03 missing/accepted/alternative context workflows tested; no inferred
+privilege policy or automatic BFLA detection. 6 new tests; 94 focused
+passed (9.56s), 92% combined new module line coverage. Worker exception
+boundary corrected after initial warning. Full 3435 passed, 1 Tk
+ tcl_findLibrary skip, 0 failed (53.47s). Ruff, 26-file format, compileall,
+pip check, diff check passed, V1-V7 hashes unchanged. Actual Tk navigation
+test passed focused; no manual visual review. Commander used, no Codex,
+active testing, audit, dependencies or publication. Next consolidate
+captured endpoint inventory and business/invariant workflow integration,
+then combined benchmark/Alpha validation. See docs/reports/CONSOLIDATED_RESEARCH_REVIEW_H3_ACCEPTANCE.md.
+
+
+## 2026-12-11 - H4 scoped inventory and business review accepted locally
+
+ResearchReview h4.v1 retains G2/B1/C2 reports in shared native pass;
+exact scope/message/graph membership checks. GUI Scoped Inventory adds
+observed requests, business categories, state comparisons and abstentions;
+explicit single/pair selection connects to existing Verification Workspace.
+Local path display omits query, may still contain private identifiers.
+No unknown endpoint discovery, policy inference or verified backend effect.
+10 new tests; final 42 focused passed (6.90s), model 100%, GUI 89%,
+combined 92%. Initial Tk skip recovered on isolated/final tests. Fixed
+formatting and adversarial fixture to exercise H4 rather than earlier B1
+rejection. Full 3446 passed, 0 failed/skipped (53.21s). Ruff, 29-file
+format, compileall, pip check, diff check passed; V1-V7 hashes unchanged.
+No manual visual check, Codex, actual HAR, active testing, audit, new
+dependencies or publication. Next bounded passive reference inventory
+from captured content and consolidated Alpha benchmark/workflow validation.
+See docs/reports/SCOPED_INVENTORY_REVIEW_H4_ACCEPTANCE.md.
+
+
+## 2026-12-11 - H5 captured link inventory accepted locally
+
+H5 adds scoped explicit JSON links (declared GET/HEAD, absolute/root-relative,
+no query/fragment/userinfo/templates) from captured eligible GET/200 responses.
+Bounded parser and 512-entry inspection cap; exact observed URL/method
+comparison, no guessing, dispatch or existence proof. Source response and
+ordinal bound; local target omitted from serialization/repr. GUI Captured
+References navigates to captured source only. H5 local schemas replace H4;
+no persistence migration. JS/HTML/OpenAPI, nested links, unknown methods
+outside this slice. 21 new tests; 37 focused passed (6.27s), 125/131 lines
+(95%). Full 3467 passed, 0 failed/skipped (53.71s). Ruff, 31-file format,
+compileall, pip and diff checks passed; V1-V7 exact hashes unchanged.
+No Codex, actual HAR, active tests, audit, dependencies or publication.
+Next direct cross-evidence review integration and consolidated Alpha
+benchmark/workflow validation. See docs/reports/CAPTURED_LINK_INVENTORY_H5_ACCEPTANCE.md.
+
+
+## 2026-12-11 - H6 direct cross-evidence review accepted locally
+
+Derived exact occurrence-group view of existing ResearchReview, no new
+native pass/schema. G1/A1 membership checked; native/H2 anchor IDs
+unique within each group, no independent corroboration or global evidence
+count. Separate singleton/pair/triple groups retained, no transitive
+expansion. GUI Cross-evidence tab displays topics, unresolved questions
+and alternatives; one/two-position verification navigation, no truncation
+of triple groups. 5 new tests; 42 focused passed (7.13s), 159/165 lines
+(96%). Initial Tk skip recovered; Commander start timeout resolved after
+checking no running Python tests. Full 3472 passed, 0 failed/skipped
+(53.95s). Ruff, 34-file format, compileall, pip check, diff check passed;
+V1-V7 exact hashes unchanged. No Codex, active tests, real HAR, manual
+visual review, audit, dependencies or publication. Next consolidated
+Alpha benchmark/workflow validation and packaging. See
+ docs/reports/CROSS_EVIDENCE_REVIEW_H6_ACCEPTANCE.md.
+
+
+## 2026-12-11 - V8 product gate NO-GO (supersedes Alpha packaging plan)
+
+Product-goal audit: H1-H6 accepted technically but not sufficient as
+vulnerability search. Frozen V8 24 exchanges, 11 stipulated violations,
+9 benign, 4 unknown. Native 1/11, prior 3/11, H1/H2 exact questions 4/11,
+H6 inventory 6/11 with 8/9 benign and 2/4 unknown marked. All four imports
+complete, all analytical reports incomplete, zero automatic findings.
+V8 is not independent backend truth. Conditional benchmark 56/56 passed;
+full 3474 passed, 1 Tk skip, 0 failed (57.03s), static checks and V1-V8
+hashes pass. GitHub main independently verified 924aab57a237a583261c999a4a7013497aea40aa.
+NO-GO: defer Alpha packaging and cosmetic GUI work. Next executable
+controlled vulnerable/fixed application benchmark, distinguish observable
+from hidden policy evidence, then improve discovery against frozen baseline.
+No lowering proof gates. See docs/reports/ALPHA_GO_NO_GO_V8_EVALUATION.md.
+
+
+## 2026-12-11 - V9 executable-model benchmark frozen and evaluated
+
+Alpha remains NO-GO. New in-process Workspace model and separate
+policy oracle execute eight fixed/faulty pairs; 16 runs, 15 unique HAR,
+50 exchanges. Seven visible-contrast positive targets and seven
+negative counterparts; hidden-function policy pair identical bytes
+and passive output. Oracle verifies actual delivered values/state;
+not external or independently sourced. Frozen manifest SHA256
+ca1398daa8d8504a9239169d8a14725e06192a287fd7c7967bba93ee1e6a7223.
+Native 1/7 positive targets, 0/7 negative; H1/H2 exact questions 2/7,
+0/7 negative; prior+questions 3/7,1/7; H6 groups 5/7,3/7.
+All-marked workloads 1/50,4/50,16/50,22/50 respectively, including
+background evidence and duplicate hidden pair. No actual detection
+recall claim. All reports incomplete, zero findings, no dispatch.
+12 new tests, 3486 passed, 1 Tk skip, 0 failed (59.18s); Ruff,
+40-file format, compileall, pip check, diff check passed; V1-V9
+hashes unchanged. No Codex, real traffic, external audit, publication
+or detector change. Next implement cross-response semantic evidence
+discovery (identity/tenant assertion contrasts first), then capability
+and business invariant reasoning; evaluate on V9 plus new controls.
+Do not add another benchmark-only stage before improving the engine.
+See docs/reports/DISCOVERY_EXECUTABLE_MODEL_V9_EVALUATION.md.
+
+
+## 2026-12-11 - H7 cross-response identity assertion contrasts accepted locally
+
+New response_identity_contrasts.py: same-origin visible request context,
+strict scoped GET/200 JSON and exporter order; typed principal-like
+user/tenant/role vs target owner/tenant assertion differences. Conflicting
+or malformed assessed anchors abstain, scope gaps suppress contrasts,
+explicit app failures excluded. No authenticated subject or policy proof.
+H7 review/inventory schema retains metadata-only questions; Policy Review
+and Cross-evidence integrated with exact source pair, no new native pass.
+Existing H1/H2 and verification rules unchanged. No H5 persistence migration.
+V9 unchanged, separate evaluator: exact positive target questions 2/7 ->
+3/7, fixed targets marked 0/7 unchanged, question-bearing exchanges 4/50
+-> 5/50, background 2/34 unchanged. Two added contrast source pairs, one
+new tenant target, one object already marked. +14.29 percentage points,
+not verified vulnerability recall; V9 seen and author-created. Hidden
+policy pair unchanged. 34 new tests; 67 focused passed (12.17s), 94%
+new module coverage; full 3520 passed, 1 Tk tcl_findLibrary skip, 0 failed
+(55.43s). Ruff, 43-file format, compileall, pip check, diff check passed;
+V1-V9 hashes unchanged. No Codex, active requests, real HAR, external
+audit, manual visual review, dependencies or publication. Alpha NO-GO.
+Next capability/permission reasoning with explicit observable contracts,
+then business invariant discovery. See docs/reports/RESPONSE_IDENTITY_CONTRASTS_H7_ACCEPTANCE.md.
+
+
+## 2026-12-11 - H8 capability/permission assertion contrasts accepted locally
+
+New capability_contrasts.py: explicit false can_<operation> vs same-token
+operation/enabled=true assertion; property map + exact typed resource
+binding and nonempty denied properties. No endpoint/role-name guesses.
+Malformed/conflicting contracts abstain. H7/H8 share bounded transient
+response frames; source/time/scope/semantic gates, no raw values retained.
+H8 local report schemas, Policy Review and Cross-evidence exact pairs.
+Existing H7 and verification rules unchanged; no persistence migration.
+V9 unchanged, separate H8 evaluator: exact positive questions 3/7 ->
+4/7 (original 2/7), fixed target 0/7 unchanged, question-bearing exchanges
+5/50 -> 6/50, background 2/34 unchanged, one added function source pair.
+BOPLA explicit-map fixtures pass but original V9 BOPLA remains missed;
+workflow/billing still uncovered. No execution/authorization proof or
+real-world recall claim. V9 seen and authored. 51 new tests, 106 focused
+passed (15.03s), 165/167 lines (99%). Full 3571 passed, 1 Tk init.tcl skip,
+0 failed (57.06s); Ruff, 46-file format, compileall, pip check, diff check
+passed; V1-V9 hashes unchanged. No Codex, active testing, actual HAR,
+manual visual review, external audit, new deps or publication. Alpha NO-GO.
+Next business invariant discovery and evidence-bounded workflow/billing
+questions. See docs/reports/CAPABILITY_CONTRASTS_H8_ACCEPTANCE.md.
+
+
+## 2026-12-11 - H9 business invariant discovery accepted locally
+
+New business_invariant_review.py: exact adjacent GET/POST/GET/POST/GET
+windows with identical exported mutation bytes/context and repeated
+amount/entry increments; GET/PATCH-or-PUT/GET with explicitly advertised
+allowed_next_states contradicted by requested/observed change. Reuse
+H7/H8 frames and C1 target/time metadata, scope/order/context/application
+signal gates. No policy, execution, causality or idempotency proof.
+Metadata-only H9 report and exact Cross-evidence groups; verification
+workspace still limited to one/two positions, no direct full-window proof.
+H9 local schemas, no persistence migration. V9 separate evaluator:
+exact positive questions 4/7 -> 5/7 (original 2/7), fixed target 0/7
+unchanged, question-bearing exchanges 6/50 -> 7/50, background 2/34
+unchanged. One new billing target and five-position evidence window.
+Original V9 workflow/BOPLA still unmarked, separate explicit-contract
+fixtures pass. Seen authored V9 not actual detection recall. 34 new tests
+passed (8.50s), 165/175 lines (94%); initial compatibility 100 passed.
+Full 3606 passed, 0 failed/skipped (66.93s); Ruff, 49-file format,
+compileall, pip check, diff check passed; V1-V9 hashes unchanged.
+No Codex, real HAR, active tests, audit, dependencies or publication.
+Alpha NO-GO. Next evidence-aware ranking and full-window review;
+independent diverse validation before public efficacy claims.
+See docs/reports/BUSINESS_INVARIANT_REVIEW_H9_ACCEPTANCE.md.
+
+
+## 2026-12-11 - H10 hypothesis review scheduling accepted locally
+
+New hypothesis_review_order.py schedules exact existing groups: specific
+multi-source questions, singleton questions, repeated-only topics,
+native review, inventory. Topic = exact occurrence/kind, not unique
+vulnerability. No signal-count, premise-count, confidence or risk scores;
+all groups preserved, no new detector/native pass/schema. GUI displays
+priority and exact chronological source windows/target, not truncated.
+Full-window verification remains unsupported. Frozen V9 first group
+per HAR: exact positive questions 3/7 -> 5/7; 10 groups both; unique
+source exchanges summed 12 -> 17; fixed target questions 0/7 unchanged.
+Budgets 2/4/8 equal coverage and workload; full exact coverage still
+5/7. No measured analyst time or real-world detection gain. 6 new tests;
+45 focused passed (11.02s), 59/60 lines (98%). Full 3611 passed, 1 Tk
+init.tcl skip, 0 failed (59.38s); Ruff, 52-file format, compileall,
+pip check, diff check passed; V1-V9 hashes unchanged. No Codex, actual
+HAR, active testing, external audit, new deps or publication. Commander
+reported 80% monthly usage. Alpha NO-GO. Next fresh diverse validation,
+prefer independent labels, before release reconsideration. See
+ docs/reports/HYPOTHESIS_REVIEW_ORDER_H10_ACCEPTANCE.md.
+
+
+## 2026-12-11 - V10 fresh diversity diagnostic evaluated; Alpha NO-GO
+
+Frozen V10 SHA256 65e98924ff6cd41c97f472a4b43e285bfc804738ebf96e667128d9eac2f807a0.
+24 authored runs, 20 distinct HARs, 64 exchange instances. Eight visible
+contrast pairs: H1/H2 exact questions 0/8, +H7 1/8, +H8 3/8, +H9 4/8;
+legitimate counterparts 0/8. Four identical-byte policy pairs: final
+4/4 positive and 4/4 legitimate targets marked, same output. All 24
+imports complete, 22 analytical reports incomplete, zero findings.
+Misses nested ownership/capability/property and interleaved repeats.
+H10 first group visible exact 3/8 -> 4/8, 7 groups both, 11 -> 12 source
+exchanges; hidden positive AND legitimate 2/4 -> 4/4, 12 -> 22 exchanges.
+No measured time savings or actual recall/precision. Authored, not blind,
+external or representative; no detector changes. 3 new tests passed
+(1.47s), full 3614 passed, 1 Tk skip, 0 failed (65.84s); Ruff, 54-file
+format, compileall, pip check, diff check passed, V1-V10 hashes unchanged.
+No Codex, live requests, actual HAR, audit, dependencies or publication.
+Next bounded structural semantic evidence representation with typed
+schema/namespace binding, then noninterfering event correlation;
+no fixture-specific tuning. Independent labelled validation remains
+release blocker. See docs/reports/DISCOVERY_DIVERSITY_V10_EVALUATION.md.
+
+
+## 2026-12-11 - H11 bounded semantic object projection accepted locally
+
+Shared structural projection for explicit data/result/payload object
+chains; exact ordinal paths, application flags at each level, no arrays,
+ambiguous joins or aliases. H7/H8 projected records; H9 raw unchanged.
+Explicit boolean permissions map and exact operation token relation,
+optional role without inference. H11 paths and schemas, source binding,
+legacy root IDs preserved. V10 exact 4/8 -> 5/8, legitimate 0/8 unchanged;
+hidden 4/4 positives and 4/4 legitimate unchanged. V9 exact 5/7 preserved.
+Seen diagnostic, not actual recall. Remaining misses nested owner aliases,
+resource/property associations and interleaved repeats. 29 new tests
+passed, 98% structural coverage, prior focused 128 passed. Full 3642
+passed, 2 Tcl/Tk skips, 0 failed (68.92s); Ruff, 56-file format, compileall,
+pip check, diff check passed, V1-V10 hashes unchanged. AGENTS.md tightened
+Codex boundary: only designated algorithm code, no traversal or commands,
+tests/checks/integration by ChatGPT. No Codex, network, audit, deps or
+publication. Alpha NO-GO. Next H12 noninterfering event correlation;
+see docs/reports/SEMANTIC_OBJECT_PROJECTION_H11_ACCEPTANCE.md.
+
+
+## 2026-12-11 - H12 interleaved business-event correlation accepted locally
+
+Extend H9 exact 3/5-member candidate scan with up to 8 retained distinct
+URL GET/200 context observations, strict global order and same visible
+context, application/representation and accepted-scope gates. Never
+assume GET noninterference; explicit unverified influence. Other
+mutations/unknown/failed events and context changes block correlation.
+H12 main/intervening exact IDs and full-span validation, existing H9
+contiguous IDs preserved. Cross-evidence/schedule retain every member;
+GUI labels intervening positions. Full-window verification unsupported.
+V10 unchanged, exact positive 5/8 -> 6/8, legitimate visible 0/8 unchanged,
+hidden 4/4 positives and 4/4 legitimate marked unchanged. First-group
+visible exact 5/8 -> 6/8, 8 groups both, source exchanges 14 -> 19.
+V9 exact 5/7 preserved. Seen diagnostic, not actual recall. 17 new tests,
+51 focused passed (15.45s), 95% module coverage. Full 3660 passed,
+1 Tk skip, 0 failed (68.27s); Ruff, 57-file format, compileall, pip check,
+diff check passed, V1-V10 hashes unchanged. No Codex, real traffic,
+audit, new dependencies or publication. Alpha NO-GO. Next H13 false
+positive reasoning, local evidence vs hidden-policy gaps; independent
+validation outstanding. See docs/reports/INTERLEAVED_BUSINESS_EVENTS_H12_ACCEPTANCE.md.
+
+
+## 2026-12-11 - H13a question-level evidence obligations accepted locally
+
+Recovered H12 already complete; no reimplementation. ChatGPT added
+question_obligations.py, public exports, contract and independent tests.
+Per-question metadata projection of five families with exact accepted
+binding and member/message IDs, including H12 intervening context.
+All original premises/gaps and alternatives retained; mixed local review
+vs independent context vs unknown route. All UNVERIFIED/UNASSESSED;
+no inferred contradiction, suppression, policy, authority or finding.
+No change to default GUI, native detector, scheduling or proof gates.
+12 new tests, 44 focused passed, 73/76 lines (96%). Full 3673 passed,
+0 failed/skipped (65.81s). Ruff, three-file format, compileall, pip check,
+diff check passed. V10 preserved 6/8 exact, 0/8 legitimate visible;
+14 rows, 76 obligations (48 local/mixed, 28 independent), 71 alternatives
+across 24 runs. All four hidden pairs semantically equal after mapping
+independent import IDs to positions; initial exact-ID comparison failed
+as receipt binding differs. V9 evaluator preserved 5/7; V9/V10 freeze
+checks passed. No corpus changes; no separate V1-V8 rehash. No Codex,
+real HAR, external audit, active traffic, new deps or commit/push.
+GitHub independently confirmed 924aab57a237a583261c999a4a7013497aea40aa.
+H13a only, not actual FP reduction. Next H13b explicit proposition-bound
+contradiction reasoning contract, negative/adversarial tests, then
+algorithm if warranted. Alpha NO-GO, independent validation outstanding.
+See docs/specs/FALSE_POSITIVE_REASONING_H13A.md and
+docs/reports/FALSE_POSITIVE_REASONING_H13A_ACCEPTANCE.md.
+
+
+## 2026-12-11 - H13b1 replay-bound response marker propositions accepted locally
+
+ChatGPT added question_response_markers.py, public exports, contract
+and 22 tests. Original HAR replay and accepted whole-request scope;
+one fresh ResearchReview/H13a pass. Unique exact member responses,
+including H12 intervening context; bounded strict JSON root ok/success
+literal boolean polarity. CONDITIONAL_SUPPORT/REFUTATION, mixed
+CONTRADICTORY, or UNKNOWN only for explicitly named marker proposition
+under shared meaning assumption. All premises UNVERIFIED, alternatives
+UNASSESSED; no actual delivery/execution/authorization inference,
+suppression, risk score, new finding, schedule or default GUI change.
+22 new passed, 108 focused (5.90s), 71/73 lines (97%). Full 3695
+passed, 0 failed/skipped (63.72s); Ruff, three-file format, compileall,
+pip check, diff check passed. V10 6/8 exact, 0/8 legitimate visible
+retained; 14 questions, 39 response assessments (8 supported, 31 unknown,
+0 refuted/conflicting). Four hidden pairs semantically equal. V9 5/7
+retained. V9/V10 freeze checks passed; no separate V1-V8 rehash. No
+actual FP reduction measured. No Codex, actual HAR, active traffic,
+external audit, new dependencies or publication. GitHub confirmed
+924aab57a237a583261c999a4a7013497aea40aa. H13b1 only; next H13b2 exact
+question-to-native rule/selection and proposition compatibility contract,
+then independent tests. Unsupported full windows remain unresolved.
+Alpha NO-GO. See docs/specs/QUESTION_RESPONSE_CONTRADICTIONS_H13B1.md
+and docs/reports/QUESTION_RESPONSE_CONTRADICTIONS_H13B1_ACCEPTANCE.md.
+
+
+## 2026-12-11 - H13b2 question-to-native target proposition binding accepted locally
+
+ChatGPT added engines/question_rule_binding.py, exports, contract and
+15 tests. Fresh replay, whole scope, H13a and native catalog; related
+I01/I02/I03/D01 target read propositions only, not semantic equivalence.
+Exact question/target/registry/message binding and all excluded members;
+unsupported tenant/business/nested retained, no truncation or policy
+inference. D01 requires credential-class anchor. Explicit ordinals,
+strict scalar root and H8 field-pair/ID checks; existing native policy
+premise adapter evaluates accepted scenarios after second verified replay.
+Native target-only conclusion; original obligations UNVERIFIED, alternatives
+UNASSESSED. No original case mutation, confirmed finding, suppression,
+dispatch, detector/schedule/default GUI/persistence changes.
+15 new passed, 298 combined focused (7.68s), 120/128 lines (94%).
+Full 3709 passed, 1 skipped (reason not captured), 0 failed (63.98s).
+Ruff, three-file format, compileall, pip check, diff check passed.
+V10 14 questions: 7 related target-only (I01 2/I02 4/I03 1), 7 unsupported,
+6/8 exact, 0/8 legitimate visible, 4 hidden pairs semantically equal,
+zero findings. V9 5/7 retained, 0/7 legitimate. V9/V10 freeze checks
+passed; no V1-V8 separate rehash. No measured FP reduction. No Codex,
+real HAR, active traffic, audit, deps or publication. GitHub confirmed
+924aab57a237a583261c999a4a7013497aea40aa.
+Next H13c frozen V11 conditional reasoning evaluation with explicit
+policy contexts, mismatch/abstention/semantic-scope controls. Alpha NO-GO.
+See docs/specs/QUESTION_RULE_BINDING_H13B2.md and
+docs/reports/QUESTION_RULE_BINDING_H13B2_ACCEPTANCE.md.
+
+
+## 2026-12-11 - H13c V11 diagnostic complete; target NOT MET
+
+ChatGPT froze four synthetic main HAR profiles and 36 conditional
+cases plus 9 controls before execution, policy values separate from
+HAR. Added benchmark runner, spec and 9 independent tests. Initial
+29/36 exact; four mixed missing-context labels reversed in original
+oracle, separate hashed errata preserves original bytes and outcome
+multisets. Corrected 32/36 exact, 33/36 conclusions, 9/9 controls;
+CLI exit 1 verified. 3 support/3 refutation/3 context-dependent/27
+unresolved; 44 scenario rows. Four I03 numeric identity cases remain
+unresolved: guided integer quantity conflicts with Source Coverage
+non-state sequence_number requirement. Direct coverage diagnostic
+unknown/applicability_unknown for resource, allow for protected field.
+All four post-run string-ID controls passed, excluded from frozen score.
+No privacy gate bypass, type coercion, inferred sequence semantics,
+production source change, confirmation or suppression. No actual FPR
+reduction or independent blind holdout. 184 focused (7.22s), full
+3718 passed, 1 skipped (Tk init.tcl unavailable), 0 failed (65.02s).
+Ruff, two-file format, compileall, pip check, diff check passed.
+V9 5/7, V10 6/8 unchanged; V9/V10/V11/errata hash checks passed;
+V1-V8 separate rehash not done. No Codex, actual HAR, active traffic,
+audit, deps or publication. GitHub confirmed
+924aab57a237a583261c999a4a7013497aea40aa.
+Next H13d explicit accepted numeric identity semantic domain contract
+and native coverage visibility, no automatic sequence_number inference.
+Alpha NO-GO. See docs/specs/CONDITIONAL_REASONING_V11_H13C.md and
+docs/reports/CONDITIONAL_REASONING_V11_H13C_EVALUATION.md.
+
+
+## 2026-12-11 - H13d explicit numeric identity semantic domain accepted locally
+
+ChatGPT extended I01/I02/I03/D01 accepted read documents with optional
+resource_numeric_domain unspecified | sequence_number (exact int only).
+Absent/unspecified retains legacy fail-closed quantity mapping. Explicit
+domain bound by accepted context digest; direct native API checks
+document/mapping consistency before CoverageContext, no type coercion,
+privacy gate or core inference change. Typed premise vectors include
+domain; uniform legacy vectors accepted, mixed rejected. Bounded root
+integer ordinal hints and selected locator domain requirement in H13b2,
+no ID inference or raw values, no suppression/confirmation/dispatch.
+30 new tests; 457 focused (9.48s), full 3749 passed, 0 failed/skipped
+(68.70s). Ruff, nine-file format, compileall, pip check, diff check passed.
+Separate pre-implementation V11 numeric extension 13/13 exact, same
+property HAR digest, 1 support/1 refutation/1 context-dependent/10
+unresolved. Original V11 unchanged 32/36 corrected, 33/36 conclusions,
+9/9 controls, NOT MET. V9 5/7, V10 6/8 retained; V9/V10/V11/errata
+and extension hashes verified; no V1-V8 separate rehash. No separate
+coverage measurement, manual GUI, Codex, actual HAR, active traffic,
+external audit, deps or publication. GitHub confirmed
+924aab57a237a583261c999a4a7013497aea40aa.
+Next H13e controlled offline application oracle/evaluation harness,
+separate observed evidence, conditional outcome and fixture truth;
+no independent/real-world FPR claim from authored benchmark.
+Alpha NO-GO. See docs/specs/NUMERIC_IDENTITY_DOMAIN_H13D.md and
+docs/reports/NUMERIC_IDENTITY_DOMAIN_H13D_ACCEPTANCE.md.
+
+
+## 2026-12-11 - H13e controlled in-memory application oracle V12 diagnostic accepted locally
+
+ChatGPT froze 42 worlds before first run; seven families, 21 violations
+and 21 legitimate, 27 unique HAR, 107 exchanges. Actual application
+delivery/state effects checked against separate reference policy;
+42/42 agreement with frozen labels. All capture-only discovery and
+hidden pair comparison before oracle/context. Seven identical hidden
+pairs, seven distinct visible pairs. Self-authored in-memory model
+and shared reference policy evaluator, not independent/real app.
+TP12 FP6 TN15 FN9 candidate units, recall 57.14%, precision 66.67%,
+legitimate marking 28.57%; visible 6/7 recall, 0/14 legitimate;
+hidden 6/7 recall, 6/7 legitimate; limited 0/7 recall.
+Nested owner alias miss; diagnostic canonical anchor+target enables
+question, nested native binding unsupported. No detector tuning.
+Conditional 6 support (3 unique HAR), 0 refutation, 9 unsupported,
+3 unrepresentable context, 24 no candidate. 9/9 contextless unresolved.
+0 unsafe resolved, 0 confirmed findings, 12/18 candidate abstention,
+36/42 non-resolution. No actual FPR reduction or negative accuracy
+claim. Production code unchanged. 30 new tests, 244 focused (11.46s),
+full 3779 passed, 0 failed/skipped (70.00s). Ruff, three-file format,
+compileall, pip check, diff check passed. V9 5/7, V10 6/8, original
+V11 32/36 corrected NOT MET, numeric extension 13/13 unchanged.
+V9/V10/V11/errata/extension/V12 hashes checked, no separate V1-V8
+rehash, code coverage, manual GUI, Codex, actual HAR, external
+audit, deps or publication. GitHub confirmed
+924aab57a237a583261c999a4a7013497aea40aa.
+Next H13f schema-bound identity aliases and missing-evidence coverage
+planning; no global alias equivalence or fabricated evidence/dispatch.
+Alpha NO-GO. See docs/specs/CONTROLLED_APPLICATION_ORACLE_H13E.md and
+docs/reports/CONTROLLED_APPLICATION_ORACLE_H13E_EVALUATION.md.
+
+
+## 2026-12-11 - H13f1 schema identity and H13f2 target evidence coverage accepted locally
+
+ChatGPT added opt-in source-replayed schema-bound identity API:
+digest-accepted exact scope/receipt, three typed member locators,
+explicit namespace and name/path bindings, strict temporal/context/
+application-status gates. No alias inference, value export or
+policy/identity truth; separate CONTRAST_REVIEW_ONLY/NO_CONTRAST/
+UNRESOLVED report. V12 schema extension 16/16 exact, 3 contrast
+(2 violating worlds/1 legitimate), 1 equal, 12 unresolved, four
+unique HAR; identical hidden pair remains indistinguishable.
+Added plan_target_evidence for explicitly selected target/closed goal,
+including no-candidate captures. Exact observed or possible members,
+capture-relative NOT_OBSERVED, UNAVAILABLE, independently required
+context. Preserve H12 intervening membership, cap 8 shown per
+requirement and count all. No request generation or new discovery.
+V12 coverage extension 14/14 exact: 7 limited gaps, 6 linked, 1
+possible context. No automatic single-HAR recall or FPR gain claimed.
+52 new tests; 392 focused (19.76s), 94% statement coverage (321/341);
+full 3830 passed, 1 skipped (Tk init.tcl unavailable), 0 failed
+(74.56s). Ruff, seven-file format, compileall, pip check, diff check
+passed. V12 original metrics unchanged; V9 5/7, V10 6/8, V11 32/36
+corrected NOT MET, numeric extension 13/13. Frozen V9-V12/errata/
+extension hashes and original V12 application/runner hashes verified,
+no separate V1-V8 rehash. No manual GUI, Codex, actual HAR, active
+requests, external audit, deps or publication. GitHub confirmed
+924aab57a237a583261c999a4a7013497aea40aa.
+Next H13g1 explicit accepted policy applicability/exception contract
+for public/delegated read contexts, no native proof/suppression bypass.
+Alpha NO-GO. See docs/specs/SCHEMA_BOUND_IDENTITY_H13F1.md,
+docs/specs/TARGET_EVIDENCE_COVERAGE_H13F2.md and
+docs/reports/SCHEMA_IDENTITY_AND_EVIDENCE_COVERAGE_H13F_ACCEPTANCE.md.
+
+
+## 2026-12-11 - H13g1 explicit read policy exceptions accepted locally
+
+ChatGPT added opt-in review_read_policy_exceptions for related
+I01/I02/I03 root target, source replay, fully matched observed scope,
+exact question/rule revision/descriptor and message/ordinal bindings.
+Separate digest-accepted policy descriptions (max 8, 16KiB each).
+Same-tenant complete owner/single-role base, explicit none/granted/
+unknown exception; exact public or owner-delegated grant bound to
+resource/field/GET/tenant/policy version and declared active validity.
+Invalid/unknown grant never falls back to deny/permit. Conditional
+PERMIT/DENY/CONTEXT_DEPENDENT/UNRESOLVED only declared target policy;
+no delivery/authorization/policy truth, native proof or suppression.
+No D01/nested/shared-tenant/business/role delegation support.
+Frozen V12 policy extension 35/35 expected, 41 contexts, 15/15
+fixture-context matches, 3 permit/3 deny/3 dependent/26 unresolved,
+6 resolved and 0 incorrect, 0 native proofs/findings, 3 unique HAR,
+3 byte-identical hidden pairs. No real FPR or single-HAR recall gain.
+49 new tests, 441 focused (24.10s), 97% statement coverage (226/234);
+full 3880 passed, 0 failed/skipped (76.75s). Initial conflicting
+application-status negative test corrected to require rejection of
+nonexistent binding. Ruff, four-file format, compileall, pip check,
+diff check passed. V12 baseline unchanged, schema extension 16/16,
+coverage 14/14, policy 35/35; V11 32/36 corrected NOT MET,
+numeric extension 13/13, V10 6/8, V9 5/7. V9-V12/errata/extensions
+and original V12 application/runner hashes checked, no separate
+V1-V8 rehash. No manual GUI, Codex, actual HAR, active requests,
+external audit, deps or publication. GitHub confirmed
+924aab57a237a583261c999a4a7013497aea40aa.
+Next H13g2 explicit shared-tenant read policy contract with
+independent membership/sharing grants, no proof/suppression bypass.
+Alpha NO-GO. See docs/specs/READ_POLICY_EXCEPTIONS_H13G1.md and
+docs/reports/READ_POLICY_EXCEPTIONS_H13G1_ACCEPTANCE.md.
+
+
+## 2026-12-11 - H13g2 explicit shared-tenant read policy accepted locally
+
+ChatGPT added review_shared_tenant_policy, opt-in existing canonical
+root response_identity tenant_policy contrast, fresh replay, full
+observed scope, exact both message pairs, context and exporter order.
+Explicit tenant-partition read proposition binds exact URL, tenant
+and selected scalar field, no invented object ID. Independent
+digest-accepted context with active source membership, explicit
+active/absent resource membership and exact active tenant sharing
+grant with declared authority/validity. Unknown/invalid/incomplete
+membership or grant abstains before permit/deny. No nested/numeric
+tenant IDs, wildcard/transitive sharing or native proof bypass.
+Retains original members and unverified obligations/alternatives;
+no policy/membership/delivery/authorization truth, suppression,
+finding or dispatch. Frozen tenant V12 extension 24/24, 26 contexts,
+5/5 fixture context checks; 2 permit/1 deny/1 dependent/20 unresolved,
+two actual fixture contexts resolved, zero incorrect, one separate
+counterfactual membership permit, one unique HAR and hidden pair
+byte-identical. No real FPR or single-HAR recall gain.
+51 new tests, 492 focused (31.55s), 97% statement coverage (193/198).
+Full 3929 passed, 2 skipped (Tk init.tcl unavailable), 0 failed
+(82.12s). Ruff, four-file format, compileall, pip check, diff check
+passed. V12 baseline unchanged, schema extension 16/16, coverage
+14/14, policy 35/35, tenant 24/24; V11 32/36 corrected NOT MET,
+numeric extension 13/13, V10 6/8, V9 5/7. V9-V12/errata/extensions
+and original V12 application/runner hashes checked, no separate
+V1-V8 rehash. No manual GUI, Codex, actual HAR, active requests,
+external audit, deps or publication. GitHub confirmed
+924aab57a237a583261c999a4a7013497aea40aa.
+Next H13g3 bounded accepted business-policy applicability for exact
+transition/repeat windows, no causal or backend-effect proof bypass.
+Alpha NO-GO. See docs/specs/SHARED_TENANT_POLICY_H13G2.md and
+docs/reports/SHARED_TENANT_POLICY_H13G2_ACCEPTANCE.md.
+
+
+## 2026-12-11 - Result-first product alignment after H13g2
+
+User clarified that the goal is reproducible evidence-backed bug
+reports and reduced manual research, not another scanner or a
+list of suspicious parameters. ChatGPT reviewed actual architecture,
+existing native/GUI workflow and PortSwigger audit documentation.
+Preserve existing analysis, scope, provenance, reasoning and proof
+gates; do not duplicate standard scanner checks as a priority.
+V12 rerun unchanged: 42 worlds, TP12 FP6 TN15 FN9 candidates,
+6 native conditional resolutions, 36 non-resolved, seven hidden
+pairs byte-equal. Existing conditional controls 56/56, coverage
+50% including missing context. Self-authored controls, not proof
+of real accuracy. New H13g1/g2 conditional policy comparisons
+are not native findings; GUI assessment notes do not promote them.
+Defer additional H13 expansion, including H13g3, pending concrete
+offline end-to-end integration blocker. Next result-first workflow
+assessment on existing synthetic evidence, preserve explicit
+assessment and scope/replay boundaries, confirmed-only reporting
+separate from unresolved review. No autonomous exploitation or
+target execution implementation; no active external requests
+without separate authorization. No code/tests changed, no full
+regression rerun, no actual HAR, audit, Codex, dependencies or
+publication. Previous H13g2 test result unchanged. Alpha NO-GO.
+GitHub main verified 924aab57a237a583261c999a4a7013497aea40aa.
+See docs/specs/RESULT_FIRST_PRODUCT_ALIGNMENT.md.
+
+
+## 2026-12-11 - Result-first R1 offline controller diagnostic accepted locally
+
+Reviewed G1 incidence graph and current HAR-only import, actual
+verification controller and metadata output. Historical user report
+informed requirements only; no real report data in repository.
+New frozen contract, diagnostic and three tests. Seven existing
+native rules x six reused synthetic variants: 42/42 expected,
+7 conditional support, 7 conditional refutation, 14 unresolved,
+7 scope blocked, 7 tampered source rejected with no export.
+All seven positive cases have eight explicit controller operations;
+11-19 draft missing fields, exact selection and accepted context
+supplied by fixture, import/scope prebound. Not click/time savings.
+83/83 native evidence IDs retained (76 HAR,7 context); local
+descriptors excluded, no raw context export. Zero confirmations,
+no dispatch or source mutation. Synthetic review note not a finding.
+No actual semantic cross-artifact proof or independent accuracy.
+209 focused passed (12.32s), full 3934 passed, 0 failed/skipped
+(97.27s); Ruff, two-file format, compileall, pip check, diff check
+passed. No production engine changes, coverage measurement, fresh
+V1-V12 sweep, manual GUI inspection, Codex, real HAR, external
+requests, audit, dependencies or publication. GitHub main confirmed
+924aab57a237a583261c999a4a7013497aea40aa.
+Next R2 bounded local supplied artifact intake/integrity metadata
+on synthetic code/configuration; no execution or credential use.
+H13g3 deferred; independent validation and practical evidence
+reporting still open. Alpha NO-GO.
+See docs/specs/RESULT_FIRST_E2E_R1.md and
+docs/reports/RESULT_FIRST_E2E_R1_ACCEPTANCE.md.
+
+
+## 2026-12-11 - R2b bounded local file integrity adapter, focused PASS
+
+R2a (25 synthetic tests) retained. R2b adds standalone explicit open
+FileIO regular-file receipt recording, bounded read, offset/EOF and
+before/after metadata checks, fixed errors and R2a privacy summary.
+Default/hard 8 MiB per-call cap. Caller owns selection and authorization;
+no path opening or collection; metadata checks are not authenticity
+or stable-snapshot guarantees. No production integration or inference.
+32 new tests; combined R2a+R2b 57 passed in 0.34s; first 5 test failures
+from global fstat mocking corrected by isolated mocks, no weakened
+assertions. Full Ruff, four-file format, compileall, pip check, tracked
+diff check PASS. No full regression, coverage, Codex, actual research
+data, active requests, dependencies, commit or push. Existing dirty
+worktree retained. Local HEAD 924aab57a237a583261c999a4a7013497aea40aa.
+R2 remains incomplete, Alpha NO-GO. Next: standalone privacy and
+receipt handling review; no automated target assessment integration.
+See docs/specs/LOCAL_ARTIFACT_INPUT_R2B.md and
+docs/reports/LOCAL_ARTIFACT_INPUT_R2B_ACCEPTANCE.md.
+
+
+## 2026-12-11 - R2c standalone artifact receipt privacy review, focused PASS
+
+Reproduced implicit caught OS exception retention despite from None
+(4 new checks passed, 1 failed before fix). Fixed local file adapter
+to raise sanitized error outside catch; ordinary call no longer retains
+caught exception. Public projection closed, declared origin unchanged
+by digest matching. Generic serialization, traceback locals and ambient
+exceptions remain outside privacy guarantee. No independent authenticity.
+Five new synthetic tests; combined R2a/R2b/R2c 62 passed in 0.38s.
+Scoped Ruff, five-file format, compileall and pip check PASS.
+No full regression, coverage, external review, Codex, dependencies,
+actual research data, active requests or production integration.
+Existing dirty worktree preserved; HEAD 924aab57a237a583261c999a4a7013497aea40aa.
+No commit or push. R2 incomplete; Alpha NO-GO. Next: standalone explicit
+safe export and user-facing privacy review. See
+docs/specs/LOCAL_ARTIFACT_PRIVACY_R2C.md and
+docs/reports/LOCAL_ARTIFACT_PRIVACY_R2C_ACCEPTANCE.md.
+
+
+## 2026-12-11 - R2d standalone public metadata export, focused PASS
+
+Added deterministic closed JSON projection with schema_version=1,
+declared_kind and caller_supplied origin. No digest, byte length, path,
+content or arbitrary fields. Exact receipt/kind validation; no automatic
+publication, authenticity claim or production engine integration.
+9 new synthetic tests; combined R2a-R2d 71 passed in 0.42s.
+Scoped Ruff, two-file format, compileall and pip check PASS.
+Tracked diff check PASS (existing CRLF warnings); new source/test/spec
+files checked for trailing whitespace. Full regression and coverage
+not run. No Codex, dependencies, external review, research data,
+target requests, commit or push. Existing dirty worktree preserved.
+HEAD 924aab57a237a583261c999a4a7013497aea40aa.
+Standalone integrity/privacy/export primitive accepted at focused level;
+R2 product integration and Alpha remain open. No discovery effectiveness
+claim. Next: independent evaluation of analyst-supplied evidence and
+privacy-safe reporting. See docs/specs/LOCAL_ARTIFACT_EXPORT_R2D.md and
+docs/reports/LOCAL_ARTIFACT_EXPORT_R2D_ACCEPTANCE.md.
+
+
+## 2026-12-11 - R2 standalone artifact foundation focused final verification
+
+Re-read R2a-R2d implementations and repeated focused checks.
+Added one deterministic synthetic EOF mismatch test; no production
+source changes. Coverage.py 7.17.5 final: 72 passed in 0.66s,
+86 statements and 38 branch outcomes, zero missed or partial,
+100% combined coverage for three R2 modules only.
+Scoped Ruff and seven-file format PASS after new test.
+Scoped compileall and pip check PASS before new test.
+No full regression, external audit, real data, Codex, dependencies,
+active target requests, commit or push. Existing dirty tree retained.
+HEAD 924aab57a237a583261c999a4a7013497aea40aa.
+Standalone integrity/privacy foundation passes focused acceptance.
+Full R2 integration, semantic assessment and Alpha remain unverified.
+Next: privacy-safe reporting for analyst-supplied evidence and
+independent evaluation of report quality. See
+docs/reports/LOCAL_ARTIFACT_FOUNDATION_R2_FINAL.md.
+
+
+## 2026-12-11 - R3 report-input quality diagnostic, focused PASS
+
+Actual R2 file intake and export APIs exercised together on benign
+synthetic inputs. 3/3 distinct bytes/same kind -> same public metadata,
+3/3 equal bytes/different paths -> equal receipts and public metadata,
+3/3 equal bytes/different kinds -> equal digest and different metadata.
+Public export is not identity or dedup key; no independent origin proof.
+Specified eight-point manual report review rubric, not yet evaluated
+on complete reports. Nine new tests; combined R2/R3 81 passed in 0.54s.
+Scoped Ruff, format, compileall, pip check, tracked diff check PASS.
+No full regression, fresh coverage, independent holdout, external audit,
+actual research data, target requests, Codex or dependencies.
+No production code changes, commit or push. Existing dirty tree retained.
+HEAD 924aab57a237a583261c999a4a7013497aea40aa.
+Next: evaluate sanitized manually supplied example reports against
+rubric, including human review of privacy and unsupported claims.
+R2 integration, R3 product reporting and Alpha remain open.
+See docs/specs/REPORT_QUALITY_R3.md and
+docs/reports/REPORT_QUALITY_R3_ACCEPTANCE.md.
+
+
+## R3b manual report review diagnostic; R3c protocol prepared
+
+Local Commander restored for project-scoped reads, Git and PowerShell.
+R3b: four self-authored synthetic reports, 4/4 expected manual
+dispositions, 24/32 criterion passes. Not independent or blinded;
+no product accuracy claim. See docs/specs/REPORT_REVIEW_R3B.md
+and docs/reports/REPORT_REVIEW_R3B_DIAGNOSTIC.md.
+R3c protocol frozen provisionally in docs/specs/REPORT_REVIEW_R3C.md.
+Proposed 12-case pilot, two independent reviewers, explicit UNKNOWN,
+agreement counts and critical-miss gate. No independent corpus or
+second reviewer results yet; empirical acceptance BLOCKED.
+No production code changes, new test run, target requests, Codex,
+Desktop Commander, commit or push in this step. Preserve dirty tree.
+Next: independently authored sanitized report packets and reviewer
+records; avoid repetitive self-authored diagnostics. Alpha NO-GO.
+
+
+## R4a local manual report rating record, focused PASS
+
+Standalone local rating codec implemented; 43 new synthetic tests,
+124 combined R2-R4 tests passed, 100% measured module branch coverage.
+Scoped Ruff/format/compileall, pip check and tracked diff check passed.
+No full regression or product integration. R3c independent pilot blocked.
+See docs/reports/REPORT_REVIEW_RECORD_R4_ACCEPTANCE.md.
+Next: explicit local persistence. Alpha NO-GO.
+
+
+## 2026-12-12 - R4b local manual review file adapter, focused PASS
+
+Added standalone caller-owned regular FileIO save/load adapter in
+src/srf/storage/manual_review_file.py; bounded input, strict R4a schema,
+empty destination, size/offset/metadata consistency checks. No path opening,
+automatic selection, truncation, network, sharing or GUI integration.
+Caller must select authorized local files and own exclusive handle control.
+Failed writes can leave partial content; no atomicity or durable storage claim.
+34 new synthetic tests; combined R2-R4b 158 passed in 1.19s with coverage.
+New adapter: 53 statements, 22 branch outcomes, 100% measured coverage.
+Scoped Ruff/format/compileall and pip check PASS. No full regression,
+Codex, external audit, active requests or new dependencies. Local Commander
+used; Desktop Commander not used. No commit/push. Existing dirty tree retained.
+R3c independent evaluation remains blocked; Alpha NO-GO.
+Next: minimal local-only user workflow and explicit incomplete-save handling.
+See docs/specs/REPORT_REVIEW_FILE_R4B.md and
+docs/reports/REPORT_REVIEW_FILE_R4B_ACCEPTANCE.md.
+
+
+## 2026-12-12 - R4c standalone local manual review UI, focused PASS
+
+Restored note after connection interruption; all four R4c files saved.
+21 new tests, combined 179 passed, UI coverage 96%, real Tk smoke PASS.
+Scoped Ruff/format/compileall and pip check PASS. No full regression,
+visual/native dialog review, main app integration or commit/push.
+See docs/reports/REPORT_REVIEW_WORKFLOW_R4C_ACCEPTANCE.md.
+Next: local GUI integration review. R3c blocked; Alpha NO-GO.
+
+
+## 2026-12-12 - R4d manual review UI integration, focused PASS
+
+Main GUI Manual Report Ratings button opens a single local Toplevel.
+No capture/controller data auto-population. Draft retained on repeated
+open/navigation. Parent close requires discard confirmation for live child.
+Six real Tk lifecycle tests added; combined R2-R4d 185 passed in 2.35s,
+zero failures/skips. Scoped Ruff/format/compileall, pip check and tracked
+diff check PASS. No full regression, visual/native-dialog review or fresh
+coverage. R4c notes restored in all five tracking docs. Local Commander
+used; Desktop Commander/Codex not used. No commit/push; dirty tree retained.
+R3c independent evaluation blocked; Alpha NO-GO.
+Next: manual usability check and isolated component release review.
+See docs/specs/REPORT_REVIEW_UI_R4D.md and
+docs/reports/REPORT_REVIEW_UI_R4D_ACCEPTANCE.md.
+
+
+## 2026-12-12 - R4 final focused component readiness PASS
+
+Added a real Tk widget save/reopen round-trip test with synthetic labels
+and mixed ratings, actual R4 storage, mocked dialogs, no overwrite.
+Combined R2-R4: 186 passed in 3.73s, zero failures/skips. Three R4
+modules combined 98% branch-aware coverage (208 statements, 70 branch
+outcomes); storage modules 100% each, editor 96%. Scoped Ruff/format,
+compileall and pip check PASS. No production changes in this review.
+Manual visual/native dialog usability and full regression remain open.
+No release: main GUI contains unrelated unpublished changes. R3c blocked;
+full SRF Alpha NO-GO. Local Commander used; no Desktop Commander/Codex.
+Next: consolidate reviewed changes and prioritize practical acceptance,
+not further small rating infrastructure stages.
+See docs/reports/REPORT_REVIEW_R4_FINAL.md.
+
+
+## 2026-12-12 - R4 consolidation isolated diagnostic PASS
+
+Local HEAD and remote main 924aab57; remote R2-R3 review ef9b7d71.
+Standalone R4 isolated copy: nine files (three unchanged package init
+files, three source modules and three test files). Python -I, explicit
+temporary src, verified import origins; 98 passed in 0.34s, no skips.
+Initial quoting error corrected before successful run. Same installed
+environment; no clean install, full regression or visual usability claim.
+Six candidate additions pinned by SHA256; exclude modified main app and
+integration tests from standalone release. No production changes or
+remote writes. Tracked diff check PASS. R3c blocked; Alpha NO-GO.
+Next: explicit publication authorization and isolated release review;
+practical user acceptance, not more rating infrastructure.
+See docs/reports/R4_CONSOLIDATION_REVIEW.md.
+
+
+## 2026-12-12 - R4 clean-runtime diagnostic PASS
+
+Fresh temporary venv without pip or system site-packages; six source
+files copied, three module SHA256 pins verified. Python -I -B from a
+separate working directory, no installed distributions. Real Tk creation,
+synthetic mixed rating save/no-overwrite/reset/reopen PASS with mocked
+dialogs. Temporary environment cleanup confirmed. No new test count;
+not a pip/wheel install, full regression or visual usability test.
+No production edits, remote writes, Codex or Desktop Commander.
+R3c blocked; Alpha NO-GO. See docs/reports/R4_CLEAN_RUNTIME_REVIEW.md.
+Next: practical human acceptance and authorized consolidation, not
+further redundant rating micro-stages.
+
+
+## 2026-12-12 - Local README status reconciliation
+
+Updated README to distinguish historical baseline verification (1748)
+from local R2-R4 focused results (186), isolated R4 tests (98),
+and clean runtime smoke. Added local editor launch instructions,
+privacy/storage limitations, links to four existing reports/specs.
+All four links exist; SHA256 verified; tracked diff check PASS.
+No source changes, new test run, publication or full regression.
+R3c independent evaluation and full Alpha remain open.
+Next: practical acceptance and authorized consolidation.
+
+
+## 2026-12-12 - R5 packaging discovery hardening, focused PASS
+
+Synthetic wheel before change included three intended and three unintended
+Python files. Restricted setuptools discovery to regular srf packages,
+disabled implicit package data. After change exact three expected files;
+unrelated regular/namespace packages, nested namespace and undeclared
+synthetic JSON excluded. Base setuptools 80.7.1 used offline; no install.
+Ten new config tests; combined R2-R5 196 passed in 3.24s, no skips.
+Scoped Ruff/format/compileall, pip check, tracked diff check PASS.
+No full wheel/sdist, full regression, upload, commit or push.
+Local Commander used; no Codex/Desktop Commander. R3c blocked; Alpha NO-GO.
+Next: reviewed actual release inventory and authorized consolidation.
+See docs/specs/PACKAGING_PRIVACY_R5.md and
+docs/reports/PACKAGING_READINESS_R5.md.
+
+
+## 2026-12-12 - R5b reviewed component distribution content diagnostic PASS
+
+Ten hash-pinned source files from R2 and R4; separate temporary diagnostic
+package, same build/discovery settings, synthetic README and metadata.
+Wheel 14 files and sdist 18 non-directory files exactly matched allowlists;
+source hashes, wheel RECORD digests/sizes and member uniqueness checked.
+Fresh venv offline wheel install, synthetic integrity/ratings and real Tk
+smoke PASS; pip check and temporary cleanup PASS. First sdist attempt failed
+under -I; corrected using existing base build environment, isolated runtime.
+No full SRF build, new pytest count, production changes, persistent archive,
+publication or commit/push. R3c blocked; Alpha NO-GO.
+See docs/reports/RELEASE_CONTENT_R5B.md. Next: authorized consolidation
+and full product readiness review, not more standalone micro-stages.
+
+
+## 2026-12-12 - R6 local dependency declaration comparison, focused PASS
+
+Added bounded parser of caller-supplied local pip list JSON and deterministic
+comparison of normalized package names and declared version texts. R2 receipt
+binds exact bytes; no claim of installation, authenticity or vulnerability.
+47 new synthetic tests; combined R2-R6 243 passed in 4.63s, zero skips.
+New module coverage 100% (76 statements, 20 branch outcomes). Scoped Ruff,
+format, compileall and pip check PASS. No GUI/CLI or analysis integration,
+full regression, Codex, network target activity, commit/push or new deps.
+Local Commander used; no Desktop Commander. R3c blocked; Alpha NO-GO.
+See docs/specs/DEPENDENCY_SNAPSHOT_R6.md and
+docs/reports/DEPENDENCY_SNAPSHOT_R6_ACCEPTANCE.md.
+Next: practical local input workflow and source consistency review.
+
+
+## 2026-12-12 - Reviewed R3-R6 publication verified
+
+User authorized publication. GitHub review/r2-r3-artifact-privacy advanced
+from ef9b7d7122b527700ee53fd6beb9ea734c873ace to
+51eef9babab0576461dfc7dff0ba5f8ba83ce4b5 without force; verified remote
+main unchanged at 924aab57a237a583261c999a4a7013497aea40aa.
+New tree d09abac22dbc53d723eeba59430d6afdc1a5c926: 25 additions and
+one modification (pyproject.toml), zero removals. All 26 source/document
+SHA256 pins checked locally and exact Git blob hashes verified remotely.
+Published standalone R3b/c protocols, R4a-c rating modules/tests/specs,
+selected historical R4/R5 diagnostics, R5 packaging config/tests/docs,
+and R6 dependency declaration comparison/tests/docs. Review branch now
+two commits ahead of main, 45 changed files in total. No PR or merge.
+Excluded main app integration, integration-dependent tests, README,
+checkpoint documents and unrelated dirty worktree changes. Historical
+243 focused tests not re-run; no full regression or Alpha acceptance.
+R3c empirical evaluation remains blocked. No local commit or checkout.
+Next: practical local input workflow and source consistency review.
+
+
+## 2026-12-12 - R7 local dependency consistency CLI, focused PASS
+
+Standalone CLI compares two explicitly selected local R6 JSON declarations.
+R2 bounded receipt check, second bounded read matched to receipt, counts
+and equality flags by default; exact --details opt-in for local names and
+versions. Fixed errors, no partial stdout. Strict input schema unchanged.
+13 new synthetic tests, including actual subprocess. First run 255 passed
+but Ruff flagged two long lines; corrected and disabled flag abbreviations.
+Final focused R2-R7 256 passed in 5.58s, no failures/skips. CLI coverage
+96%, main guard not measured in subprocess. Scoped Ruff, format, compileall,
+pip check and tracked diff check PASS. No real inventories, external target
+requests, new dependencies, full regression, Codex or Desktop Commander.
+Local Commander used. No commit/push; verified remote review 51eef9b,
+main 924aab57 before development. R3c blocked, full Alpha NO-GO.
+See docs/specs/DEPENDENCY_CONSISTENCY_R7.md and
+docs/reports/DEPENDENCY_CONSISTENCY_R7_ACCEPTANCE.md.
+Next: practical local comparison and remaining core product gap review.
+
+
+## 2026-12-12 - R8 local direct dependency policy review, focused PASS
+
+New functional module and standalone CLI compare explicitly supplied own-project
+pyproject.toml direct dependency constraints against an R6 inventory. Dual R2
+receipts, PEP 440 membership, distinct satisfied/mismatch/not-listed/not-evaluated
+statuses; markers, extras and direct references not evaluated. No security verdict.
+42 new synthetic tests; combined R2-R8 298 passed in 5.97s, zero failures/skips.
+New module coverage 99%; main guard exercised in subprocess but not captured.
+Scoped Ruff/format/compileall, pip check and tracked diff check PASS.
+No full regression, actual inventory review, GUI integration, new dependencies,
+Codex, external target requests, commit/push or Desktop Commander.
+Local Commander used. R3c blocked; Alpha NO-GO. See docs/specs/DEPENDENCY_POLICY_R8.md
+and docs/reports/DEPENDENCY_POLICY_R8_ACCEPTANCE.md.
+Next: consolidate functional workflows and review practical usability.
+
+
+## 2026-12-12 - Reviewed R7-R8 publication verified
+
+User authorized publication. Remote review/r2-r3-artifact-privacy advanced
+from 51eef9babab0576461dfc7dff0ba5f8ba83ce4b5 to
+b567908a6d47cc4dac4137a413f753e1726e5ff2 without force. Main unchanged
+at 924aab57a237a583261c999a4a7013497aea40aa. New tree
+0c4cdae55fc7fb84a09a95b5a7b3e6345ea6261c: eight additions, no modifications
+or removals. All eight local SHA256 pins and remote blob hashes match.
+Review branch three commits ahead of main, 53 changed files total.
+No PR/merge, local commit/checkout, full regression or Alpha acceptance.
+Historical focused 298 tests not re-run for publication. R3c blocked.
+Next: consolidate functional local dependency review workflows.
+
+
+## 2026-12-12 - R9 integrated local dependency change review, focused PASS
+
+New standalone CLI combines R7 snapshot comparison and R8 requirement review
+for two local inventories under one fixed manifest. Counts status transitions,
+preserves duplicate declaration indexes, keeps not_evaluated separate and
+requires exact --details for sensitive local detail. Reuses existing readers.
+11 new synthetic tests; focused R2-R9 309 passed in 6.67s, zero failures/skips.
+New module coverage 96% (subprocess main guard not measured). Scoped Ruff,
+format, compileall, pip check and tracked diff check PASS. R9 local only;
+R7-R8 published before development. No full regression, real inventory,
+GUI integration, new dependency, Codex or Desktop Commander. R3c blocked;
+Alpha NO-GO. See docs/reports/DEPENDENCY_CHANGE_R9_ACCEPTANCE.md.
+Next: review practical core product gaps and evaluate existing workflows;
+avoid further redundant dependency wrapper stages.
+
+## 2026-12-12 - Reviewed R9 publication verified
+
+Remote review/r2-r3-artifact-privacy advanced from b567908a6d47cc4dac4137a413f753e1726e5ff2 to 88f3a49652ca52a44a83479a754717705f1208fd without force. Main unchanged at 924aab57a237a583261c999a4a7013497aea40aa. Tree a9e7ca0ad165e3ce80da122d72d529ad75231fbb: three additions, no modifications/removals, matching SHA256 pins and blob hashes. Review branch four commits ahead, 56 changed files total. No merge or full release. Previous 309 focused tests not rerun for publication.
+
+## 2026-12-12 - R10 local HAR privacy field summary, focused PASS
+
+New bounded local HAR summary counts entries with selected fields, no
+values/URLs/header names/cookies/paths/text/extension keys in output.
+Presence only; unknown fields not assessed, not sanitization or sharing
+approval. 28 new synthetic tests; focused R2-R10 337 passed in 7.24s,
+zero failures/skips. New module coverage 95%; subprocess output/main
+guard not measured in parent. Scoped Ruff/format/compileall/pip check and
+tracked diff check PASS. No real HAR, new deps, GUI integration, full
+regression, independent benchmark or vulnerability detection claim.
+Local Commander used. R9 published; R10 local only. R3c blocked; Alpha NO-GO.
+See docs/reports/HAR_PRIVACY_R10_ACCEPTANCE.md.
+Next: practical defensive evidence handling integration and core gap review.
+
+
+## 2026-12-12 - R9/R10 standalone local material review final scoped acceptance
+
+Added standalone Tk interface integrating R9 comparison and R10 HAR field
+counts. Shared bounded HAR reader, explicit file choice, details opt-in,
+stale output cleared, fixed errors. 8 new widget tests plus 1 reader test.
+Final focused R2-R10+GUI: 345 passed, 1 skipped in 4.56s, exit 0. Old
+manual review Tk display skip; earlier intermittent init.tcl read errors
+recorded, cause unresolved. New fixture uses one Tk root and fresh Toplevel;
+all new tests pass. Prior combined new-module coverage 96%. Scoped Ruff,
+format, compileall, pip check and tracked diff check PASS.
+Published six reviewed additions (R10, GUI, tests and reports) with local
+SHA256 pins and remote blob hashes verified. Review branch advanced
+88f3a49652ca52a44a83479a754717705f1208fd to
+9b2ba768d4196f8f23798d358f7d81fdeaac4705, tree
+188ef6cd430b05a7c9be7a338ef0071084158aac; five commits ahead, 62 changed
+files versus unchanged main 924aab57a237a583261c999a4a7013497aea40aa.
+No main app integration, full regression, manual visual acceptance,
+independent benchmark, real inputs or full Alpha. No PR/merge/local commit.
+R3c blocked; Alpha NO-GO. See docs/reports/LOCAL_REVIEW_R9_R10_FINAL.md.
+Next large item: Advanced Semantic Analysis, scoped defensive local material
+analysis; no additional dependency wrapper or packaging micro-stages.
+
+## 2026-12-12 - ASA-1 local Python source structure, focused PASS
+
+New AST structural summary for explicitly supplied own-project Python bytes,
+R2 receipt, bounded input and post-parse nodes, aggregate counts only. No
+source execution or runtime/security conclusions. 13 new synthetic tests;
+38 passed with R2a in 0.19s, no skips/failures. Initial Ruff E501 corrected;
+final scoped Ruff/format/compileall/pip check/tracked diff check PASS.
+Desktop Commander read/write/edit/command execution confirmed after delays.
+No Local Commander, Codex, actual source assessment, full regression,
+coverage measurement, commit or push. Review SHA 9b2ba768 unchanged.
+See docs/specs/PYTHON_SOURCE_ASA1.md and docs/reports/PYTHON_SOURCE_ASA1_ACCEPTANCE.md.
+Next: explicit local code contract comparison. R3c blocked; Alpha NO-GO.
+## 2026-12-12 - ASA-2 local Python declaration contract review, focused PASS
+
+New explicit JSON contract comparison with direct module-body declarations.
+Strict bounded source/contract inputs; four statuses MATCH, MISMATCH,
+NOT_DECLARED and AMBIGUOUS. Kind, required docstrings and annotations,
+dual R2 receipts; aggregate projection excludes source names and hashes.
+No runtime or security verdict. 32 new synthetic tests; first 70 passed;
+final focused R2-R10+ASA1-2 391 passed in 6.60s, zero failures/skips.
+New module 100% measured branch coverage (120 statements, 44 branch outcomes).
+Scoped Ruff/format/compileall/pip check/tracked diff check PASS.
+Desktop Commander used, 90% monthly usage reported. No Local Commander,
+Codex, full regression, real input review or commit/push. Remote unchanged.
+See docs/specs/PYTHON_CONTRACT_ASA2.md and docs/reports/PYTHON_CONTRACT_ASA2_ACCEPTANCE.md.
+Next: ASA-3 configuration consistency review. R3c blocked; Alpha NO-GO.
+
+## 2026-12-12 - ASA-3 local TOML configuration contract review, focused PASS
+
+Local Commander restored as requested; ASA1-2 checkpoint verified.
+New strict bounded TOML/JSON contract comparison: exact scalar types/values,
+literal key paths, five statuses MATCH, VALUE_MISMATCH, TYPE_MISMATCH,
+NOT_DECLARED, PATH_BLOCKED; dual R2 receipts and ordered index/status pairs.
+No effective runtime configuration or security inference. 47 new synthetic
+tests; initial 117 passed, Ruff E501 corrected. Final focused R2-R10+ASA1-3
+438 passed in 6.09s, zero failures/skips. New module 100% measured coverage
+(93 statements, 36 branch outcomes). Scoped Ruff, format, compileall,
+pip check and tracked diff check PASS. No full regression, real inputs,
+new dependencies, GUI integration, Codex or Desktop Commander.
+No commit/push; remote main 924aab57 and review 9b2ba768 verified unchanged.
+See docs/specs/CONFIG_CONTRACT_ASA3.md and docs/reports/CONFIG_CONTRACT_ASA3_ACCEPTANCE.md.
+Next: ASA-4 evidence provenance for explicit local contract workflows.
+R3c blocked; Alpha NO-GO.
+
+
+## 2026-12-12 - ASA-4/ASA-5 local contract workflow final scoped acceptance
+
+Added trusted local review replay: INPUT_MISMATCH, RESULT_MISMATCH,
+REPRODUCED; no authenticity/authority claim. Unified CLI Python/TOML
+contract review uses R2 checked bounded reads, optional index/status rows,
+no raw data, paths or hashes in result. Replay is in-memory API only.
+19 new synthetic tests; first 169 passed in 1.02s. Final focused
+R2-R10+ASA1-5: 457 passed in 6.74s, zero failures/skips. Workflow 98%
+measured coverage, subprocess main guard not measured in parent.
+All eight ASA source/test files Ruff/Format/Compileall PASS, Pip Check
+and tracked Git Diff Check PASS. Local Commander used. No new dependencies,
+real materials, Codex, Desktop Commander, full regression, main GUI
+integration or independent benchmark. No commit/push; remote main
+924aab57 and review 9b2ba768 verified unchanged. ASA local only.
+See docs/reports/ASA_FINAL_ACCEPTANCE.md. ASA1-5 scoped standalone
+foundation accepted; not general semantic inference or detection engine.
+Next phase boundary: Evidence & Reasoning Integration, NOT STARTED.
+R3c blocked; Alpha NO-GO.
+
+
+## 2026-12-12 - ERI local declaration review packet, focused PASS
+
+Local Commander restored. New two-contract local packet combines ASA2/3
+with four R2 receipts, separate replay statuses, indexed observations and
+qualified declaration dispositions; no inferred cross-source relationship,
+runtime/security verdict or automatic trust elevation. 25 synthetic tests;
+first 123 passed, one Ruff E501 corrected. Final focused R2-R10+ASA+ERI
+482 passed in 6.89s, zero failures/skips. New module 98% measured coverage
+(subprocess main guard not measured). Scoped Ruff, format, compileall,
+pip check and tracked diff check PASS. No real materials, new dependency,
+Codex, Desktop Commander, full regression, independent evaluation,
+main GUI or native evidence-decision engine integration. No commit/push;
+remote main 924aab57 and review 9b2ba768 verified unchanged. ASA/ERI local.
+See docs/reports/ERI_FINAL_ACCEPTANCE.md. Scoped standalone packet accepted;
+broader Evidence & Reasoning Integration remains unverified. Next local
+verification milestone: independent declaration/report quality evaluation.
+R3c blocked; Alpha NO-GO.
+
+
+## 2026-12-12 - ERI diagnostic evaluation, local PASS / independent HOLD
+
+Production modules unchanged. 33 new self-authored diagnostic tests:
+30 cross-product declaration cases plus requirement order, equivalent
+projection/different receipt and syntax/runtime distinction controls.
+33 passed in 0.12s; final focused R2-R10+ASA+ERI 515 passed in 5.51s,
+zero failures/skips. New test Ruff/format/compileall, pip check and tracked
+diff check PASS. Actual ERI JSON sample reviewed manually under R3b:
+C1/C3/C5/C7/C8 PASS, C2/C4/C6 UNKNOWN. HOLD as finished human report;
+machine projection lacks explicit authority/context/sharing decision.
+No independent pilot or new vulnerability detection claim. R3c blocked
+on 12 independently authored reports and two blinded reviewers. No
+full regression, main engine/GUI integration, commit or push.
+See docs/reports/ERI_DIAGNOSTIC_EVALUATION.md. Local Commander used.
+Broader ERI remains open; Alpha NO-GO.
+
+
+## 2026-12-12 - ERI local evidence report final scoped acceptance
+
+New local_review_report.py draft replays both ASA/ERI input pairs;
+withholds observations on replay mismatch. Explicit unverified authority,
+missing context and pending privacy/sharing review. Assessment unresolved,
+report disposition HOLD; no automatic approval. Existing packet CLI adds
+exact --report mode, mutually exclusive with --details; default unchanged.
+Fresh CLI replay is not historical verification. 15 new synthetic tests;
+final focused R2-R10+ASA+ERI 530 passed in 7.62s, zero failures/skips.
+Report coverage 100%, packet 98% (subprocess main guard unmeasured).
+Scoped Ruff/format/compileall/pip check/tracked diff check PASS. Final
+shell hash argument error corrected separately; hashes verified.
+See docs/reports/ERI_REPORT_ACCEPTANCE.md. Standalone ERI local report
+workflow accepted. Next evaluation milestone: Independent Benchmark for
+local declaration/report workflows, NOT STARTED; R3c independently
+authored reports and two blinded reviewers remain unavailable. Broader
+native HAR Evidence & Reasoning Engine and main GUI integration, full
+regression and independent evaluation remain open. No real materials,
+new dependencies, Codex, commit or push. ASA/ERI local only; remote main
+924aab57 and review 9b2ba768 verified unchanged. Alpha NO-GO.
+
+
+## 2026-12-12 - Independent external TOML subset PASS / overall benchmark HOLD
+
+External corpus toml-lang/toml-test v1.4.0, commit 2eba28c79c88ad0d46844f2b716e06382d12ec36.
+Frozen selection 19 TOML files, 9 JSON oracles; all upstream blob IDs verified.
+ASA3 valid accepted 9/9, invalid rejected 10/10, supported scalar matches
+34/34 across eight cases, four excluded oracle nodes, one valid case without
+eligible requirements. ERI report expectations 9/9, invalid rejection 10/10.
+External fixture data/oracles, self-authored selection, translation and
+ERI checks; not a blinded/representative security or report-quality holdout.
+Runner scripts/benchmark_local_toml.py; first bulk fetch exceeded call limit,
+first stdin invocation failed before evaluation, corrected; five groups PASS.
+Runner formatted after measured runs; Ruff/format/compileall/pip check/tracked
+diff check PASS. Production modules unchanged; prior 530 focused tests not
+rerun. See docs/reports/INDEPENDENT_LOCAL_BENCHMARK.md for manifest/hashes.
+Overall Independent Benchmark HOLD: separate pre-labelled discovery/verification
+holdout and R3c 12 independent reports/two blinded reviewers unavailable.
+Product Integration is next scoped development milestone, NOT STARTED; no
+full benchmark/release gate approval. No real materials, new dependencies,
+Codex, commit or push. Remote main 924aab57 and review 9b2ba768 unchanged.
+Alpha NO-GO.
+
+
+## 2026-12-12/13 - Local Product Integration scoped PASS; independent review handoff prepared
+
+Recovered existing uncheckpointed GUI integration: Manual Report Ratings,
+Local Material Review, Local Contract Review, shared read_packet_inputs,
+and eight contract GUI tests. Preserved existing production changes.
+Initial focused 62 passed/1 Tk skip; targeted manual integration rerun
+7 passed; final focused R2-R10+ASA+ERI+GUI 538 passed in 7.73s, zero
+failures/skips. ContractReviewWindow 100% measured coverage (85 statements,
+10 branch outcomes). Scoped Ruff/format/compileall/pip check/tracked diff
+check PASS. See docs/reports/LOCAL_PRODUCT_INTEGRATION_ACCEPTANCE.md.
+Separate author/reviewer 1/reviewer 2/coordinator tasks prepared in
+docs/specs/INDEPENDENT_REVIEW_HANDOFF.md. Actual independent authors,
+reports, ratings and adjudication not received; R3c and representative
+discovery/verification holdout HOLD. Local GUI integration accepted.
+Next development milestone Final Regression & Acceptance, NOT STARTED.
+Nonempty case isolation, main HAR evidence-decision integration, full
+regression, visual checks and clean full install remain unverified.
+No actual research inputs, Codex, new dependencies, commit or push.
+Remote main 924aab57 and review 9b2ba768 unchanged. Alpha NO-GO.
+
+
+## 2026-12-13 - R3c agreement accounting technical PASS; independent evaluation HOLD
+
+No new independent author/reviewer submissions identified in checked project
+records. Added local review_agreement.py and 31 synthetic tests for fixed
+12-case/two-reviewer pilot: frozen label/version binding, duplicate rejection,
+missing pairs, per-criterion and derived disposition agreement, numeric
+thresholds separate from mandatory human validation HOLD. CLI consumes
+explicit selected R4 rating files; no automatic collection/sharing. Initial
+108 passed; final focused R2-R10+ASA+ERI+GUI+R3c 569 passed in 8.01s, zero
+failures/skips. New module 96% measured coverage. Scoped Ruff/format/compileall,
+pip check/tracked diff check PASS. See docs/reports/INDEPENDENT_REVIEW_SCORING_ACCEPTANCE.md.
+R3c author/reviewer handoff and accounting ready; no independent corpus,
+ratings, adjudication or discovery holdout received. Prior external TOML
+subset unchanged; no invented metrics or further accounting infrastructure
+needed. Independent Benchmark remains HOLD; Local Product Integration scoped
+PASS unchanged. Final Regression & Acceptance not started; Alpha NO-GO.
+No real research data, new dependencies, Codex, commit or push. Remote main
+924aab57 and review 9b2ba768 verified unchanged.
+
+
+## 2026-12-13 - External dependency compatibility PASS; independent benchmark HOLD
+
+PyPA packaging 25.0 external test_specifiers literal oracle, verified Git
+blob 3a2f63d59d7cd06ffe83f7e1e9e3472d33a9d964. All 163 cases from that
+method extracted statically, none dropped; no upstream code execution.
+Installed packaging 26.4; R6/R8 84/84 expected matches, 79/79 expected
+mismatches, zero errors; exact receipts verified. Temporary input removed.
+Pip check/tracked diff check PASS. No production changes/new runner; prior
+569 focused tests not rerun. See docs/reports/INDEPENDENT_DEPENDENCY_BENCHMARK.md.
+This measures integration compatibility with the same underlying library,
+not vulnerability detection or independent report quality. No external
+R3c submissions identified in checked records. Historical discovery v1
+is self-authored and older baseline, not a current independent holdout.
+No further parser compatibility or scoring infrastructure resolves these
+missing inputs. Independent Benchmark HOLD; local Product Integration
+scoped PASS; Alpha NO-GO. Remote main 924aab57 and review 9b2ba768 verified
+unchanged. No Codex, actual research data, commit or push.
+
+
+## 2026-12-13 - Final local regression started; split-process PASS, combined Tk stability HOLD
+
+Initial focused 569-test run: 561 passed, 8 setup errors, pytest exit 1
+(tcl_findLibrary invalid command in material GUI module fixture). Isolated
+rerun 8/8 PASS; standalone 12/12 Tk cycles PASS, root cause unresolved.
+New nonempty imported-case isolation test uses real synthetic HAR import,
+Session with research test double, network denial, real local GUI windows
+and mocked dialogs; verifies unchanged imported case/files and no research
+calls. Initial test JSON serialization and dialog mock errors corrected
+in test only. Final split-process focused run: 525 core + 8 contract +
+21 manual + 7 manual integration + 8 material + 1 isolation = 570 PASS,
+zero skips/errors in six processes. No full-project or combined PASS claim.
+Scoped Ruff/format/compileall, pip check and tracked diff check PASS.
+See docs/reports/FINAL_LOCAL_REGRESSION_ACCEPTANCE.md. No production changes,
+new dependencies, Codex, real data, commit/push. Remote main 924aab57 and
+review 9b2ba768 verified unchanged. Independent Benchmark remains separate
+HOLD pending actual independent materials/reviews; no new scores. Final
+Regression & Acceptance remains open: combined Tk stability, full regression,
+visual checks, clean full install and native integration not established.
+Alpha NO-GO.
+
+
+## 2026-12-13 - Local clean-install PASS; explicit Tcl/Tk combined regression PASS
+
+Offline diagnostic wheel from 24 explicitly selected local component files;
+28 exact members, source and RECORD hashes checked. Fresh VENV, packaging
+26.4 seeded from 30 verified installed files (not independent wheel install),
+offline diagnostic wheel install and isolated local API/three GUI smoke PASS.
+Pip check and temporary cleanup PASS. No full SRF build/install.
+Combined 570-test profile: inherited environment 569 PASS/1 FAIL at Tk
+initialization (scrollbar.tcl read error); explicit child-only TCL_LIBRARY
+and TK_LIBRARY 570 PASS in 5.57s; repeat 570 PASS in 5.89s, zero skips.
+All three Tcl/Tk files readable before repeat; root cause unresolved, no
+persistent runtime change. Pip check/tracked diff check PASS.
+See docs/reports/FINAL_LOCAL_CLEAN_INSTALL.md. Local diagnostic acceptance
+PASS under explicit environment; default Tk stability, full regression,
+full install, visual checks and native engine integration remain open.
+Independent Benchmark HOLD pending actual independent corpus/ratings and
+adjudication. No new scores, source changes, dependencies, Codex, real data,
+commit or push. Remote main 924aab57 and review 9b2ba768 verified unchanged.
+Alpha NO-GO.
+
+
+## 2026-12-13 - Full suite diagnostic: 4504 collected; grouped Tk stability HOLD
+
+Whole src/tests/scripts Ruff, format (335 files), compileall, pip check and
+tracked diff check PASS. Formatted two existing HAR import source/test files;
+ASTs unchanged. Full collection 4504 tests / 150 modules. Six disjoint
+25-file groups, explicit Tcl/Tk child paths, Python-level external socket
+guard (not OS sandbox); no blocked events. First results 4496 passed,
+8 setup errors, zero skips; group 2 failed with 916 PASS/8 errors. Sequential
+repeat reproduced 8 contract-review Tk fixture errors (tcl_findLibrary).
+Fresh isolated module 8 PASS; preceding GUI test + module 9 PASS. All
+4504 distinct cases passed at least once; grouped run remains NOT PASS.
+Root cause unresolved, no runtime or fixture change. Full SRF packaging,
+visual inspection and remaining native product gates open. See
+docs/reports/FINAL_FULL_REGRESSION_DIAGNOSTIC.md. Independent Benchmark
+HOLD pending actual independently authored materials/ratings and holdout;
+no new independent metrics. No Codex, real data, new dependencies or
+commit/push. Main 924aab57 and review 9b2ba768 verified unchanged.
+Alpha NO-GO.
+
+
+## 2026-12-13 - Tk diagnostic and navigation layout correction scoped PASS
+
+Standalone Tk 60 direct + 60 Tcl/loadtk cycles PASS; five library files
+readable and unchanged. Local 92-test subset passed with pytest plugin
+autoload both enabled/disabled. Previously failing group 2: 924 PASS in
+23.13s with temporary Tk constructor trace; uninstrumented control never
+accepted after connection loss (confirmed PRE_ACCEPTANCE_REJECTED). Root
+cause unresolved. Geometry probe found Local Contract Review button at
+960x640 compressed to 4px vs 33px requested. Added compact Navigation.TButton
+style only; all 16 nav buttons now fit at 960x640 and 1280x800, last 27/27px.
+Two new geometry tests, contract module 10 PASS; five-module local GUI
+profile 47 PASS in 2.33s, zero failures/skips. Scoped Ruff/format/compileall,
+pip check, tracked diff check PASS. See docs/reports/FINAL_TK_RUNTIME_DIAGNOSTIC.md.
+Prior 4504-test full-suite diagnostic precedes layout correction; no new
+whole-suite PASS, human visual review or full install. Final Regression &
+Acceptance HOLD; Independent Benchmark HOLD (no independent inputs);
+Alpha NO-GO. Remote main 924aab57 and review 9b2ba768 verified unchanged.
+No Codex, new dependencies, real data, commit/push.
+
+
+## 2026-12-13 - Full configured regression 4506 PASS (SYS capture)
+
+After navigation correction, default FD capture group 2: 916 PASS/10 Tk
+setup errors. Same group with explicit Tcl/Tk child paths and --capture=sys:
+926 PASS, no trace wrapper. All six disjoint 25-module groups in SYS mode:
+794 + 926 + 652 + 709 + 510 + 915 = 4506 PASS, zero failures/errors/skips,
+102.75s summed pytest time. Whole src/tests/scripts Ruff, format (335 files),
+compileall, pip check and tracked diff check PASS. No code change this cycle.
+Report write interrupted; reconnect confirmed PRE_ACCEPTANCE_REJECTED,
+report absent and pinned navigation hashes unchanged. Recovered report at
+docs/reports/FINAL_REGRESSION_SYS_CAPTURE.md. Configured whole-suite PASS,
+not default/single-process PASS; Tcl/Tk root cause unresolved. Full product
+install, human visual review, broader native integration remain open.
+Independent Benchmark HOLD, no new independent inputs or metrics.
+Alpha NO-GO. No Codex, dependencies, real data, commit/push.
+
+
+## 2026-12-13 - Package discovery audit PASS; release content approval HOLD
+
+Actual setuptools discovery agrees with source inventory: 9 packages,
+153 Python modules (107 tracked, 46 untracked). No non-Python source
+files or source symlinks in audited package set. Current include policy
+is not an approved release allowlist. External directories: config 1,
+rules 1, extensions 28 files (9 tracked); includes an untracked HAR.
+Metadata only; no capture content read or moved. No MANIFEST.in or
+explicit package-data/data-files mapping, no full archive built. Five
+direct installed dependencies satisfy declared constraints, not clean
+resolution proof. See docs/reports/FINAL_PACKAGE_LAYOUT_AUDIT.md.
+Previous configured regression 4506 PASS preserved, not rerun. Full
+release content review, full product installation and visual acceptance
+remain open. Independent Benchmark HOLD, no new independent metrics.
+Alpha NO-GO. Remote main 924aab57 and review 9b2ba768 verified unchanged.
+No source/test changes, new dependencies, Codex, commit/push.
+
+
+## 2026-12-13 - Local distribution allowlist and exact archive acceptance PASS
+
+Created docs/specs/LOCAL_DISTRIBUTION_ALLOWLIST.json, 24 previously pinned
+source files, all current SHA256 values match FINAL_LOCAL_CLEAN_INSTALL.
+Scope local diagnostic only; full_product_approval/publication_approval
+false. Offline temporary wheel exact 28 members, source and RECORD
+hashes/sizes verified; sdist exact 33 regular files, no duplicate members
+or unexpected payload. Synthetic metadata, no full checkout copy, HAR,
+config/rules/extensions or private data. Temporary cleanup PASS.
+See docs/reports/LOCAL_DISTRIBUTION_ALLOWLIST_ACCEPTANCE.md. Local component
+manifest/archive scope accepted; 129 other discovered modules excluded,
+not defects. No full SRF build/install or product approval. Prior 4506
+configured regression preserved, not rerun. Independent Benchmark HOLD,
+Final Regression & Acceptance overall HOLD, Alpha NO-GO. Remote main
+924aab57 and review 9b2ba768 verified unchanged. No source/test changes,
+new dependencies, Codex, commit/push.
+
+
+## 2026-12-13 - Scoped GitHub publication and standalone contract launch PASS
+
+User authorized source publication. Review branch previous 9b2ba768;
+first new commit dca1c7f542c3eb978a0392f5f09e50a7b20fe251 adds 23 files
+(8 standalone sources, 8 synthetic test modules, 7 documents); R3c spec
+already identical. Prepublication 215 PASS, Ruff PASS, exact remote blobs
+verified. Added standalone main/module guard to ContractReviewWindow:
+previous module invocation silently exited; independent real-Tk subprocess
+regression failed before fix, then six-module GUI profile 48 PASS, zero
+errors/skips. All three local windows fit at 650x600 in mapped-widget
+probe; not human visual review. Scoped Ruff/format/compileall/pip/diff PASS.
+Revalidated 24-file manifest with new source digest, exact 28-entry wheel,
+33-file sdist, fresh VENV seeded packaging from installed RECORD, installed
+entrypoint and cleanup PASS. See LOCAL_CONTRACT_ENTRYPOINT_ACCEPTANCE.md.
+Second commit 82f42799b72c72d980c7849747eb7c4346265eb0: 2 new/2 modified
+files, all remote blobs match. Review branch now 7 ahead/0 behind main,
+87 changed files; main 924aab57 unchanged. No local commit/checkout, merge,
+full product package or private data. Prior full configured regression
+4506 predates latest source/test change; focused acceptance only now.
+Default Tk stability, full product distribution/install, visual acceptance
+and Independent Benchmark HOLD; Alpha NO-GO. No Codex/new dependencies.
+
+
+## 2026-12-13 - Manual contract acceptance and empty main GUI navigation
+
+User screenshot confirms standalone window opened; user-supplied draft
+JSON matched all five requested synthetic outcomes: Python match, TOML
+value_mismatch, review_required, both replay reproduced, HOLD. Assessment
+unresolved; authority unverified and privacy review pending. Current
+entrypoint/allowlist hashes match accepted versions; actual user input
+bytes/running binary not independently inspected. Manual scenario PASS,
+not independent benchmark. See docs/reports/LOCAL_CONTRACT_MANUAL_ACCEPTANCE.md.
+Separate real Tk empty main Application at 960x640: invoked all 13 section
+buttons and 3 local window buttons, no callback exceptions, session None,
+controller not busy, repeated local open reused windows. Profiles displays
+Not implemented; navigation success does not establish feature readiness.
+No HAR import, analysis, target activity or new source/test changes.
+No full visual/functional main GUI acceptance. Prior configured full
+regression 4506 predates standalone entrypoint change; focused 48 PASS
+remains latest GUI regression. Remote main 924aab57 and review 82f42799
+verified unchanged. Full product installation, Profiles functionality,
+default Tk stability and Independent Benchmark remain open. Alpha NO-GO.
+No Codex, dependencies, commit/push or private material stored in Git.
+
+
+## 2026-12-13 - Display Profiles scoped implementation PASS
+
+Profiles placeholder replaced with session-only display preferences:
+Standard 1280x800 / Compact 960x640, explicit Apply, selected preset
+retained across section navigation. No research-profile authoring,
+persistence, scope changes, analysis or network actions. New
+src/srf/gui/profile_preferences.py, narrow app.py integration, three
+real Tk tests. Initial test failure (Tk index object compared to string)
+corrected using ttk.instate; final seven-module GUI profile 51 PASS,
+3.89s, zero errors/skips. Ruff/format/compileall/pip/diff PASS.
+See docs/reports/DISPLAY_PROFILES_ACCEPTANCE.md. Full research Profiles
+editor remains unimplemented; display scope only accepted. Existing
+24-file diagnostic allowlist unchanged. Prior configured full regression
+4506 predates latest edits; no new whole-suite PASS. Full product
+installation, visual acceptance, default Tk stability and Independent
+Benchmark remain open; Alpha NO-GO. Remote main 924aab57 and review
+82f42799 verified unchanged. No Codex, dependencies, commit/push.
+
+
+## 2026-12-13 - Consolidated release plan and scoped publication
+
+Created docs/RELEASE_PROGRESS_2026-12-13.md, recording accepted scope,
+historical measurements, outstanding product/independent gates and
+prioritized plan. User authorized publication. Commit
+97329d2f58793468c8a2000e021d481d58075775 adds exactly 12 files:
+standalone display preferences module, TOML compatibility runner, nine
+acceptance/evaluation reports and consolidated plan. Exact Git blobs
+verified. Review branch 8 ahead/0 behind main, 99 changed files;
+main 924aab57 unchanged. Local app.py and tests depending on unpublished
+main application integration were not transferred; no blanket worktree
+publication or merge. No new source implementation or regression run.
+Historical full 4506 and latest GUI 51 results unchanged. Full product
+install, independent evaluation, default Tk stability, research profile
+editor and persistent display preferences remain open. Alpha NO-GO.
+No research captures, credentials, actual reviewer submissions or
+private research materials published. No local commit or checkout.
+
+
+## 2026-12-15 - Persistent Display Profiles scoped acceptance PASS
+
+Local Commander reconnected. Previous two unknown operations confirmed
+PRE_ACCEPTANCE_REJECTED; no duplicate execution. Preserved intervening
+unrelated changes. New display_profile_store.py, profile_preferences.py
+and app.py integration persist only standard/compact in dedicated canonical
+JSON under absolute LOCALAPPDATA/SRF/display.json for normal GUI main().
+Missing file defaults Standard without write; invalid file startup warning;
+explicit Apply uses temporary sibling + fsync + replace, failed save retains
+previous preset. Embedded Application default None session-only. No scope,
+research data or analyzer settings persisted. 14 new tests; initial format
+issue corrected; final eight-module GUI profile 65 PASS, 3.50s, no skips.
+Ruff/format/compileall/pip/diff PASS. Report:
+docs/reports/PERSISTENT_DISPLAY_PROFILES_ACCEPTANCE.md. Full regression
+4506 historical; actual normal launcher restart not manually verified.
+Full research profiles, full installation, Independent Benchmark, visual
+acceptance and default Tk stability open; Alpha NO-GO. Remote main
+924aab57 and review 97329d2f verified unchanged. No Codex, dependencies,
+commit/push, private research or target actions.
+
+
+## 2026-12-15 - Current configured full regression PASS
+
+Recovered via Local Commander v0.3.87 (old Remote registration offline).
+HEAD 924aab57, remote main unchanged; review 97329d2f unchanged,
+GitHub compare 8 ahead/0 behind main. Four persistent display profile
+file hashes matched prior report. Current 154 test modules in seven
+fresh processes, explicit Tcl/Tk child paths, SYS capture:
+4559 passed, 0 failures/errors/skips, all exits 0, 99.42s summed.
+Zero blocked external socket/name-resolution events in the installed
+Python audit hook (not OS isolation). Ruff/format (628 files)/
+compileall/pip check/tracked diff check PASS; existing line-ending
+warnings retained. Report: docs/reports/FULL_REGRESSION_2026-12-15.md.
+No source/test changes, Codex, dependencies, commit/push or target actions.
+4506 remains historical. Default FD-capture Tk stability, manual normal
+launcher/visual acceptance, full product installation and independent
+benchmark remain open; Alpha NO-GO. Next: bounded Research Profiles
+editor contract and configuration/authorization review, no implicit
+scope or active-execution change.
+
+
+## 2026-12-15 - Research Import Profiles scoped acceptance PASS
+
+Local Commander; HEAD 924aab57, remote main unchanged; review 97329d2f
+unchanged, GitHub comparison 8 ahead/0 behind. Implemented bounded
+three-slot Research Import Profiles editor and separate local settings
+store, controller adapter to existing ImportOptions. Standard 32/10000,
+Focused 8/1000, Large capture 64/10000; editable MiB/normalized entry
+limits, explicit Apply for future imports only. No scope/authorization,
+research data, analyzer policies or active execution stored/changed.
+Path hardening and canonical <=512-byte JSON, atomic replacement.
+Contract docs/specs/RESEARCH_IMPORT_PROFILES.md. 35 new tests; combined
+GUI/HAR profile 118 PASS. Full configured regression 4594 PASS across
+155 modules/seven processes, no errors/skips, all exits 0, 98.89s summed.
+Zero blocked external socket/name-resolution events in Python audit
+hook, not OS isolation. Ruff/format (633 files)/compileall/pip/diff PASS;
+existing line-ending warnings retained. Report:
+docs/reports/RESEARCH_IMPORT_PROFILES_ACCEPTANCE.md.
+No Codex/dependencies/commit/push/target actions. Full analyzer policy
+profiles outside this scoped milestone. Next Product Integration:
+functional end-to-end workflow and normal launcher/visual acceptance
+in both display profiles, assess any remaining Alpha profile needs.
+Default Tk stability, full install/distribution, Independent Benchmark
+remain open; Alpha NO-GO.

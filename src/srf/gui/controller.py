@@ -8,11 +8,19 @@ from stat import FILE_ATTRIBUTE_REPARSE_POINT
 from threading import Thread
 
 from srf.analyzers.advanced_pipeline import ResearchAnalysis, analyze_research
-from srf.analyzers.review_queue import ReviewQueue, build_review_queue
+from srf.analyzers.extended_policy_review import ExtendedPolicyReview
+from srf.analyzers.research_review import ResearchReview, build_research_review
+from srf.analyzers.review_queue import ReviewQueue
+from srf.analyzers.scoped_inventory_review import ScopedInventoryReview
 from srf.cli import _is_network_path
 from srf.core.validation import ResearchCase
 from srf.integrations.http.har import import_artifact
-from srf.integrations.http.models import MAX_HAR_MIB, ImportOptions, ImportResult
+from srf.integrations.http.models import (
+    MAX_HAR_MIB,
+    ImportLimits,
+    ImportOptions,
+    ImportResult,
+)
 from srf.knowledge.scope_import import AcceptedScope, accept_import_scope
 from srf.knowledge.scope_models import ScopeManifest
 
@@ -25,6 +33,8 @@ class Session:
     source_path: str | None = None
     scope_manifest: ScopeManifest | None = None
     scope_acceptance: AcceptedScope | None = None
+    policy_review: ExtendedPolicyReview | None = None
+    inventory_review: ScopedInventoryReview | None = None
 
 
 @dataclass(frozen=True)
@@ -53,12 +63,19 @@ def _local_file(raw):
     return path
 
 
-def _run(events, raw, case_id, budget):
+def _run(events, raw, case_id, budget, max_entries=ImportLimits().max_entries):
     try:
-        if not case_id.strip() or not 1 <= int(budget) <= MAX_HAR_MIB:
+        if (
+            not case_id.strip()
+            or not 1 <= int(budget) <= MAX_HAR_MIB
+            or type(max_entries) is not int
+            or not 1 <= max_entries <= ImportLimits().max_entries
+        ):
             raise ValueError
         case = ResearchCase(case=case_id.strip())
-        options = ImportOptions(source="local HAR", max_bytes=int(budget) << 20)
+        options = ImportOptions(
+            source="local HAR", max_bytes=int(budget) << 20, max_entries=max_entries
+        )
         path = _local_file(raw)
         with path.open("rb") as stream:
             imported = import_artifact(case, stream, options)
@@ -79,23 +96,27 @@ def _run_review(events, session, manifest):
         acceptance = accept_import_scope(
             manifest, session.imported, analyst_accepted=True
         )
-        queue = build_review_queue(
+        review = build_research_review(
             session.imported, manifest=manifest, acceptance=acceptance
+        )
+        if (
+            type(review) is not ResearchReview
+            or review.queue.discovery.acceptance != acceptance
+            or review.policy.base.context.acceptance != acceptance
+        ):
+            raise ValueError("invalid_research_review_binding")
+        completed = replace(
+            session,
+            review_queue=review.queue,
+            policy_review=review.policy,
+            inventory_review=review.inventory,
+            scope_manifest=manifest,
+            scope_acceptance=acceptance,
         )
     except Exception:
         events.put(Event("Review failed. Check scope and import.", session))
         return
-    events.put(
-        Event(
-            "Review finished",
-            replace(
-                session,
-                review_queue=queue,
-                scope_manifest=manifest,
-                scope_acceptance=acceptance,
-            ),
-        )
-    )
+    events.put(Event("Review finished", completed))
 
 
 class AnalysisController:
@@ -108,7 +129,7 @@ class AnalysisController:
     def busy(self):
         return self._events is not None
 
-    def start(self, raw, case_id, budget):
+    def start(self, raw, case_id, budget, *, max_entries=ImportLimits().max_entries):
         if self.busy or self._closed:
             return False
         self.session = None
@@ -116,7 +137,9 @@ class AnalysisController:
         self._events = events
         try:
             Thread(
-                target=_run, args=(events, raw, case_id, budget), daemon=True
+                target=_run,
+                args=(events, raw, case_id, budget, max_entries),
+                daemon=True,
             ).start()
         except RuntimeError:
             events.put(Event("Unable to start analysis."))
@@ -134,7 +157,12 @@ class AnalysisController:
             return False
         # A replacement attempt invalidates the previous queue, even on failure.
         self.session = replace(
-            self.session, review_queue=None, scope_manifest=None, scope_acceptance=None
+            self.session,
+            review_queue=None,
+            scope_manifest=None,
+            scope_acceptance=None,
+            policy_review=None,
+            inventory_review=None,
         )
         events = SimpleQueue()
         self._events = events

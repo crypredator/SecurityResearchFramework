@@ -2,12 +2,32 @@ import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, ttk
 
-from srf.integrations.http.models import DEFAULT_HAR_MIB, MAX_HAR_MIB
+from srf.integrations.http.models import MAX_HAR_MIB
 
+from .contract_review_window import ContractReviewWindow
 from .controller import AnalysisController
+from .dependency_review_window import LocalReviewWindow
+from .display_profile_store import (
+    DisplaySettingsError,
+    default_settings_path,
+    load_display_profile,
+    save_display_profile,
+)
+from .manual_review_window import ManualReviewWindow
+from .profile_preferences import DisplayProfile, profiles_view
+from .research_profile_store import (
+    SLOTS,
+    ImportProfile,
+    ResearchProfileError,
+    ResearchProfiles,
+    load_research_profiles,
+    save_research_profiles,
+)
+from .research_profile_view import research_profiles_view
 from .research_views import SECTIONS as RESEARCH_SECTIONS
 from .research_views import research_view
 from .review_workspace import review_workspace
+from .scoped_inventory_view import scoped_inventory_view
 from .verification_workspace import VerificationWorkspace
 from .views import dashboard
 
@@ -22,6 +42,7 @@ SECTIONS = (
     "Workflows",
     "Candidates",
     "Review Queue",
+    "Scoped Inventory",
     "Findings",
     "Profiles",
 )
@@ -34,6 +55,7 @@ def _theme(root):
     root.configure(background=bg)
     style.configure(".", background=bg, foreground=ink, font=("Segoe UI", 10))
     style.configure("TButton", background=surface, padding=(10, 5))
+    style.configure("Navigation.TButton", padding=(10, 2))
     style.map("TButton", background=[("active", "#344859")])
     style.configure("TEntry", fieldbackground=surface, foreground=ink)
     style.configure("TSpinbox", fieldbackground=surface, foreground=ink)
@@ -73,19 +95,54 @@ def _theme(root):
 
 
 class Application:
-    def __init__(self, root):
+    def __init__(
+        self,
+        root,
+        *,
+        settings_path: Path | None = None,
+        research_settings_path: Path | None = None,
+    ):
         self.root = root
         self.controller = AnalysisController()
         self.callback = None
         self.review_job = False
         self.workspace = None
+        self.manual_review = None
+        self.local_material_review = None
+        self.local_contract_review = None
+        self.settings_path = settings_path
+        self.display_profile = DisplayProfile.STANDARD
+        settings_error = False
+        if settings_path is not None:
+            try:
+                self.display_profile = load_display_profile(settings_path)
+            except DisplaySettingsError:
+                settings_error = True
+        if (
+            research_settings_path is not None
+            and research_settings_path == settings_path
+        ):
+            raise ValueError("Display and research settings must be separate.")
+        self.research_settings_path = research_settings_path
+        self.research_profiles = ResearchProfiles()
+        research_settings_error = False
+        if research_settings_path is not None:
+            try:
+                self.research_profiles = load_research_profiles(research_settings_path)
+            except ResearchProfileError:
+                research_settings_error = True
         self.path = ""
         self.filename = tk.StringVar(value="No file selected")
         self.case = tk.StringVar(value="local-import")
-        self.budget = tk.StringVar(value=str(DEFAULT_HAR_MIB))
-        self.status = tk.StringVar(value="Ready")
+        self.budget = tk.StringVar(value=str(self.research_profiles.current.budget_mib))
+        warnings = []
+        if settings_error:
+            warnings.append("Cannot load display settings; using Standard.")
+        if research_settings_error:
+            warnings.append("Cannot load research profiles; using Standard.")
+        self.status = tk.StringVar(value=" ".join(warnings) or "Ready")
         root.title("SRF — Security Research Framework")
-        root.geometry("1280x800")
+        root.geometry(self.display_profile.geometry)
         root.minsize(960, 640)
         _theme(root)
         root.columnconfigure(1, weight=1)
@@ -96,9 +153,30 @@ class Application:
         nav = ttk.Frame(root, padding=8)
         nav.grid(row=1, column=0, sticky="ns")
         for name in SECTIONS:
-            ttk.Button(nav, text=name, command=lambda n=name: self.show(n)).pack(
-                fill="x", pady=1
-            )
+            ttk.Button(
+                nav,
+                text=name,
+                style="Navigation.TButton",
+                command=lambda n=name: self.show(n),
+            ).pack(fill="x", pady=1)
+        ttk.Button(
+            nav,
+            text="Manual Report Ratings",
+            style="Navigation.TButton",
+            command=self.open_manual_review,
+        ).pack(fill="x", pady=(8, 1))
+        ttk.Button(
+            nav,
+            text="Local Material Review",
+            style="Navigation.TButton",
+            command=self.open_local_material_review,
+        ).pack(fill="x", pady=1)
+        ttk.Button(
+            nav,
+            text="Local Contract Review",
+            style="Navigation.TButton",
+            command=self.open_local_contract_review,
+        ).pack(fill="x", pady=1)
         self.body = ttk.Frame(root, padding=16)
         self.body.grid(row=1, column=1, sticky="nsew")
         bar = ttk.Frame(root, padding=8)
@@ -107,6 +185,46 @@ class Application:
         self.progress = ttk.Progressbar(bar, mode="indeterminate")
         root.protocol("WM_DELETE_WINDOW", self.close)
         self.show("Dashboard")
+
+    def open_manual_review(self):
+        if self.manual_review is not None and self.manual_review.root.winfo_exists():
+            self.manual_review.root.deiconify()
+            self.manual_review.root.lift()
+            return
+        self.manual_review = ManualReviewWindow(tk.Toplevel(self.root))
+
+    def open_local_material_review(self):
+        window = self.local_material_review
+        if window is not None and window.root.winfo_exists():
+            window.root.deiconify()
+            window.root.lift()
+            return
+        self.local_material_review = LocalReviewWindow(tk.Toplevel(self.root))
+
+    def open_local_contract_review(self):
+        window = self.local_contract_review
+        if window is not None and window.root.winfo_exists():
+            window.root.deiconify()
+            window.root.lift()
+            return
+        self.local_contract_review = ContractReviewWindow(tk.Toplevel(self.root))
+
+    def apply_display_profile(self, profile: DisplayProfile) -> None:
+        if type(profile) is not DisplayProfile:
+            raise ValueError("Unsupported display profile.")
+        if self.settings_path is not None:
+            save_display_profile(self.settings_path, profile)
+        self.root.geometry(profile.geometry)
+        self.display_profile = profile
+
+    def apply_research_profile(self, index: int, profile: ImportProfile) -> None:
+        if self.controller.busy or (self.workspace is not None and self.workspace.busy):
+            raise RuntimeError("Analysis in progress.")
+        updated = self.research_profiles.apply(index, profile)
+        if self.research_settings_path is not None:
+            save_research_profiles(self.research_settings_path, updated)
+        self.research_profiles = updated
+        self.budget.set(str(updated.current.budget_mib))
 
     def show(self, section):
         if self.workspace is not None and self.workspace.busy:
@@ -132,6 +250,13 @@ class Application:
                 self.start_review,
                 self.open_guided,
             )
+        elif section == "Scoped Inventory":
+            scoped_inventory_view(
+                self.body,
+                self.controller.session,
+                self.controller.busy,
+                self.open_guided,
+            )
         elif section == "Findings":
             if self.controller.session is None or self.controller.busy:
                 ttk.Label(
@@ -147,6 +272,20 @@ class Application:
                         acceptance=self.controller.session.scope_acceptance,
                     )
                 self.workspace.pack(fill="both", expand=True)
+        elif section == "Profiles":
+            profiles_view(
+                self.body,
+                self.display_profile,
+                self.apply_display_profile,
+                persistent=self.settings_path is not None,
+            )
+            research_profiles_view(
+                self.body,
+                self.research_profiles,
+                self.apply_research_profile,
+                persistent=self.research_settings_path is not None,
+                busy=self.controller.busy,
+            )
         elif section in RESEARCH_SECTIONS:
             research_view(self.body, self.controller.session, section, self.open_guided)
         else:
@@ -157,8 +296,7 @@ class Application:
             return
         self.show("Findings")
         if self.workspace is not None:
-            self.workspace.positions.set(",".join(map(str, positions)))
-            self.workspace.tabs.select(self.workspace.context_tab)
+            self.workspace.open_positions(positions)
 
     def import_form(self):
         state = "disabled" if self.controller.busy else "normal"
@@ -182,8 +320,16 @@ class Application:
             width=6,
             state=state,
         ).grid(row=2, column=1, sticky="w", padx=12)
+        ttk.Label(
+            form,
+            text=(
+                f"Research profile: {SLOTS[self.research_profiles.selected]} | "
+                f"Normalized entry limit: {self.research_profiles.current.max_entries}"
+            ),
+            wraplength=480,
+        ).grid(row=3, column=0, columnspan=2, sticky="w")
         ttk.Button(form, text="Analyze", command=self.start, state=state).grid(
-            row=3, column=0, sticky="w", pady=10
+            row=4, column=0, sticky="w", pady=10
         )
 
     def choose(self):
@@ -199,7 +345,12 @@ class Application:
     def start(self):
         if self.workspace is not None and self.workspace.busy:
             return
-        if self.controller.start(self.path, self.case.get(), self.budget.get()):
+        if self.controller.start(
+            self.path,
+            self.case.get(),
+            self.budget.get(),
+            max_entries=self.research_profiles.current.max_entries,
+        ):
             if self.workspace is not None:
                 self.workspace.close()
                 self.workspace.destroy()
@@ -249,6 +400,12 @@ class Application:
             self.show("Import HAR")
 
     def close(self):
+        if (
+            self.manual_review is not None
+            and self.manual_review.root.winfo_exists()
+            and not self.manual_review.confirm_discard()
+        ):
+            return
         if self.workspace is not None:
             self.workspace.close()
         self.controller.close()
@@ -260,5 +417,10 @@ class Application:
 
 def main():
     root = tk.Tk()
-    Application(root)
+    path = default_settings_path()
+    Application(
+        root,
+        settings_path=path,
+        research_settings_path=path.with_name("research-import.json") if path else None,
+    )
     root.mainloop()

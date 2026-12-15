@@ -53,9 +53,15 @@ class _ReadBinding(DomainModel):
     policy_version: Label
     resource_field: Label
     resource_id: Label | int
+    resource_numeric_domain: Literal["unspecified", "sequence_number"] = "unspecified"
 
     @model_validator(mode="after")
     def check_known_context(self):
+        if (
+            self.resource_numeric_domain == "sequence_number"
+            and type(self.resource_id) is not int
+        ):
+            raise ValueError("invalid_resource_numeric_domain")
         if not all(
             _known_label(value)
             for value in (

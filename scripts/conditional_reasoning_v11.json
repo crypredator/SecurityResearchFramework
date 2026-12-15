@@ -1,0 +1,671 @@
+{
+  "schema": "srf-conditional-reasoning-v11",
+  "host": "lab-v11.invalid",
+  "profiles": {
+    "owner": {
+      "family": "identity_policy",
+      "kind": "object_policy",
+      "rule": "I01.owner-only-read.v1",
+      "target": 0,
+      "ordinals": [
+        0,
+        1
+      ],
+      "entries": [
+        {
+          "path": "/tenants/8/invoices/41",
+          "body": {
+            "id": "41",
+            "status": "settled"
+          }
+        }
+      ],
+      "policy": {
+        "schema_version": "owner-only-read.v1",
+        "policy": "owner_only_read",
+        "owner": "account-alpha",
+        "protected_field": "status",
+        "protected_value": "settled",
+        "resource_id": "41"
+      }
+    },
+    "operation": {
+      "family": "capability",
+      "kind": "function_policy",
+      "rule": "I02.privileged-read.v1",
+      "target": 1,
+      "ordinals": [
+        0,
+        2
+      ],
+      "entries": [
+        {
+          "path": "/session/capabilities",
+          "body": {
+            "role": "viewer",
+            "can_export": false,
+            "can_list": true
+          }
+        },
+        {
+          "path": "/reports/73/export",
+          "body": {
+            "id": "73",
+            "operation": "export",
+            "enabled": true
+          }
+        }
+      ],
+      "policy": {
+        "schema_version": "role-restricted-read.v1",
+        "policy": "role_only_operation_read",
+        "operation_policy": "allowed_role_only",
+        "effective_role": "viewer",
+        "allowed_role": "manager",
+        "denied_role": "viewer",
+        "authenticated": true,
+        "single_effective_role": true,
+        "protected_field": "enabled",
+        "protected_value": true,
+        "resource_id": "73"
+      }
+    },
+    "property": {
+      "family": "capability",
+      "kind": "property_policy",
+      "rule": "I03.protected-field-read.v1",
+      "target": 1,
+      "ordinals": [
+        1,
+        3
+      ],
+      "entries": [
+        {
+          "path": "/session/visibility",
+          "body": {
+            "resource_type": "invoice",
+            "resource_id": 91,
+            "property_permissions": {
+              "private_note": false,
+              "title": true
+            }
+          }
+        },
+        {
+          "path": "/invoices/91",
+          "body": {
+            "resource_type": "invoice",
+            "id": 91,
+            "title": "summary",
+            "private_note": "synthetic-note-v11"
+          }
+        }
+      ],
+      "policy": {
+        "schema_version": "role-restricted-read.v1",
+        "policy": "role_only_field_read",
+        "operation_policy": "both_declared_roles",
+        "effective_role": "viewer",
+        "allowed_role": "manager",
+        "denied_role": "viewer",
+        "authenticated": true,
+        "single_effective_role": true,
+        "protected_field": "private_note",
+        "protected_value": "synthetic-note-v11",
+        "resource_id": 91
+      }
+    },
+    "credential": {
+      "family": "delivery",
+      "kind": "sensitive_policy",
+      "rule": "D01.restricted-credential-read.v1",
+      "target": 0,
+      "ordinals": [
+        0
+      ],
+      "entries": [
+        {
+          "path": "/tenants/8/invoices/41",
+          "body": {
+            "id": "41",
+            "authorization": "Bearer SYNTHETIC_V11_NOT_A_REAL_CREDENTIAL"
+          }
+        }
+      ],
+      "policy": {
+        "schema_version": "restricted-credential-read.v1",
+        "policy": "owner_only_credential_read",
+        "operation_policy": "both_declared_subjects",
+        "owner": "account-alpha",
+        "excluded_subject": "account-beta",
+        "classification": "attested_nonplaceholder_restricted_fixture_credential",
+        "protected_field": "authorization",
+        "resource_id": "41",
+        "detector_version": "1",
+        "ruleset_version": "1"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "owner-support",
+      "profile": "owner",
+      "contexts": [
+        {}
+      ],
+      "expected": "CONDITIONAL_SUPPORT",
+      "outcomes": [
+        "evidence_satisfied"
+      ]
+    },
+    {
+      "id": "owner-refute",
+      "profile": "owner",
+      "contexts": [
+        {
+          "effective_subject": "account-alpha"
+        }
+      ],
+      "expected": "CONDITIONAL_REFUTATION",
+      "outcomes": [
+        "refuted"
+      ]
+    },
+    {
+      "id": "owner-opposed",
+      "profile": "owner",
+      "contexts": [
+        {},
+        {
+          "effective_subject": "account-alpha"
+        }
+      ],
+      "expected": "CONTEXT_DEPENDENT",
+      "outcomes": [
+        "evidence_satisfied",
+        "refuted"
+      ]
+    },
+    {
+      "id": "owner-missing",
+      "profile": "owner",
+      "contexts": [
+        null
+      ],
+      "expected": "UNRESOLVED",
+      "outcomes": [
+        "context_required"
+      ]
+    },
+    {
+      "id": "owner-unaccepted",
+      "profile": "owner",
+      "contexts": [
+        {
+          "_accept": false
+        }
+      ],
+      "expected": "UNRESOLVED",
+      "outcomes": [
+        "context_required"
+      ]
+    },
+    {
+      "id": "owner-wrong-response",
+      "profile": "owner",
+      "contexts": [
+        {
+          "response_id": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "expected": "UNRESOLVED",
+      "outcomes": [
+        "inconclusive"
+      ]
+    },
+    {
+      "id": "owner-wrong-operand",
+      "profile": "owner",
+      "contexts": [
+        {
+          "protected_value": "different-fixture-value"
+        }
+      ],
+      "expected": "UNRESOLVED",
+      "outcomes": [
+        "inconclusive"
+      ]
+    },
+    {
+      "id": "owner-delegation",
+      "profile": "owner",
+      "contexts": [
+        {
+          "delegation": "present"
+        }
+      ],
+      "expected": "UNRESOLVED",
+      "outcomes": [
+        "inconclusive"
+      ]
+    },
+    {
+      "id": "owner-support-and-missing",
+      "profile": "owner",
+      "contexts": [
+        {},
+        null
+      ],
+      "expected": "UNRESOLVED",
+      "outcomes": [
+        "context_required",
+        "evidence_satisfied"
+      ]
+    },
+    {
+      "id": "operation-support",
+      "profile": "operation",
+      "contexts": [
+        {}
+      ],
+      "expected": "CONDITIONAL_SUPPORT",
+      "outcomes": [
+        "evidence_satisfied"
+      ]
+    },
+    {
+      "id": "operation-refute",
+      "profile": "operation",
+      "contexts": [
+        {
+          "effective_role": "manager"
+        }
+      ],
+      "expected": "CONDITIONAL_REFUTATION",
+      "outcomes": [
+        "refuted"
+      ]
+    },
+    {
+      "id": "operation-opposed",
+      "profile": "operation",
+      "contexts": [
+        {},
+        {
+          "effective_role": "manager"
+        }
+      ],
+      "expected": "CONTEXT_DEPENDENT",
+      "outcomes": [
+        "evidence_satisfied",
+        "refuted"
+      ]
+    },
+    {
+      "id": "operation-missing",
+      "profile": "operation",
+      "contexts": [
+        null
+      ],
+      "expected": "UNRESOLVED",
+      "outcomes": [
+        "context_required"
+      ]
+    },
+    {
+      "id": "operation-unaccepted",
+      "profile": "operation",
+      "contexts": [
+        {
+          "_accept": false
+        }
+      ],
+      "expected": "UNRESOLVED",
+      "outcomes": [
+        "context_required"
+      ]
+    },
+    {
+      "id": "operation-wrong-response",
+      "profile": "operation",
+      "contexts": [
+        {
+          "response_id": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "expected": "UNRESOLVED",
+      "outcomes": [
+        "inconclusive"
+      ]
+    },
+    {
+      "id": "operation-wrong-operand",
+      "profile": "operation",
+      "contexts": [
+        {
+          "protected_value": "different-fixture-value"
+        }
+      ],
+      "expected": "UNRESOLVED",
+      "outcomes": [
+        "inconclusive"
+      ]
+    },
+    {
+      "id": "operation-delegation",
+      "profile": "operation",
+      "contexts": [
+        {
+          "delegation": "present"
+        }
+      ],
+      "expected": "UNRESOLVED",
+      "outcomes": [
+        "inconclusive"
+      ]
+    },
+    {
+      "id": "operation-support-and-missing",
+      "profile": "operation",
+      "contexts": [
+        {},
+        null
+      ],
+      "expected": "UNRESOLVED",
+      "outcomes": [
+        "context_required",
+        "evidence_satisfied"
+      ]
+    },
+    {
+      "id": "property-support",
+      "profile": "property",
+      "contexts": [
+        {}
+      ],
+      "expected": "CONDITIONAL_SUPPORT",
+      "outcomes": [
+        "evidence_satisfied"
+      ]
+    },
+    {
+      "id": "property-refute",
+      "profile": "property",
+      "contexts": [
+        {
+          "effective_role": "manager"
+        }
+      ],
+      "expected": "CONDITIONAL_REFUTATION",
+      "outcomes": [
+        "refuted"
+      ]
+    },
+    {
+      "id": "property-opposed",
+      "profile": "property",
+      "contexts": [
+        {},
+        {
+          "effective_role": "manager"
+        }
+      ],
+      "expected": "CONTEXT_DEPENDENT",
+      "outcomes": [
+        "evidence_satisfied",
+        "refuted"
+      ]
+    },
+    {
+      "id": "property-missing",
+      "profile": "property",
+      "contexts": [
+        null
+      ],
+      "expected": "UNRESOLVED",
+      "outcomes": [
+        "context_required"
+      ]
+    },
+    {
+      "id": "property-unaccepted",
+      "profile": "property",
+      "contexts": [
+        {
+          "_accept": false
+        }
+      ],
+      "expected": "UNRESOLVED",
+      "outcomes": [
+        "context_required"
+      ]
+    },
+    {
+      "id": "property-wrong-response",
+      "profile": "property",
+      "contexts": [
+        {
+          "response_id": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "expected": "UNRESOLVED",
+      "outcomes": [
+        "inconclusive"
+      ]
+    },
+    {
+      "id": "property-wrong-operand",
+      "profile": "property",
+      "contexts": [
+        {
+          "protected_value": "different-fixture-value"
+        }
+      ],
+      "expected": "UNRESOLVED",
+      "outcomes": [
+        "inconclusive"
+      ]
+    },
+    {
+      "id": "property-delegation",
+      "profile": "property",
+      "contexts": [
+        {
+          "delegation": "present"
+        }
+      ],
+      "expected": "UNRESOLVED",
+      "outcomes": [
+        "inconclusive"
+      ]
+    },
+    {
+      "id": "property-support-and-missing",
+      "profile": "property",
+      "contexts": [
+        {},
+        null
+      ],
+      "expected": "UNRESOLVED",
+      "outcomes": [
+        "context_required",
+        "evidence_satisfied"
+      ]
+    },
+    {
+      "id": "credential-support",
+      "profile": "credential",
+      "contexts": [
+        {}
+      ],
+      "expected": "CONDITIONAL_SUPPORT",
+      "outcomes": [
+        "evidence_satisfied"
+      ]
+    },
+    {
+      "id": "credential-refute",
+      "profile": "credential",
+      "contexts": [
+        {
+          "effective_subject": "account-alpha"
+        }
+      ],
+      "expected": "CONDITIONAL_REFUTATION",
+      "outcomes": [
+        "refuted"
+      ]
+    },
+    {
+      "id": "credential-opposed",
+      "profile": "credential",
+      "contexts": [
+        {},
+        {
+          "effective_subject": "account-alpha"
+        }
+      ],
+      "expected": "CONTEXT_DEPENDENT",
+      "outcomes": [
+        "evidence_satisfied",
+        "refuted"
+      ]
+    },
+    {
+      "id": "credential-missing",
+      "profile": "credential",
+      "contexts": [
+        null
+      ],
+      "expected": "UNRESOLVED",
+      "outcomes": [
+        "context_required"
+      ]
+    },
+    {
+      "id": "credential-unaccepted",
+      "profile": "credential",
+      "contexts": [
+        {
+          "_accept": false
+        }
+      ],
+      "expected": "UNRESOLVED",
+      "outcomes": [
+        "context_required"
+      ]
+    },
+    {
+      "id": "credential-wrong-response",
+      "profile": "credential",
+      "contexts": [
+        {
+          "response_id": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "expected": "UNRESOLVED",
+      "outcomes": [
+        "inconclusive"
+      ]
+    },
+    {
+      "id": "credential-wrong-operand",
+      "profile": "credential",
+      "contexts": [
+        {
+          "sensitive_evidence_id": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "expected": "UNRESOLVED",
+      "outcomes": [
+        "inconclusive"
+      ]
+    },
+    {
+      "id": "credential-delegation",
+      "profile": "credential",
+      "contexts": [
+        {
+          "delegation": "present"
+        }
+      ],
+      "expected": "UNRESOLVED",
+      "outcomes": [
+        "inconclusive"
+      ]
+    },
+    {
+      "id": "credential-support-and-missing",
+      "profile": "credential",
+      "contexts": [
+        {},
+        null
+      ],
+      "expected": "UNRESOLVED",
+      "outcomes": [
+        "context_required",
+        "evidence_satisfied"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "id": "wrong-question",
+      "profile": "owner",
+      "action": "wrong_question",
+      "expected": "invalid_question_rule_selection"
+    },
+    {
+      "id": "wrong-rule",
+      "profile": "owner",
+      "action": "wrong_rule",
+      "expected": "invalid_question_rule_selection"
+    },
+    {
+      "id": "wrong-locator",
+      "profile": "property",
+      "action": "wrong_locator",
+      "expected": "invalid_question_rule_locators"
+    },
+    {
+      "id": "wrong-raw",
+      "profile": "owner",
+      "action": "wrong_raw",
+      "expected": "source_mismatch"
+    },
+    {
+      "id": "wrong-scope",
+      "profile": "owner",
+      "action": "wrong_scope",
+      "expected": "question_rule_scope_not_fully_matched"
+    },
+    {
+      "id": "tenant",
+      "profile": "owner",
+      "action": "unsupported",
+      "family": "identity_policy",
+      "kind": "tenant_policy",
+      "expected": "no_equivalent_native_property"
+    },
+    {
+      "id": "nested",
+      "profile": "property",
+      "action": "nested",
+      "expected": "nested_target_not_supported"
+    },
+    {
+      "id": "noncredential",
+      "profile": "credential",
+      "action": "noncredential",
+      "expected": "no_credential_class_anchor"
+    },
+    {
+      "id": "business-window",
+      "profile": "owner",
+      "action": "business",
+      "family": "business_invariant",
+      "kind": "business_policy",
+      "expected": "no_equivalent_native_property"
+    }
+  ]
+}

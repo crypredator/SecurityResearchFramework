@@ -174,6 +174,25 @@ def _operands(source, doc, requests, policy, rule):
     if rule != _SECRET:
         expected += (("state_comparison", doc.protected_field, doc.protected_value),)
     _require(doc.resource_field != doc.protected_field, "invalid_config")
+    # Reject independently of the guided adapter, before inspecting any
+    # operands. Caller-supplied coverage mappings cannot attest semantics.
+    resource = tuple(r for r in requests if r.usage == "resource_identity_comparison")
+    _require(len(resource) == 1, "invalid_config")
+    ref = resource[0].mapping_ref
+    _require(0 <= ref < len(policy.mappings), "coverage_missing")
+    mapping = policy.mappings[ref]
+    if (
+        type(doc.resource_id) is int
+        or mapping.operand == "integer"
+        or mapping.numeric_domain == "sequence_number"
+    ):
+        _require(
+            type(doc.resource_id) is int
+            and doc.resource_numeric_domain == "sequence_number"
+            and mapping.operand == "integer"
+            and mapping.numeric_domain == doc.resource_numeric_domain,
+            "coverage_missing",
+        )
     context = CoverageContext(source, requests, policy=policy, limits=limits)
     try:
         batch = context.batch

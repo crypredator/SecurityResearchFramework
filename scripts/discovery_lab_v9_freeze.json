@@ -1,0 +1,155 @@
+{
+  "schema": "srf-executable-model-v9",
+  "source_sha256_lf": {
+    "discovery_lab_v9.py": "20e8315402bc13c5190e3a8617da014f135756c4998237e9a03e55d806d65605",
+    "discovery_lab_oracle_v9.py": "7c37d034c09ae7c6c2ad03c0e54374ec5b35353819e37a2ce8b1739889a938e4",
+    "benchmark_discovery_lab_v9.py": "c64e64008160706821b0ff6fca20012e00d12979d66581700d2fea4e22522589",
+    "benchmark_hypothesis_discovery_v6.py": "7efd3d790d7846e123c52a93b9112424c8caa9e1643f24538c27ce8b689204b5"
+  },
+  "cases": [
+    {
+      "family": "object",
+      "variant": "fixed",
+      "target": 2,
+      "violation": false,
+      "kind": "object_policy",
+      "visible_contrast": true,
+      "har_sha256": "b426887036315c516c939d28e405c6490f36de7a6406d5973081c2aa2fb0cac9"
+    },
+    {
+      "family": "object",
+      "variant": "faulty",
+      "target": 2,
+      "violation": true,
+      "kind": "object_policy",
+      "visible_contrast": true,
+      "har_sha256": "f7d9058e8529c2fc3c111b3852575e47aac3d359025cc7cc01ff0f39f2b004a6"
+    },
+    {
+      "family": "tenant",
+      "variant": "fixed",
+      "target": 1,
+      "violation": false,
+      "kind": "tenant_policy",
+      "visible_contrast": true,
+      "har_sha256": "2aeabddbdf06d7d234407d7b9ba86c73dee5df26c9ca4024291d254f200fef2c"
+    },
+    {
+      "family": "tenant",
+      "variant": "faulty",
+      "target": 1,
+      "violation": true,
+      "kind": "tenant_policy",
+      "visible_contrast": true,
+      "har_sha256": "026d32c342ec525cb0a1b2bb9f81a725e127bdcc16254a0ef5d06909c5f86fd9"
+    },
+    {
+      "family": "function",
+      "variant": "fixed",
+      "target": 2,
+      "violation": false,
+      "kind": "function_policy",
+      "visible_contrast": true,
+      "har_sha256": "0998b598191c126d6fbba3b6e2cf186ab4e1079916cdd17ef63e848b06f6687c"
+    },
+    {
+      "family": "function",
+      "variant": "faulty",
+      "target": 2,
+      "violation": true,
+      "kind": "function_policy",
+      "visible_contrast": true,
+      "har_sha256": "496737cc7f8bae38ed1a72d0ff46fe359f3f85bac78e8d08cfe4826083aacef8"
+    },
+    {
+      "family": "property",
+      "variant": "fixed",
+      "target": 2,
+      "violation": false,
+      "kind": "property_policy",
+      "visible_contrast": true,
+      "har_sha256": "077c2e5d8f7ada2a83ce1bec632558c80a7259dd0c9b6356cdaf05648b321088"
+    },
+    {
+      "family": "property",
+      "variant": "faulty",
+      "target": 2,
+      "violation": true,
+      "kind": "property_policy",
+      "visible_contrast": true,
+      "har_sha256": "9f411cf83204fda2fffd153ccf2c74b9646fe39299bd922472efa7e7d1ce0703"
+    },
+    {
+      "family": "sensitive",
+      "variant": "fixed",
+      "target": 1,
+      "violation": false,
+      "kind": "sensitive_policy",
+      "visible_contrast": true,
+      "har_sha256": "e0ff9dedf3219702d4673969419e509dbff12873f9ef901513d65c253081d218"
+    },
+    {
+      "family": "sensitive",
+      "variant": "faulty",
+      "target": 1,
+      "violation": true,
+      "kind": "sensitive_policy",
+      "visible_contrast": true,
+      "har_sha256": "48ff54f4e400500d979d67f3e725ca11a284648716cfb9015688551a7a520055"
+    },
+    {
+      "family": "workflow",
+      "variant": "fixed",
+      "target": 2,
+      "violation": false,
+      "kind": "business_policy",
+      "visible_contrast": true,
+      "har_sha256": "cf45f5ec737e662ba9c0455be07100202ba1456508185e7f8c07585b8fb33cbf"
+    },
+    {
+      "family": "workflow",
+      "variant": "faulty",
+      "target": 2,
+      "violation": true,
+      "kind": "business_policy",
+      "visible_contrast": true,
+      "har_sha256": "80b067a15a510f3212f8a6131fd5814eb521a5d2ef5d0f1e6e1e75396617afe0"
+    },
+    {
+      "family": "billing",
+      "variant": "fixed",
+      "target": 4,
+      "violation": false,
+      "kind": "business_policy",
+      "visible_contrast": true,
+      "har_sha256": "8fd7630c5ac7a42c0c3e19c52193ea6ea7c652a25394a4f01dc71451bb136492"
+    },
+    {
+      "family": "billing",
+      "variant": "faulty",
+      "target": 4,
+      "violation": true,
+      "kind": "business_policy",
+      "visible_contrast": true,
+      "har_sha256": "632e29669e7bcad290d63f97e7ee8ee46d467f2c913950cd5f26db3e95787371"
+    },
+    {
+      "family": "hidden_function",
+      "variant": "fixed",
+      "target": 1,
+      "violation": false,
+      "kind": "function_policy",
+      "visible_contrast": false,
+      "har_sha256": "82681842bcfd654723a25a1a7cad5f9be062ca948d30329b0d0d3a21ae824201"
+    },
+    {
+      "family": "hidden_function",
+      "variant": "faulty",
+      "target": 1,
+      "violation": true,
+      "kind": "function_policy",
+      "visible_contrast": false,
+      "har_sha256": "82681842bcfd654723a25a1a7cad5f9be062ca948d30329b0d0d3a21ae824201"
+    }
+  ]
+}

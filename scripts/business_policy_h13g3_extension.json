@@ -1,0 +1,145 @@
+{
+  "schema": "srf-business-policy-h13g3-extension.v1",
+  "purpose": "Frozen synthetic controls for explicitly accepted H12 business-policy applicability.",
+  "frozen_before_implementation": true,
+  "oracle_visibility": "Expected outcomes are test-only and are never passed to the production evaluator.",
+  "cases": [
+    {
+      "id": "transition-allowed",
+      "relation": "transition_outside_advertised_set",
+      "policy_complete": true,
+      "subject_scope": "operation_wide",
+      "resource_scope": "exact_route_operation",
+      "allowed_transitions": [["initial", "complete"]],
+      "expected": "DECLARED_ALLOWED"
+    },
+    {
+      "id": "transition-not-allowed",
+      "relation": "transition_outside_advertised_set",
+      "policy_complete": true,
+      "subject_scope": "operation_wide",
+      "resource_scope": "exact_route_operation",
+      "allowed_transitions": [["initial", "ready"]],
+      "expected": "DECLARED_NOT_ALLOWED"
+    },
+    {
+      "id": "transition-empty-complete-policy",
+      "relation": "transition_outside_advertised_set",
+      "policy_complete": true,
+      "subject_scope": "operation_wide",
+      "resource_scope": "exact_route_operation",
+      "allowed_transitions": [],
+      "expected": "DECLARED_NOT_ALLOWED"
+    },
+    {
+      "id": "transition-incomplete-policy",
+      "relation": "transition_outside_advertised_set",
+      "policy_complete": false,
+      "subject_scope": "operation_wide",
+      "resource_scope": "exact_route_operation",
+      "allowed_transitions": [["initial", "complete"]],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "transition-subject-specific",
+      "relation": "transition_outside_advertised_set",
+      "policy_complete": true,
+      "subject_scope": "per_authenticated_subject",
+      "resource_scope": "exact_route_operation",
+      "allowed_transitions": [["initial", "complete"]],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "transition-resource-specific",
+      "relation": "transition_outside_advertised_set",
+      "policy_complete": true,
+      "subject_scope": "operation_wide",
+      "resource_scope": "exact_resource",
+      "allowed_transitions": [["initial", "complete"]],
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "repeat-two-entitled",
+      "relation": "repeated_equal_request_observed_increment",
+      "policy_complete": true,
+      "subject_scope": "operation_wide",
+      "resource_scope": "exact_route_operation",
+      "max_identical_mutations_per_window": 2,
+      "expected": "DECLARED_ALLOWED"
+    },
+    {
+      "id": "repeat-single-submission-only",
+      "relation": "repeated_equal_request_observed_increment",
+      "policy_complete": true,
+      "subject_scope": "operation_wide",
+      "resource_scope": "exact_route_operation",
+      "max_identical_mutations_per_window": 1,
+      "expected": "DECLARED_NOT_ALLOWED"
+    },
+    {
+      "id": "repeat-incomplete-policy",
+      "relation": "repeated_equal_request_observed_increment",
+      "policy_complete": false,
+      "subject_scope": "operation_wide",
+      "resource_scope": "exact_route_operation",
+      "max_identical_mutations_per_window": 1,
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "repeat-subject-specific",
+      "relation": "repeated_equal_request_observed_increment",
+      "policy_complete": true,
+      "subject_scope": "per_authenticated_subject",
+      "resource_scope": "exact_route_operation",
+      "max_identical_mutations_per_window": 2,
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "repeat-resource-specific",
+      "relation": "repeated_equal_request_observed_increment",
+      "policy_complete": true,
+      "subject_scope": "operation_wide",
+      "resource_scope": "exact_resource",
+      "max_identical_mutations_per_window": 2,
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "interleaved-window-retained",
+      "relation": "transition_outside_advertised_set",
+      "policy_complete": true,
+      "subject_scope": "operation_wide",
+      "resource_scope": "exact_route_operation",
+      "allowed_transitions": [["initial", "complete"]],
+      "intervening_count": 1,
+      "expected": "DECLARED_ALLOWED"
+    },
+    {
+      "id": "max-interleaving-retained",
+      "relation": "transition_outside_advertised_set",
+      "policy_complete": true,
+      "subject_scope": "operation_wide",
+      "resource_scope": "exact_route_operation",
+      "allowed_transitions": [["initial", "complete"]],
+      "intervening_count": 8,
+      "expected": "DECLARED_ALLOWED"
+    },
+    {
+      "id": "opposed-policy-scenarios",
+      "relation": "transition_outside_advertised_set",
+      "scenario_outcomes": ["DECLARED_ALLOWED", "DECLARED_NOT_ALLOWED"],
+      "expected_conclusion": "CONTEXT_DEPENDENT"
+    },
+    {
+      "id": "missing-policy-scenario",
+      "relation": "transition_outside_advertised_set",
+      "scenario_outcomes": ["UNRESOLVED"],
+      "expected_conclusion": "UNRESOLVED"
+    }
+  ],
+  "limitations": [
+    "Synthetic self-authored controls, not an external holdout.",
+    "Expected labels are evaluator-side only.",
+    "No backend mutation, authorization, subject identity, resource identity, causal effect, or policy truth is established.",
+    "H12 interleaving is an ordered sequence window, not a common-clock duration window."
+  ]
+}

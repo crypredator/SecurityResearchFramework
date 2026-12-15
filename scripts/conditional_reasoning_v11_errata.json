@@ -1,0 +1,23 @@
+{
+  "schema": "srf-conditional-reasoning-v11-errata",
+  "corpus_digest": "7f132683faeea198a4176f82c8b8b8faf36d931cae681bd564b49557d84810f8",
+  "reason": "Original support-and-missing labels were listed in reverse context order. Correct only association, not expected outcomes or conclusion.",
+  "outcomes": {
+    "owner-support-and-missing": [
+      "evidence_satisfied",
+      "context_required"
+    ],
+    "operation-support-and-missing": [
+      "evidence_satisfied",
+      "context_required"
+    ],
+    "property-support-and-missing": [
+      "evidence_satisfied",
+      "context_required"
+    ],
+    "credential-support-and-missing": [
+      "evidence_satisfied",
+      "context_required"
+    ]
+  }
+}

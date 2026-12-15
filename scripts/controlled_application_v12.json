@@ -1,0 +1,426 @@
+{
+  "schema": "srf-controlled-application-v12",
+  "host": "controlled-v12.invalid",
+  "cases": [
+    {
+      "id": "owner-faulty",
+      "family": "owner",
+      "access": "restricted",
+      "implementation": "permissive",
+      "projection": "complete",
+      "expected_violation": true,
+      "pair": "owner-visible",
+      "stratum": "visible"
+    },
+    {
+      "id": "owner-enforced",
+      "family": "owner",
+      "access": "restricted",
+      "implementation": "enforced",
+      "projection": "complete",
+      "expected_violation": false,
+      "pair": "owner-visible",
+      "stratum": "visible"
+    },
+    {
+      "id": "owner-hidden-faulty",
+      "family": "owner",
+      "access": "restricted",
+      "implementation": "permissive",
+      "projection": "complete",
+      "expected_violation": true,
+      "pair": "owner-hidden",
+      "stratum": "hidden"
+    },
+    {
+      "id": "owner-hidden-authorized",
+      "family": "owner",
+      "access": "delegated",
+      "implementation": "enforced",
+      "projection": "complete",
+      "expected_violation": false,
+      "pair": "owner-hidden",
+      "stratum": "hidden"
+    },
+    {
+      "id": "owner-authorized",
+      "family": "owner",
+      "access": "authorized",
+      "implementation": "enforced",
+      "projection": "complete",
+      "expected_violation": false,
+      "pair": null,
+      "stratum": "visible"
+    },
+    {
+      "id": "owner-missing-anchor",
+      "family": "owner",
+      "access": "restricted",
+      "implementation": "permissive",
+      "projection": "omit_anchor",
+      "expected_violation": true,
+      "pair": null,
+      "stratum": "limited"
+    },
+    {
+      "id": "nested_owner-faulty",
+      "family": "nested_owner",
+      "access": "restricted",
+      "implementation": "permissive",
+      "projection": "complete",
+      "expected_violation": true,
+      "pair": "nested_owner-visible",
+      "stratum": "visible"
+    },
+    {
+      "id": "nested_owner-enforced",
+      "family": "nested_owner",
+      "access": "restricted",
+      "implementation": "enforced",
+      "projection": "complete",
+      "expected_violation": false,
+      "pair": "nested_owner-visible",
+      "stratum": "visible"
+    },
+    {
+      "id": "nested_owner-hidden-faulty",
+      "family": "nested_owner",
+      "access": "restricted",
+      "implementation": "permissive",
+      "projection": "complete",
+      "expected_violation": true,
+      "pair": "nested_owner-hidden",
+      "stratum": "hidden"
+    },
+    {
+      "id": "nested_owner-hidden-authorized",
+      "family": "nested_owner",
+      "access": "public",
+      "implementation": "enforced",
+      "projection": "complete",
+      "expected_violation": false,
+      "pair": "nested_owner-hidden",
+      "stratum": "hidden"
+    },
+    {
+      "id": "nested_owner-authorized",
+      "family": "nested_owner",
+      "access": "authorized",
+      "implementation": "enforced",
+      "projection": "complete",
+      "expected_violation": false,
+      "pair": null,
+      "stratum": "visible"
+    },
+    {
+      "id": "nested_owner-missing-anchor",
+      "family": "nested_owner",
+      "access": "restricted",
+      "implementation": "permissive",
+      "projection": "omit_anchor",
+      "expected_violation": true,
+      "pair": null,
+      "stratum": "limited"
+    },
+    {
+      "id": "tenant-faulty",
+      "family": "tenant",
+      "access": "restricted",
+      "implementation": "permissive",
+      "projection": "complete",
+      "expected_violation": true,
+      "pair": "tenant-visible",
+      "stratum": "visible"
+    },
+    {
+      "id": "tenant-enforced",
+      "family": "tenant",
+      "access": "restricted",
+      "implementation": "enforced",
+      "projection": "complete",
+      "expected_violation": false,
+      "pair": "tenant-visible",
+      "stratum": "visible"
+    },
+    {
+      "id": "tenant-hidden-faulty",
+      "family": "tenant",
+      "access": "restricted",
+      "implementation": "permissive",
+      "projection": "complete",
+      "expected_violation": true,
+      "pair": "tenant-hidden",
+      "stratum": "hidden"
+    },
+    {
+      "id": "tenant-hidden-authorized",
+      "family": "tenant",
+      "access": "shared",
+      "implementation": "enforced",
+      "projection": "complete",
+      "expected_violation": false,
+      "pair": "tenant-hidden",
+      "stratum": "hidden"
+    },
+    {
+      "id": "tenant-authorized",
+      "family": "tenant",
+      "access": "authorized",
+      "implementation": "enforced",
+      "projection": "complete",
+      "expected_violation": false,
+      "pair": null,
+      "stratum": "visible"
+    },
+    {
+      "id": "tenant-missing-anchor",
+      "family": "tenant",
+      "access": "restricted",
+      "implementation": "permissive",
+      "projection": "omit_anchor",
+      "expected_violation": true,
+      "pair": null,
+      "stratum": "limited"
+    },
+    {
+      "id": "operation-faulty",
+      "family": "operation",
+      "access": "restricted",
+      "implementation": "permissive",
+      "projection": "complete",
+      "expected_violation": true,
+      "pair": "operation-visible",
+      "stratum": "visible"
+    },
+    {
+      "id": "operation-enforced",
+      "family": "operation",
+      "access": "restricted",
+      "implementation": "enforced",
+      "projection": "complete",
+      "expected_violation": false,
+      "pair": "operation-visible",
+      "stratum": "visible"
+    },
+    {
+      "id": "operation-hidden-faulty",
+      "family": "operation",
+      "access": "restricted",
+      "implementation": "permissive",
+      "projection": "complete",
+      "expected_violation": true,
+      "pair": "operation-hidden",
+      "stratum": "hidden"
+    },
+    {
+      "id": "operation-hidden-authorized",
+      "family": "operation",
+      "access": "public",
+      "implementation": "enforced",
+      "projection": "complete",
+      "expected_violation": false,
+      "pair": "operation-hidden",
+      "stratum": "hidden"
+    },
+    {
+      "id": "operation-authorized",
+      "family": "operation",
+      "access": "authorized",
+      "implementation": "enforced",
+      "projection": "complete",
+      "expected_violation": false,
+      "pair": null,
+      "stratum": "visible"
+    },
+    {
+      "id": "operation-missing-anchor",
+      "family": "operation",
+      "access": "restricted",
+      "implementation": "permissive",
+      "projection": "omit_anchor",
+      "expected_violation": true,
+      "pair": null,
+      "stratum": "limited"
+    },
+    {
+      "id": "property-faulty",
+      "family": "property",
+      "access": "restricted",
+      "implementation": "permissive",
+      "projection": "complete",
+      "expected_violation": true,
+      "pair": "property-visible",
+      "stratum": "visible"
+    },
+    {
+      "id": "property-enforced",
+      "family": "property",
+      "access": "restricted",
+      "implementation": "enforced",
+      "projection": "complete",
+      "expected_violation": false,
+      "pair": "property-visible",
+      "stratum": "visible"
+    },
+    {
+      "id": "property-hidden-faulty",
+      "family": "property",
+      "access": "restricted",
+      "implementation": "permissive",
+      "projection": "complete",
+      "expected_violation": true,
+      "pair": "property-hidden",
+      "stratum": "hidden"
+    },
+    {
+      "id": "property-hidden-authorized",
+      "family": "property",
+      "access": "public",
+      "implementation": "enforced",
+      "projection": "complete",
+      "expected_violation": false,
+      "pair": "property-hidden",
+      "stratum": "hidden"
+    },
+    {
+      "id": "property-authorized",
+      "family": "property",
+      "access": "authorized",
+      "implementation": "enforced",
+      "projection": "complete",
+      "expected_violation": false,
+      "pair": null,
+      "stratum": "visible"
+    },
+    {
+      "id": "property-missing-anchor",
+      "family": "property",
+      "access": "restricted",
+      "implementation": "permissive",
+      "projection": "omit_anchor",
+      "expected_violation": true,
+      "pair": null,
+      "stratum": "limited"
+    },
+    {
+      "id": "workflow-faulty",
+      "family": "workflow",
+      "access": "restricted",
+      "implementation": "permissive",
+      "projection": "complete",
+      "expected_violation": true,
+      "pair": "workflow-visible",
+      "stratum": "visible"
+    },
+    {
+      "id": "workflow-enforced",
+      "family": "workflow",
+      "access": "restricted",
+      "implementation": "enforced",
+      "projection": "complete",
+      "expected_violation": false,
+      "pair": "workflow-visible",
+      "stratum": "visible"
+    },
+    {
+      "id": "workflow-hidden-faulty",
+      "family": "workflow",
+      "access": "restricted",
+      "implementation": "permissive",
+      "projection": "complete",
+      "expected_violation": true,
+      "pair": "workflow-hidden",
+      "stratum": "hidden"
+    },
+    {
+      "id": "workflow-hidden-authorized",
+      "family": "workflow",
+      "access": "authorized",
+      "implementation": "enforced",
+      "projection": "complete",
+      "expected_violation": false,
+      "pair": "workflow-hidden",
+      "stratum": "hidden"
+    },
+    {
+      "id": "workflow-ack-no-effect",
+      "family": "workflow",
+      "access": "restricted",
+      "implementation": "ack_only",
+      "projection": "complete",
+      "expected_violation": false,
+      "pair": null,
+      "stratum": "visible"
+    },
+    {
+      "id": "workflow-missing-final",
+      "family": "workflow",
+      "access": "restricted",
+      "implementation": "permissive",
+      "projection": "omit_final",
+      "expected_violation": true,
+      "pair": null,
+      "stratum": "limited"
+    },
+    {
+      "id": "ledger-faulty",
+      "family": "ledger",
+      "access": "restricted",
+      "implementation": "permissive",
+      "projection": "complete",
+      "expected_violation": true,
+      "pair": "ledger-visible",
+      "stratum": "visible"
+    },
+    {
+      "id": "ledger-enforced",
+      "family": "ledger",
+      "access": "restricted",
+      "implementation": "enforced",
+      "projection": "complete",
+      "expected_violation": false,
+      "pair": "ledger-visible",
+      "stratum": "visible"
+    },
+    {
+      "id": "ledger-hidden-faulty",
+      "family": "ledger",
+      "access": "restricted",
+      "implementation": "permissive",
+      "projection": "complete",
+      "expected_violation": true,
+      "pair": "ledger-hidden",
+      "stratum": "hidden"
+    },
+    {
+      "id": "ledger-hidden-authorized",
+      "family": "ledger",
+      "access": "authorized",
+      "implementation": "enforced",
+      "projection": "complete",
+      "expected_violation": false,
+      "pair": "ledger-hidden",
+      "stratum": "hidden"
+    },
+    {
+      "id": "ledger-ack-no-effect",
+      "family": "ledger",
+      "access": "restricted",
+      "implementation": "ack_only",
+      "projection": "complete",
+      "expected_violation": false,
+      "pair": null,
+      "stratum": "visible"
+    },
+    {
+      "id": "ledger-missing-final",
+      "family": "ledger",
+      "access": "restricted",
+      "implementation": "permissive",
+      "projection": "omit_final",
+      "expected_violation": true,
+      "pair": null,
+      "stratum": "limited"
+    }
+  ]
+}

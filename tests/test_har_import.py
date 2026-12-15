@@ -349,9 +349,7 @@ def test_structured_fields_are_stable_across_reimports():
 def test_invalid_structured_fields_do_not_leak_values_to_diagnostics():
     doc = json.loads(RAW)
     request = doc["log"]["entries"][0]["request"]
-    request["postData"]["params"] = [
-        {"name": 7, "value": "PARAM_SECRET_VALUE"}
-    ]
+    request["postData"]["params"] = [{"name": 7, "value": "PARAM_SECRET_VALUE"}]
     request["cookies"] = [{"name": 8, "value": "COOKIE_SECRET_VALUE"}]
     result = run(json.dumps(doc).encode())
     codes = {d.code for d in result.diagnostics}

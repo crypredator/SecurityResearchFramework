@@ -90,12 +90,21 @@ from .evidence_dependency_review import (
     build_evidence_dependency_review,
     prepare_evidence_dependency_context,
 )
+from .extended_policy_review import ExtendedPolicyReview, build_extended_policy_review
 from .http_inventory import (
     HttpInventory,
     InventoryOptions,
     analyze_http_inventory,
 )
+from .hypothesis_feature_context import (
+    HypothesisFeatureContext,
+    HypothesisFeatureError,
+    HypothesisFeatureRow,
+    prepare_hypothesis_features,
+)
 from .hypothesis_models import HypothesisError, HypothesisSeed, HypothesisSelection
+from .hypothesis_question_models import HypothesisQuestionError, QuestionReport
+from .hypothesis_question_review import build_policy_question_review
 from .hypothesis_seed import prepare_hypothesis_seed
 from .idempotency import (
     IdempotencyAnalysis,
@@ -125,6 +134,12 @@ from .pipeline import (
     analyze_pipeline,
 )
 from .prioritized_review import PrioritizedReview, build_prioritized_review
+from .question_obligations import QuestionObligationReport, project_question_obligations
+from .question_response_markers import (
+    QuestionMarkerReport,
+    review_question_response_markers,
+)
+from .research_review import ResearchReview, build_research_review
 from .resource_observations import (
     ResourceObservation,
     ResourceObservationReport,
@@ -148,6 +163,13 @@ from .review_priority_models import (
     ReviewPriorityPlan,
 )
 from .review_queue import ReviewQueue, ReviewTask, build_review_queue
+from .schema_bound_identity import (
+    AcceptedIdentitySchema,
+    SchemaIdentityReport,
+    SchemaLocator,
+    review_schema_bound_identity,
+)
+from .scoped_inventory_review import ScopedInventoryReview
 from .semantic_response import (
     ResponseAssessment,
     SemanticOptions,
@@ -175,6 +197,12 @@ from .structural_review import StructuralReview, build_structural_review
 from .subject_resource_review import (
     SubjectResourceReview,
     build_subject_resource_review,
+)
+from .target_evidence_coverage import (
+    EvidenceMember,
+    EvidenceRequirement,
+    TargetEvidencePlan,
+    plan_target_evidence,
 )
 from .workflow_correlation import (
     AsyncOperationCandidate,
@@ -210,6 +238,30 @@ __all__ = [
     "ApplicationRelation",
     "ApplicationRelationReport",
     "build_application_relations",
+    "ScopedInventoryReview",
+    "QuestionObligationReport",
+    "EvidenceMember",
+    "EvidenceRequirement",
+    "TargetEvidencePlan",
+    "plan_target_evidence",
+    "AcceptedIdentitySchema",
+    "SchemaIdentityReport",
+    "SchemaLocator",
+    "review_schema_bound_identity",
+    "project_question_obligations",
+    "QuestionMarkerReport",
+    "review_question_response_markers",
+    "ResearchReview",
+    "build_research_review",
+    "ExtendedPolicyReview",
+    "build_extended_policy_review",
+    "HypothesisQuestionError",
+    "QuestionReport",
+    "build_policy_question_review",
+    "HypothesisFeatureContext",
+    "HypothesisFeatureError",
+    "HypothesisFeatureRow",
+    "prepare_hypothesis_features",
     "IdentityPremiseReview",
     "build_identity_premise_review",
     "SubjectResourceReview",

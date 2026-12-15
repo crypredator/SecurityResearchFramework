@@ -101,7 +101,7 @@ def test_failed_replacement_clears_previous_queue(monkeypatch):
     def failed(*args, **kwargs):
         raise ValueError("private-marker")
 
-    monkeypatch.setattr(gc, "build_review_queue", failed)
+    monkeypatch.setattr(gc, "build_research_review", failed)
     assert ctl.start_review(manifest(), analyst_accepted=True)
     events = _drain(ctl)
     assert events[0].stage == "Review failed. Check scope and import."
@@ -131,7 +131,7 @@ def test_second_job_and_close_discard_late_review(monkeypatch):
         assert release.wait(5)
         return None
 
-    monkeypatch.setattr(gc, "build_review_queue", blocked)
+    monkeypatch.setattr(gc, "build_research_review", blocked)
     try:
         assert ctl.start_review(manifest(), analyst_accepted=True)
         assert entered.wait(2)

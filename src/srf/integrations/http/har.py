@@ -164,8 +164,7 @@ def _cookies(data, codes):
             codes.add("invalid_cookie")
             continue
         if any(
-            key in item and not isinstance(item[key], str)
-            for key in optional_strings
+            key in item and not isinstance(item[key], str) for key in optional_strings
         ) or any(
             key in item and type(item[key]) is not bool
             for key in ("httpOnly", "secure")

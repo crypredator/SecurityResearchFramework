@@ -1,0 +1,189 @@
+{
+  "schema": "srf-numeric-identity-v11-extension",
+  "base_corpus_digest": "7f132683faeea198a4176f82c8b8b8faf36d931cae681bd564b49557d84810f8",
+  "profile": "property",
+  "cases": [
+    {
+      "id": "numeric-property-support",
+      "profile": "property",
+      "contexts": [
+        {
+          "resource_numeric_domain": "sequence_number"
+        }
+      ],
+      "expected": "CONDITIONAL_SUPPORT",
+      "outcomes": [
+        "evidence_satisfied"
+      ]
+    },
+    {
+      "id": "numeric-property-refute",
+      "profile": "property",
+      "contexts": [
+        {
+          "resource_numeric_domain": "sequence_number",
+          "effective_role": "manager"
+        }
+      ],
+      "expected": "CONDITIONAL_REFUTATION",
+      "outcomes": [
+        "refuted"
+      ]
+    },
+    {
+      "id": "numeric-property-opposed",
+      "profile": "property",
+      "contexts": [
+        {
+          "resource_numeric_domain": "sequence_number"
+        },
+        {
+          "resource_numeric_domain": "sequence_number",
+          "effective_role": "manager"
+        }
+      ],
+      "expected": "CONTEXT_DEPENDENT",
+      "outcomes": [
+        "evidence_satisfied",
+        "refuted"
+      ]
+    },
+    {
+      "id": "numeric-property-domain-opposed",
+      "profile": "property",
+      "contexts": [
+        {
+          "resource_numeric_domain": "sequence_number"
+        },
+        {}
+      ],
+      "expected": "UNRESOLVED",
+      "outcomes": [
+        "evidence_satisfied",
+        "inconclusive"
+      ]
+    },
+    {
+      "id": "numeric-property-support-missing",
+      "profile": "property",
+      "contexts": [
+        {
+          "resource_numeric_domain": "sequence_number"
+        },
+        null
+      ],
+      "expected": "UNRESOLVED",
+      "outcomes": [
+        "evidence_satisfied",
+        "context_required"
+      ]
+    },
+    {
+      "id": "numeric-property-omitted",
+      "profile": "property",
+      "contexts": [
+        {}
+      ],
+      "expected": "UNRESOLVED",
+      "outcomes": [
+        "inconclusive"
+      ]
+    },
+    {
+      "id": "numeric-property-unspecified",
+      "profile": "property",
+      "contexts": [
+        {
+          "resource_numeric_domain": "unspecified"
+        }
+      ],
+      "expected": "UNRESOLVED",
+      "outcomes": [
+        "inconclusive"
+      ]
+    },
+    {
+      "id": "numeric-property-unaccepted",
+      "profile": "property",
+      "contexts": [
+        {
+          "resource_numeric_domain": "sequence_number",
+          "_accept": false
+        }
+      ],
+      "expected": "UNRESOLVED",
+      "outcomes": [
+        "context_required"
+      ]
+    },
+    {
+      "id": "numeric-property-wrong-response",
+      "profile": "property",
+      "contexts": [
+        {
+          "resource_numeric_domain": "sequence_number",
+          "response_id": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "expected": "UNRESOLVED",
+      "outcomes": [
+        "inconclusive"
+      ]
+    },
+    {
+      "id": "numeric-property-wrong-value",
+      "profile": "property",
+      "contexts": [
+        {
+          "resource_numeric_domain": "sequence_number",
+          "resource_id": 92
+        }
+      ],
+      "expected": "UNRESOLVED",
+      "outcomes": [
+        "inconclusive"
+      ]
+    },
+    {
+      "id": "numeric-property-wrong-type",
+      "profile": "property",
+      "contexts": [
+        {
+          "resource_numeric_domain": "sequence_number",
+          "resource_id": "91"
+        }
+      ],
+      "expected": "UNRESOLVED",
+      "outcomes": [
+        "inconclusive"
+      ]
+    },
+    {
+      "id": "numeric-property-wrong-domain",
+      "profile": "property",
+      "contexts": [
+        {
+          "resource_numeric_domain": "quantity"
+        }
+      ],
+      "expected": "UNRESOLVED",
+      "outcomes": [
+        "inconclusive"
+      ]
+    },
+    {
+      "id": "numeric-property-wrong-delegation",
+      "profile": "property",
+      "contexts": [
+        {
+          "resource_numeric_domain": "sequence_number",
+          "delegation": "present"
+        }
+      ],
+      "expected": "UNRESOLVED",
+      "outcomes": [
+        "inconclusive"
+      ]
+    }
+  ]
+}

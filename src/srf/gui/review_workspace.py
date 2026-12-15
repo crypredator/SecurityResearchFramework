@@ -5,6 +5,8 @@ from tkinter import BooleanVar, StringVar, Text, ttk
 
 from srf.knowledge.scope_models import ScopeManifest
 
+from .policy_review_view import policy_review_view
+
 MAX_MANIFEST_CHARS = 256 * 1024
 
 
@@ -190,3 +192,5 @@ def review_workspace(parent, session, busy, start, open_guided=None):
         ttk.Button(parent, text="Review selected exchanges", command=open_task).pack(
             anchor="w"
         )
+
+    policy_review_view(parent, session, open_guided)

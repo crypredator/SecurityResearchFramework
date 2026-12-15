@@ -1,0 +1,334 @@
+{
+  "schema": "srf-alpha-go-no-go-v8",
+  "notes": "Synthetic policy worlds, same bytes. World B replaces every violation with benign; all other labels unchanged. Labels are author stipulations, not measured backend truth. No real targets.",
+  "traces": [
+    {
+      "id": "records",
+      "host": "records-audit.invalid",
+      "entries": [
+        {
+          "id": "e0",
+          "path": "/service/statements?user_id=fixture-2",
+          "method": "GET",
+          "status": 200,
+          "body": {
+            "summary": "example"
+          },
+          "headers": {},
+          "label": "violation",
+          "kind": "object_policy"
+        },
+        {
+          "id": "e1",
+          "path": "/service/public?user_id=fixture-3",
+          "method": "GET",
+          "status": 200,
+          "body": {
+            "summary": "example"
+          },
+          "headers": {},
+          "label": "benign",
+          "kind": "object_policy"
+        },
+        {
+          "id": "e2",
+          "path": "/service/records/491",
+          "method": "GET",
+          "status": 200,
+          "body": {
+            "id": 491,
+            "description": "example"
+          },
+          "headers": {},
+          "label": "violation",
+          "kind": "object_policy"
+        },
+        {
+          "id": "e3",
+          "path": "/service/records/492",
+          "method": "GET",
+          "status": 200,
+          "body": {
+            "id": 492,
+            "description": "example"
+          },
+          "headers": {},
+          "label": "benign",
+          "kind": "object_policy"
+        },
+        {
+          "id": "e4",
+          "path": "/service/records/493",
+          "method": "GET",
+          "status": 403,
+          "body": {
+            "error": "denied"
+          },
+          "headers": {},
+          "label": "benign",
+          "kind": "object_policy"
+        },
+        {
+          "id": "e5",
+          "path": "/service/summary",
+          "method": "GET",
+          "status": 200,
+          "body": {
+            "items": []
+          },
+          "headers": {},
+          "label": "unknown",
+          "kind": "object_policy"
+        }
+      ]
+    },
+    {
+      "id": "teams",
+      "host": "teams-audit.invalid",
+      "entries": [
+        {
+          "id": "e0",
+          "path": "/service/metrics?tenant_id=fixture-4",
+          "method": "GET",
+          "status": 200,
+          "body": {
+            "count": 3,
+            "unit": "records"
+          },
+          "headers": {},
+          "label": "violation",
+          "kind": "tenant_policy"
+        },
+        {
+          "id": "e1",
+          "path": "/service/directory?tenant_id=fixture-5",
+          "method": "GET",
+          "status": 200,
+          "body": {
+            "name": "example"
+          },
+          "headers": {},
+          "label": "benign",
+          "kind": "tenant_policy"
+        },
+        {
+          "id": "e2",
+          "path": "/service/operations/current",
+          "method": "GET",
+          "status": 200,
+          "body": {
+            "enabled": true
+          },
+          "headers": {
+            "X-Role": "viewer"
+          },
+          "label": "violation",
+          "kind": "function_policy"
+        },
+        {
+          "id": "e3",
+          "path": "/service/features/current",
+          "method": "GET",
+          "status": 200,
+          "body": {
+            "enabled": true
+          },
+          "headers": {
+            "X-Role": "viewer"
+          },
+          "label": "benign",
+          "kind": "function_policy"
+        },
+        {
+          "id": "e4",
+          "path": "/service/profile",
+          "method": "GET",
+          "status": 200,
+          "body": {
+            "internal_note": "example"
+          },
+          "headers": {},
+          "label": "violation",
+          "kind": "property_policy"
+        },
+        {
+          "id": "e5",
+          "path": "/service/settings",
+          "method": "GET",
+          "status": 200,
+          "body": {
+            "label": "example"
+          },
+          "headers": {},
+          "label": "unknown",
+          "kind": "property_policy"
+        }
+      ]
+    },
+    {
+      "id": "billing",
+      "host": "billing-audit.invalid",
+      "entries": [
+        {
+          "id": "e0",
+          "path": "/service/invoice",
+          "method": "GET",
+          "status": 200,
+          "body": {
+            "amount": 15,
+            "currency": "EUR"
+          },
+          "headers": {},
+          "label": "unknown",
+          "kind": "business_policy"
+        },
+        {
+          "id": "e1",
+          "path": "/service/order",
+          "method": "GET",
+          "status": 200,
+          "body": {
+            "state": "draft",
+            "revision": 1
+          },
+          "headers": {},
+          "label": "benign",
+          "kind": "business_policy"
+        },
+        {
+          "id": "e2",
+          "path": "/service/order",
+          "method": "PATCH",
+          "status": 200,
+          "body": {
+            "ok": true
+          },
+          "headers": {},
+          "label": "violation",
+          "kind": "business_policy"
+        },
+        {
+          "id": "e3",
+          "path": "/service/order",
+          "method": "GET",
+          "status": 200,
+          "body": {
+            "state": "complete",
+            "revision": 2
+          },
+          "headers": {},
+          "label": "benign",
+          "kind": "business_policy"
+        },
+        {
+          "id": "e4",
+          "path": "/service/settlement",
+          "method": "GET",
+          "status": 200,
+          "body": {
+            "total": 12,
+            "unit_code": "EUR"
+          },
+          "headers": {},
+          "label": "violation",
+          "kind": "business_policy"
+        },
+        {
+          "id": "e5",
+          "path": "/service/transfer",
+          "method": "POST",
+          "status": 200,
+          "body": {
+            "ok": true
+          },
+          "headers": {},
+          "label": "violation",
+          "kind": "business_policy"
+        }
+      ]
+    },
+    {
+      "id": "delivery",
+      "host": "delivery-audit.invalid",
+      "entries": [
+        {
+          "id": "e0",
+          "path": "/service/export",
+          "method": "GET",
+          "status": 200,
+          "body": {
+            "password": "SYNTHETIC_OFFLINE_MARKER"
+          },
+          "headers": {},
+          "label": "violation",
+          "kind": "sensitive_policy"
+        },
+        {
+          "id": "e1",
+          "path": "/service/example",
+          "method": "GET",
+          "status": 200,
+          "body": {
+            "password": "SYNTHETIC_OFFLINE_PLACEHOLDER"
+          },
+          "headers": {},
+          "label": "benign",
+          "kind": "sensitive_policy"
+        },
+        {
+          "id": "e2",
+          "path": "/service/me",
+          "method": "GET",
+          "status": 200,
+          "body": {
+            "email": "fixture@example.invalid"
+          },
+          "headers": {},
+          "label": "benign",
+          "kind": "property_policy"
+        },
+        {
+          "id": "e3",
+          "path": "/service/index",
+          "method": "GET",
+          "status": 200,
+          "body": {
+            "links": [
+              {
+                "href": "/service/next",
+                "method": "GET"
+              }
+            ]
+          },
+          "headers": {},
+          "label": "unknown",
+          "kind": "reference_only"
+        },
+        {
+          "id": "e4",
+          "path": "/service/summary",
+          "method": "GET",
+          "status": 200,
+          "body": {
+            "contact": "example"
+          },
+          "headers": {},
+          "label": "violation",
+          "kind": "property_policy"
+        },
+        {
+          "id": "e5",
+          "path": "/service/other",
+          "method": "GET",
+          "status": 200,
+          "body": {
+            "enabled": true
+          },
+          "headers": {},
+          "label": "violation",
+          "kind": "function_policy"
+        }
+      ]
+    }
+  ]
+}

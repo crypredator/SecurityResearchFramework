@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "scope": "local_review_components_diagnostic_only",
+  "distribution": {
+    "name": "srf-local-components-diagnostic",
+    "version": "0.0.0",
+    "requires_python": ">=3.12,<3.13",
+    "dependencies": [
+      "packaging>=24.2,<27"
+    ]
+  },
+  "source_basis": "docs/reports/LOCAL_CONTRACT_ENTRYPOINT_ACCEPTANCE.md",
+  "source_files": [
+    {
+      "path": "src/srf/__init__.py",
+      "sha256": "19e8d3dd6e7c7eb49ce26aac00e2464ab55750d7a000680aea7167180daf9b30"
+    },
+    {
+      "path": "src/srf/gui/__init__.py",
+      "sha256": "7de04213ad50a05bf08392e042481d802adb5bbc8c9a901c435ee062195b9b88"
+    },
+    {
+      "path": "src/srf/gui/contract_review_window.py",
+      "sha256": "65ee84cac350fae9c2d324b83aea42f89516dbef9d810c6d85172f7bcb60e526"
+    },
+    {
+      "path": "src/srf/gui/dependency_review_window.py",
+      "sha256": "93bd6cbf6f3bc91cc0ab0b1711dd6d0c1789ca2ec4c5578a47f37059f3553b7a"
+    },
+    {
+      "path": "src/srf/gui/manual_review_window.py",
+      "sha256": "8d448df0bbd993613b5145634e75bcc1daaebf0e246f52b3c1231309bdf7ed2d"
+    },
+    {
+      "path": "src/srf/integrations/__init__.py",
+      "sha256": "f764cb3e3d035b095ffe65d7430e247c0530831c1cff26ff43718e0e15720ca3"
+    },
+    {
+      "path": "src/srf/integrations/artifact_integrity.py",
+      "sha256": "20f2b4c17a56e86bba1fe744296761827c88d07c2c99f0ffe27830e4775ae5ab"
+    },
+    {
+      "path": "src/srf/integrations/artifact_metadata_export.py",
+      "sha256": "0d4d4720b8084b6ecd8daa5197d6829a69ef1cecac9dc0b55b76ccacf0cc9771"
+    },
+    {
+      "path": "src/srf/integrations/config_contract_review.py",
+      "sha256": "99524b727faf332ba289fb2a04715f707828400cfcdd54d79b7b6cf3cf155131"
+    },
+    {
+      "path": "src/srf/integrations/dependency_compare_cli.py",
+      "sha256": "c19d55bd628ab2d1cc7cef8abb259ed16d8127c618a18347b13962c6eb3fc287"
+    },
+    {
+      "path": "src/srf/integrations/dependency_policy_review.py",
+      "sha256": "49ddb9185572154e0bc7de5ad45b1b850a7be8e91f4f1d63947ac8f6b7e495e2"
+    },
+    {
+      "path": "src/srf/integrations/dependency_review_cli.py",
+      "sha256": "750dfca963b3db0329ebf677301668aabd0d42286c8dc80912e19d84ea10e386"
+    },
+    {
+      "path": "src/srf/integrations/dependency_snapshot.py",
+      "sha256": "92f7a671711bfa39472fdf6541a50d46cfad4aa136433b3714b6126f0d85c75c"
+    },
+    {
+      "path": "src/srf/integrations/har_privacy_summary.py",
+      "sha256": "80e085f6e650d6acfd1afc128fb04323483eabb8fedd1381b9bee0bc3e5be492"
+    },
+    {
+      "path": "src/srf/integrations/local_artifact_input.py",
+      "sha256": "6af1511c9459591a3cc5c59db834f30f3a3c3be2223cd0e86095684972d1a442"
+    },
+    {
+      "path": "src/srf/integrations/local_contract_workflow.py",
+      "sha256": "286770dc9065eb68ccbc818bedbbfd501ad2f9ccc7ce37c61d56428d9bab651c"
+    },
+    {
+      "path": "src/srf/integrations/local_review_packet.py",
+      "sha256": "4cc80c196badfa0def3923e454447c4414ed83c38a06be425aba588582340bff"
+    },
+    {
+      "path": "src/srf/integrations/local_review_report.py",
+      "sha256": "7c316c1bb70e224c24881060066d097f1c09675a58327e7d1d58b5eff2bd3751"
+    },
+    {
+      "path": "src/srf/integrations/python_contract_review.py",
+      "sha256": "f77a98cdcbbb1a3dbbb490feaa725d7b80b8d47159cbf9a0c387da9f7e7069dc"
+    },
+    {
+      "path": "src/srf/integrations/python_source_summary.py",
+      "sha256": "ec0e72caba9c89ee4f30952b0964032e3b0bce4872fa04aa66ef132fe1121284"
+    },
+    {
+      "path": "src/srf/storage/__init__.py",
+      "sha256": "945c4564ea7e31ca27645da18968feeb3ea567fffc230ba987e4dc8ec5da82b5"
+    },
+    {
+      "path": "src/srf/storage/manual_review_file.py",
+      "sha256": "d98bab625363624d0ca8e315cfed0b4701111d6820aea7e63c8ff6a1fb7351d8"
+    },
+    {
+      "path": "src/srf/storage/manual_review_record.py",
+      "sha256": "8b36e2423a84a7ce880da1cc2ad2e729153ab43a1048a88fb9d64660249c6205"
+    },
+    {
+      "path": "src/srf/storage/review_agreement.py",
+      "sha256": "041b5195f01fec4818aad0297bb42a5c57a1e60810dcd0b83c792d6fc83091ff"
+    }
+  ],
+  "publication_approval": false,
+  "full_product_approval": false
+}

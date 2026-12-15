@@ -1,0 +1,90 @@
+{
+  "schema": "srf-evidence-coverage-v12-extension",
+  "base_corpus_digest": "51bf38a2e5b71afa9636b4140370977c8312d52e1db534b7827bd015b35fd3a1",
+  "cases": [
+    {
+      "world": "owner-missing-anchor",
+      "goal": "object_policy",
+      "requirement": "prior_context_read",
+      "expected": "NOT_OBSERVED"
+    },
+    {
+      "world": "owner-faulty",
+      "goal": "object_policy",
+      "requirement": "prior_context_read",
+      "expected": "LINKED_REVIEW"
+    },
+    {
+      "world": "nested_owner-missing-anchor",
+      "goal": "object_policy",
+      "requirement": "prior_context_read",
+      "expected": "NOT_OBSERVED"
+    },
+    {
+      "world": "nested_owner-faulty",
+      "goal": "object_policy",
+      "requirement": "prior_context_read",
+      "expected": "POSSIBLE_CONTEXT_ONLY"
+    },
+    {
+      "world": "tenant-missing-anchor",
+      "goal": "tenant_policy",
+      "requirement": "prior_context_read",
+      "expected": "NOT_OBSERVED"
+    },
+    {
+      "world": "tenant-faulty",
+      "goal": "tenant_policy",
+      "requirement": "prior_context_read",
+      "expected": "LINKED_REVIEW"
+    },
+    {
+      "world": "operation-missing-anchor",
+      "goal": "function_policy",
+      "requirement": "prior_context_read",
+      "expected": "NOT_OBSERVED"
+    },
+    {
+      "world": "operation-faulty",
+      "goal": "function_policy",
+      "requirement": "prior_context_read",
+      "expected": "LINKED_REVIEW"
+    },
+    {
+      "world": "property-missing-anchor",
+      "goal": "property_policy",
+      "requirement": "prior_context_read",
+      "expected": "NOT_OBSERVED"
+    },
+    {
+      "world": "property-faulty",
+      "goal": "property_policy",
+      "requirement": "prior_context_read",
+      "expected": "LINKED_REVIEW"
+    },
+    {
+      "world": "workflow-missing-final",
+      "goal": "business_transition",
+      "requirement": "post_state_read",
+      "expected": "NOT_OBSERVED"
+    },
+    {
+      "world": "workflow-faulty",
+      "goal": "business_transition",
+      "requirement": "post_state_read",
+      "expected": "LINKED_REVIEW"
+    },
+    {
+      "world": "ledger-missing-final",
+      "goal": "business_repeat",
+      "requirement": "post_state_read",
+      "expected": "NOT_OBSERVED"
+    },
+    {
+      "world": "ledger-faulty",
+      "goal": "business_repeat",
+      "requirement": "post_state_read",
+      "expected": "LINKED_REVIEW"
+    }
+  ]
+}

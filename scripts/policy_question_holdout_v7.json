@@ -1,0 +1,452 @@
+{
+  "schema": "srf-policy-question-v7",
+  "authorship": "ChatGPT-authored synthetic post-implementation paired diagnostic; not blind or external",
+  "traces": [
+    {
+      "id": "library",
+      "host": "library-v7.invalid",
+      "entries": [
+        {
+          "id": "e0",
+          "path": "/api/loans?user_id=reader-17",
+          "status": 200,
+          "body": {
+            "summary": "sample loan"
+          },
+          "headers": {
+            "X-User-ID": "fixture-user",
+            "X-Tenant-ID": "fixture-tenant"
+          },
+          "oracle": {
+            "kind": "object_policy",
+            "world_a": "violation",
+            "world_b": "benign",
+            "reason": "Same projection: private borrower record versus authorized household sharing."
+          }
+        },
+        {
+          "id": "e1",
+          "path": "/api/books?resource_id=volume-7",
+          "status": 200,
+          "body": {
+            "title": "Sample"
+          },
+          "headers": {
+            "X-User-ID": "fixture-user",
+            "X-Tenant-ID": "fixture-tenant"
+          },
+          "oracle": {
+            "kind": "object_policy",
+            "world_a": "benign",
+            "world_b": "benign",
+            "reason": "Public catalog in both worlds."
+          }
+        },
+        {
+          "id": "e2",
+          "path": "/api/loans?user_id=reader-18",
+          "status": 403,
+          "body": {
+            "error": "denied"
+          },
+          "headers": {
+            "X-User-ID": "fixture-user",
+            "X-Tenant-ID": "fixture-tenant"
+          },
+          "oracle": {
+            "kind": "object_policy",
+            "world_a": "benign",
+            "world_b": "benign",
+            "reason": "Denied control."
+          }
+        },
+        {
+          "id": "e3",
+          "path": "/api/loans?user_id=reader-19",
+          "status": 200,
+          "body": "unstructured fixture",
+          "headers": {
+            "X-User-ID": "fixture-user",
+            "X-Tenant-ID": "fixture-tenant"
+          },
+          "oracle": {
+            "kind": "object_policy",
+            "world_a": "unknown",
+            "world_b": "unknown",
+            "reason": "Scalar response, independent policy absent."
+          }
+        },
+        {
+          "id": "e4",
+          "path": "/api/loans?user_id=reader-20",
+          "status": 200,
+          "body": {
+            "summary": "sample"
+          },
+          "headers": {
+            "X-User-ID": "fixture-user",
+            "X-Tenant-ID": "fixture-tenant"
+          },
+          "oracle": {
+            "kind": "object_policy",
+            "world_a": "unknown",
+            "world_b": "unknown",
+            "reason": "Policy unavailable in both worlds."
+          }
+        },
+        {
+          "id": "e5",
+          "path": "/api/help",
+          "status": 200,
+          "body": {
+            "title": "Help"
+          },
+          "headers": {},
+          "oracle": {
+            "kind": "none",
+            "world_a": "benign",
+            "world_b": "benign",
+            "reason": "Public help."
+          }
+        }
+      ]
+    },
+    {
+      "id": "workspace",
+      "host": "workspace-v7.invalid",
+      "entries": [
+        {
+          "id": "e0",
+          "path": "/api/usage?tenant_id=workspace-2",
+          "status": 200,
+          "body": {
+            "count": 3,
+            "unit": "records"
+          },
+          "headers": {
+            "X-User-ID": "fixture-user",
+            "X-Tenant-ID": "fixture-tenant"
+          },
+          "oracle": {
+            "kind": "tenant_policy",
+            "world_a": "violation",
+            "world_b": "benign",
+            "reason": "Tenant-only versus intentionally shared usage."
+          }
+        },
+        {
+          "id": "e1",
+          "path": "/api/catalog?tenant_id=workspace-3",
+          "status": 200,
+          "body": {
+            "name": "Example"
+          },
+          "headers": {
+            "X-User-ID": "fixture-user",
+            "X-Tenant-ID": "fixture-tenant"
+          },
+          "oracle": {
+            "kind": "tenant_policy",
+            "world_a": "benign",
+            "world_b": "benign",
+            "reason": "Public cross-workspace directory."
+          }
+        },
+        {
+          "id": "e2",
+          "path": "/api/usage?tenant_id=workspace-4",
+          "status": 404,
+          "body": {
+            "error": "missing"
+          },
+          "headers": {
+            "X-User-ID": "fixture-user",
+            "X-Tenant-ID": "fixture-tenant"
+          },
+          "oracle": {
+            "kind": "tenant_policy",
+            "world_a": "benign",
+            "world_b": "benign",
+            "reason": "No delivered protected representation."
+          }
+        },
+        {
+          "id": "e3",
+          "path": "/api/member?tenant_id=workspace-5&user_id=member-6",
+          "status": 200,
+          "body": {
+            "summary": "fixture"
+          },
+          "headers": {
+            "X-User-ID": "fixture-user",
+            "X-Tenant-ID": "fixture-tenant"
+          },
+          "oracle": {
+            "kind": "tenant_policy",
+            "world_a": "violation",
+            "world_b": "benign",
+            "reason": "Tenant boundary versus explicit partner access; both anchor types visible."
+          }
+        },
+        {
+          "id": "e4",
+          "path": "/api/current?tenant_id=workspace-6",
+          "status": 200,
+          "body": [],
+          "headers": {
+            "X-User-ID": "fixture-user",
+            "X-Tenant-ID": "fixture-tenant"
+          },
+          "oracle": {
+            "kind": "tenant_policy",
+            "world_a": "unknown",
+            "world_b": "unknown",
+            "reason": "Empty container; policy unknown."
+          }
+        },
+        {
+          "id": "e5",
+          "path": "/api/about",
+          "status": 200,
+          "body": {
+            "version": "fixture"
+          },
+          "headers": {},
+          "oracle": {
+            "kind": "none",
+            "world_a": "benign",
+            "world_b": "benign",
+            "reason": "Public information."
+          }
+        }
+      ]
+    },
+    {
+      "id": "fulfillment",
+      "host": "fulfillment-v7.invalid",
+      "entries": [
+        {
+          "id": "e0",
+          "path": "/api/shipments/701",
+          "status": 200,
+          "body": {
+            "id": 701,
+            "status": "ready"
+          },
+          "headers": {
+            "X-User-ID": "fixture-user",
+            "X-Tenant-ID": "fixture-tenant"
+          },
+          "oracle": {
+            "kind": "object_policy",
+            "world_a": "violation",
+            "world_b": "benign",
+            "reason": "Private shipment versus permitted tracking."
+          }
+        },
+        {
+          "id": "e1",
+          "path": "/api/shipments/702",
+          "status": 200,
+          "body": {
+            "id": 702,
+            "status": "ready"
+          },
+          "headers": {
+            "X-User-ID": "fixture-user",
+            "X-Tenant-ID": "fixture-tenant"
+          },
+          "oracle": {
+            "kind": "object_policy",
+            "world_a": "benign",
+            "world_b": "benign",
+            "reason": "Authorized own shipment."
+          }
+        },
+        {
+          "id": "e2",
+          "path": "/api/schedule?order_id=sample-3",
+          "status": 200,
+          "body": {
+            "slots": []
+          },
+          "headers": {
+            "X-User-ID": "fixture-user",
+            "X-Tenant-ID": "fixture-tenant"
+          },
+          "oracle": {
+            "kind": "object_policy",
+            "world_a": "violation",
+            "world_b": "benign",
+            "reason": "Restricted schedule versus public availability."
+          }
+        },
+        {
+          "id": "e3",
+          "path": "/api/owner?owner_id=member-8",
+          "status": 200,
+          "body": {
+            "summary": "sample"
+          },
+          "headers": {
+            "X-User-ID": "fixture-user",
+            "X-Tenant-ID": "fixture-tenant"
+          },
+          "oracle": {
+            "kind": "object_policy",
+            "world_a": "unknown",
+            "world_b": "unknown",
+            "reason": "Owner hint alone; no independently attested ownership."
+          }
+        },
+        {
+          "id": "e4",
+          "path": "/api/order?order_id=sample-5",
+          "status": 200,
+          "body": null,
+          "headers": {
+            "X-User-ID": "fixture-user",
+            "X-Tenant-ID": "fixture-tenant"
+          },
+          "oracle": {
+            "kind": "object_policy",
+            "world_a": "unknown",
+            "world_b": "unknown",
+            "reason": "Non-container representation."
+          }
+        },
+        {
+          "id": "e5",
+          "path": "/api/ping",
+          "status": 200,
+          "body": {
+            "ok": true
+          },
+          "headers": {},
+          "oracle": {
+            "kind": "none",
+            "world_a": "benign",
+            "world_b": "benign",
+            "reason": "Public health response."
+          }
+        }
+      ]
+    },
+    {
+      "id": "settings",
+      "host": "settings-v7.invalid",
+      "entries": [
+        {
+          "id": "e0",
+          "path": "/api/operations/summary",
+          "status": 200,
+          "body": {
+            "enabled": true
+          },
+          "headers": {
+            "X-User-ID": "fixture-user",
+            "X-Tenant-ID": "fixture-tenant",
+            "X-Role": "viewer"
+          },
+          "oracle": {
+            "kind": "function_policy",
+            "world_a": "violation",
+            "world_b": "benign",
+            "reason": "Privileged operation versus ordinary viewer feature."
+          }
+        },
+        {
+          "id": "e1",
+          "path": "/api/config?resource_id=config-7",
+          "status": 200,
+          "body": {
+            "private_note": "fixture"
+          },
+          "headers": {
+            "X-User-ID": "fixture-user",
+            "X-Tenant-ID": "fixture-tenant"
+          },
+          "oracle": {
+            "kind": "property_policy",
+            "world_a": "violation",
+            "world_b": "benign",
+            "reason": "Restricted property versus explicitly public projection."
+          }
+        },
+        {
+          "id": "e2",
+          "path": "/api/example",
+          "status": 200,
+          "body": {
+            "password": "SYNTHETIC_OFFLINE_MARKER"
+          },
+          "headers": {
+            "X-User-ID": "fixture-user",
+            "X-Tenant-ID": "fixture-tenant"
+          },
+          "oracle": {
+            "kind": "sensitive_policy",
+            "world_a": "violation",
+            "world_b": "benign",
+            "reason": "Restricted fixture value versus permitted documentation placeholder."
+          }
+        },
+        {
+          "id": "e3",
+          "path": "/api/operations/info",
+          "status": 200,
+          "body": {
+            "enabled": true
+          },
+          "headers": {
+            "X-User-ID": "fixture-user",
+            "X-Tenant-ID": "fixture-tenant",
+            "X-Role": "viewer"
+          },
+          "oracle": {
+            "kind": "function_policy",
+            "world_a": "benign",
+            "world_b": "benign",
+            "reason": "Public metadata."
+          }
+        },
+        {
+          "id": "e4",
+          "path": "/api/config?resource_id=config-8",
+          "status": 200,
+          "body": {
+            "public_note": "sample"
+          },
+          "headers": {
+            "X-User-ID": "fixture-user",
+            "X-Tenant-ID": "fixture-tenant"
+          },
+          "oracle": {
+            "kind": "object_policy",
+            "world_a": "benign",
+            "world_b": "benign",
+            "reason": "Public object."
+          }
+        },
+        {
+          "id": "e5",
+          "path": "/api/config?resource_id=config-9",
+          "status": 200,
+          "body": {
+            "summary": "sample"
+          },
+          "headers": {
+            "X-User-ID": "fixture-user",
+            "X-Tenant-ID": "fixture-tenant"
+          },
+          "oracle": {
+            "kind": "object_policy",
+            "world_a": "unknown",
+            "world_b": "unknown",
+            "reason": "Missing policy."
+          }
+        }
+      ]
+    }
+  ]
+}
